@@ -124,7 +124,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
 .slide.on{opacity:1;visibility:visible;transform:none}
 .slide:not(#toc):not(#s-end){display:flex;flex-direction:column;justify-content:flex-start}
 .mid{margin-block:34px 0}
-.slide h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;font-size:56px;line-height:1.06;margin:6px 0 4px;max-width:1500px}
+.slide h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;font-size:56px;line-height:1.06;margin:6px 0 4px;white-space:nowrap}
 .slide .lab{font-weight:800;font-size:19px;color:#a8701c}
 .slide .pn{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:italic 19px Fraunces,Georgia,serif;color:#9a8262}
 .slide p,.slide li{font-size:22px;line-height:1.45}
@@ -285,7 +285,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
 #s-peer .take{margin-top:18px;background:var(--grain),#2f4a5a;color:#f8efdc;border-radius:16px;padding:18px 24px;font-size:22px}
 </style>
   <div class="lab">02 · Desk research &amp; ecosystem audit</div>
-  <h2>Peers that work through adults still show what changes for kids</h2>
+  <h2>Peers working through adults still show change in kids</h2>
   <div class="g mid">
    <div class="card">
     <h3>Teach children directly</h3><p class="sub">Measure student skills</p>
@@ -313,7 +313,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
 #s-toc2 text{font-family:Nunito,sans-serif;fill:#463526}
 </style>
   <div class="lab">02 · Desk research &amp; ecosystem audit</div>
-  <h2>The site shows step one. Donors are asked to believe the rest.</h2>
+  <h2>The site shows step one; donors must trust the rest</h2>
   <div id="art-path" class="mid"></div>
   <div class="pn">6</div>
  </section>
@@ -532,7 +532,9 @@ body.deck.night{background:var(--grain),#2f4a5a}
 <style>
 #prog{position:fixed;left:0;right:0;top:0;display:flex;gap:18px;padding:28px 40px 0;z-index:10;pointer-events:none;transition:opacity .6s}
 #prog.off{opacity:0}
-#prog .sg{display:flex;flex-direction:column;gap:7px}
+#prog .sg{display:flex;flex-direction:column;gap:7px;pointer-events:auto;cursor:pointer;padding:4px 0 10px}
+#prog .sg:hover span{color:#463526}
+#prog.off .sg{pointer-events:none}
 #prog .sg span{font:700 14px Nunito,sans-serif;color:#a8957a;transition:color .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #prog .sg.on span{color:#463526}
 #prog .sg b{display:block;height:4px;border-radius:4px;background:rgba(120,90,50,.16);overflow:hidden}
@@ -986,8 +988,9 @@ const N=leaves.length-1; // spreads 1..N
 const slides=[...document.querySelectorAll('.slide')];
 const total=1+N+slides.length; // step 0 closed, 1..N spreads, then slides
 let step=0,busy=false,auto=null;
+function fitTitles(){document.querySelectorAll('.slide h2').forEach(h=>{h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);const w=h.parentElement.clientWidth-parseFloat(getComputedStyle(h.parentElement).paddingLeft)-parseFloat(getComputedStyle(h.parentElement).paddingRight);while(h.scrollWidth>w&&f>34){f-=2;h.style.fontSize=f+'px'}})}
 function fit(){const W=innerWidth,H=innerHeight,s=Math.min(W/1600,H/900);stage.style.width=W/s+'px';stage.style.height=H/s+'px';stage.style.transform=`translate(-50%,-50%) scale(${s*(document.body.classList.contains('deck')?1:.98)})`}
-addEventListener('resize',fit);fit();
+addEventListener('resize',()=>{fit();fitTitles()});fit();fitTitles();document.fonts&&document.fonts.ready.then(fitTitles);
 function z(){leaves.forEach((l,i)=>{l.style.zIndex=l.classList.contains('flip')?i+1:100-i})}
 function setPage(p){ // p = number of flipped leaves
  leaves.forEach((l,i)=>{const f=i<p;if(f!==l.classList.contains('flip')){l.style.zIndex=200;l.classList.toggle('flip',f)}});
@@ -1015,7 +1018,8 @@ function go(n){
  prog(n);
 }
 const SEC=[['Introduction',6,8],['Desk research',9,12],['Interviews',13,17],['Insights',18,20]];
-$('prog').innerHTML=SEC.map(([t,a,b])=>`<div class="sg" style="flex:${b-a+1}"><span>${t}</span><b><i></i></b></div>`).join('');
+$('prog').innerHTML=SEC.map(([t,a,b])=>`<div class="sg" role="button" tabindex="0" style="flex:${b-a+1}"><span>${t}</span><b><i></i></b></div>`).join('');
+[...$('prog').children].forEach((el,i)=>{const j=()=>{stopAuto();go(SEC[i][1])};el.addEventListener('click',j);el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.stopPropagation();j()}})});
 function prog(n){$('prog').classList.toggle('off',n<6||n>=total-1);[...$('prog').children].forEach((el,i)=>{const[,a,b]=SEC[i];const f=n<a?0:n>b?1:(n-a+1)/(b-a+1);el.querySelector('i').style.width=f*100+'%';el.classList.toggle('on',n>=a&&n<=b)})}
 prog(0);
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}

@@ -122,8 +122,8 @@ body.deck.night{background:var(--grain),#2f4a5a}
 <style>
 .slide{position:absolute;inset:0;padding:84px 56px 46px;background:transparent;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,visibility .7s,transform .7s}
 .slide.on{opacity:1;visibility:visible;transform:none}
-.slide:not(#toc):not(#s-end){display:flex;flex-direction:column;justify-content:center}
-.mid{margin-block:26px 0}
+.slide:not(#toc):not(#s-end){display:flex;flex-direction:column;justify-content:flex-start}
+.mid{margin-block:34px 0}
 .slide h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;font-size:56px;line-height:1.06;margin:6px 0 4px;max-width:1500px}
 .slide .lab{font-weight:800;font-size:19px;color:#a8701c}
 .slide .pn{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:italic 19px Fraunces,Georgia,serif;color:#9a8262}
@@ -138,17 +138,18 @@ body.deck.night{background:var(--grain),#2f4a5a}
  <!-- Contents -->
  <section class="slide" id="toc" data-notes="The book closes, and this is what the next nine minutes look like: the brief and how we worked, what desk research showed, what three people told us, and what we take from it.">
 <style>
-#toc{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-#toc h2{font-size:70px;margin-bottom:40px}
+#toc{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+#toc h2{margin-bottom:34px}
 #toc ol{list-style:none;margin:0;padding:0}
 #toc li{display:flex;gap:18px;align-items:center;padding:24px 0;border-bottom:2px solid #e5d6b6;font-size:30px}
 #toc li:last-child{border-bottom:0}
 #toc li .n{font:600 30px Fraunces,Georgia,serif;color:#b67f22;width:58px}
 #toc li b{font-weight:800}
 #toc li svg{width:54px;height:54px;flex:none}
-#toc .vig{height:700px}
+#toc .vig{height:640px;margin-top:10px}
 </style>
   <div>
+   <div class="lab">Contents</div>
    <h2 class="fr">Table of contents</h2>
    <ol>
     <li><span class="n">01</span><span><b>Introduction:</b> Brief &amp; methodology</span></li>
@@ -372,7 +373,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
  <!-- 03 Daniel -->
  <section class="slide pers" id="s-leo" data-notes="Daniel has worked with Alex for years and was very confident about the site. The design puts photos of kids first. The traffic is decent with no ads, but sign-ups through the site are low, and nobody he knows can connect the site to donations. His quote sums up the organization: it's all Alex.">
 <style>
-.pers .g{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:center;margin-block:20px 0}
+.pers .g{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:center;margin-block:34px 0}
 .pers .por{background:var(--grain),#f0e2c2;border-radius:200px 200px 26px 26px;height:540px;position:relative;overflow:hidden}
 .pers .por > div{position:absolute;inset:0}
 .pers .nm{margin-top:14px;text-align:center}

@@ -1014,9 +1014,9 @@ function go(n){
  $('notes').textContent=nt||'';
  prog(n);
 }
-const SEC=[['Introduction',6,8],['Desk research',9,12],['Interviews',13,17],['Insights',18,21]];
+const SEC=[['Introduction',6,8],['Desk research',9,12],['Interviews',13,17],['Insights',18,20]];
 $('prog').innerHTML=SEC.map(([t,a,b])=>`<div class="sg" style="flex:${b-a+1}"><span>${t}</span><b><i></i></b></div>`).join('');
-function prog(n){$('prog').classList.toggle('off',n<6);[...$('prog').children].forEach((el,i)=>{const[,a,b]=SEC[i];const f=n<a?0:n>b?1:(n-a+1)/(b-a+1);el.querySelector('i').style.width=f*100+'%';el.classList.toggle('on',n>=a&&n<=b)})}
+function prog(n){$('prog').classList.toggle('off',n<6||n>=total-1);[...$('prog').children].forEach((el,i)=>{const[,a,b]=SEC[i];const f=n<a?0:n>b?1:(n-a+1)/(b-a+1);el.querySelector('i').style.width=f*100+'%';el.classList.toggle('on',n>=a&&n<=b)})}
 prog(0);
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}
 $('L0').addEventListener('click',()=>{if(step===0)go(1)});$('L0').style.cursor='pointer';

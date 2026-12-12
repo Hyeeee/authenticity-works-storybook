@@ -120,7 +120,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
  <div id="hint"></div>
 
 <style>
-.slide{position:absolute;inset:0;padding:64px 56px 46px;background:transparent;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,visibility .7s,transform .7s}
+.slide{position:absolute;inset:0;padding:84px 56px 46px;background:transparent;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,visibility .7s,transform .7s}
 .slide.on{opacity:1;visibility:visible;transform:none}
 .slide:not(#toc):not(#s-end){display:flex;flex-direction:column;justify-content:center}
 .mid{margin-block:26px 0}
@@ -529,7 +529,8 @@ body.deck.night{background:var(--grain),#2f4a5a}
 </div>
 
 <style>
-#prog{position:fixed;left:0;right:0;top:0;display:flex;gap:14px;padding:12px 22px 0;z-index:10;pointer-events:none}
+#prog{position:fixed;left:0;right:0;top:0;display:flex;gap:18px;padding:28px 40px 0;z-index:10;pointer-events:none;transition:opacity .6s}
+#prog.off{opacity:0}
 #prog .sg{display:flex;flex-direction:column;gap:7px}
 #prog .sg span{font:700 14px Nunito,sans-serif;color:#a8957a;transition:color .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #prog .sg.on span{color:#463526}
@@ -1012,9 +1013,9 @@ function go(n){
  $('notes').textContent=nt||'';
  prog(n);
 }
-const SEC=[['Story',0,5],['Introduction',6,8],['Desk research',9,12],['Interviews',13,17],['Insights',18,21]];
+const SEC=[['Introduction',6,8],['Desk research',9,12],['Interviews',13,17],['Insights',18,21]];
 $('prog').innerHTML=SEC.map(([t,a,b])=>`<div class="sg" style="flex:${b-a+1}"><span>${t}</span><b><i></i></b></div>`).join('');
-function prog(n){[...$('prog').children].forEach((el,i)=>{const[,a,b]=SEC[i];const f=n<a?0:n>b?1:(n-a+1)/(b-a+1);el.querySelector('i').style.width=f*100+'%';el.classList.toggle('on',n>=a&&n<=b)})}
+function prog(n){$('prog').classList.toggle('off',n<6);[...$('prog').children].forEach((el,i)=>{const[,a,b]=SEC[i];const f=n<a?0:n>b?1:(n-a+1)/(b-a+1);el.querySelector('i').style.width=f*100+'%';el.classList.toggle('on',n>=a&&n<=b)})}
 prog(0);
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}
 $('L0').addEventListener('click',()=>{if(step===0)go(1)});$('L0').style.cursor='pointer';

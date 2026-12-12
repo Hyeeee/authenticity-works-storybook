@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who is this story for</title>
+<meta name="claude:search" content="A storybook-style presentation deck about design research for a nonprofit that trains adults to help children. It opens as an illustrated picture book whose pages turn to tell a short story with three characters, then closes into a contents page and slides on the brief, desk research, stakeholder interviews and insights. Warm watercolor colors, hand-drawn characters and page-turn motion; arrow keys or buttons move between slides.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..600,100&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f8f1e2;--paper2:#efe3c7;--ink:#463526;--soft:#7a6550;--ochre:#b67f22;--mustard:#e7bf6a;--sage:#8daa86;--sky:#bfd8e2;--coral:#d9714f;--night:#2b3754;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .26 0 0 0 0 .16 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b086 100%);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+.fr{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;transform:translate(-50%,-50%)}
+/* book */
+#book{position:absolute;left:160px;top:70px;width:1280px;height:760px;perspective:2600px;transition:transform 1.1s cubic-bezier(.6,.05,.3,1),opacity .9s}
+#book.closed{transform:translateX(-320px)}
+#book.gone{opacity:0;transform:translateX(-320px) scale(.86)}
+#book::after{content:"";position:absolute;left:646px;top:8px;width:640px;height:760px;background:#e6d6b2;border-radius:0 10px 10px 0;box-shadow:0 26px 50px rgba(70,45,20,.28),inset -2px 0 0 #d4c09a,inset -5px 0 0 #efe2c4,inset -8px 0 0 #d4c09a;z-index:-1}
+#book::before{content:"";position:absolute;left:-6px;top:8px;width:640px;height:760px;background:#e6d6b2;border-radius:10px 0 0 10px;box-shadow:0 26px 50px rgba(70,45,20,.28),inset 2px 0 0 #d4c09a,inset 5px 0 0 #efe2c4;z-index:-1;opacity:1;transition:opacity .6s}
+#book.closed::before{opacity:0}
+.leaf{position:absolute;left:640px;top:0;width:640px;height:760px;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.55,.05,.3,1)}
+.leaf.flip{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--grain),var(--paper)}
+.face.r{border-radius:0 8px 8px 0}
+.face.l{transform:rotateY(180deg);border-radius:8px 0 0 8px}
+.face.r::after,.face.l::after{content:"";position:absolute;top:0;bottom:0;width:70px;pointer-events:none}
+.face.r::after{left:0;background:linear-gradient(90deg,rgba(80,55,25,.22),rgba(80,55,25,0))}
+.face.l::after{right:0;background:linear-gradient(270deg,rgba(80,55,25,.22),rgba(80,55,25,0))}
+.face svg{display:block;width:100%;height:100%}
+.cover{background:var(--grain),#dcae5c;padding:30px}
+.cover .panel{position:absolute;inset:30px;border-radius:6px;background:var(--grain),#faf3e3;box-shadow:inset 0 0 0 2px #c99a46,inset 0 0 0 9px #faf3e3,inset 0 0 0 10.5px #c99a46}
+.cover h1{position:absolute;left:0;right:0;top:66px;margin:0;text-align:center;font-weight:600;font-size:52px;line-height:1.04;color:#4a3626}
+.cover .by{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:21px;line-height:1.4;color:#5a4532}
+.cover .by b{display:block;font-weight:600;font-size:25px}
+.cover .art{position:absolute;left:40px;right:40px;top:178px;height:420px}
+.cover .spine{position:absolute;left:0;top:0;bottom:0;width:30px;background:linear-gradient(90deg,#b98a3c,#d9aa58 60%,#c99a4c)}
+.txt{padding:84px 74px 60px 84px}
+.txt p{margin:0 0 22px;font-size:29px;line-height:1.45;color:#4a3828}
+.txt p:first-child::first-letter{float:left;font-size:92px;line-height:.82;padding:8px 10px 0 0;color:#b67f22;font-weight:600}
+.txt .say{font-style:italic;color:#6a4a2e}
+.txt .spot{position:absolute;left:50%;bottom:86px;width:230px;height:130px;transform:translateX(-50%)}
+.txt .pg{position:absolute;bottom:32px;left:0;right:0;text-align:center;font-size:19px;font-style:italic;color:#8d7556}
+.endp{background:var(--grain),#e3c27c}
+#hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:19px;color:#6b5236;transition:opacity .5s}
+#hint button{font:700 18px Nunito,sans-serif;color:#fff;background:#b67f22;border:0;border-radius:30px;padding:12px 26px;margin:0 6px;cursor:pointer;box-shadow:0 4px 0 #8c6118}
+#hint button.alt{background:#faf3e3;color:#6b4a22;box-shadow:0 4px 0 #cdb184}
+</style>
+
+<div id="stage">
+ <div id="book" class="closed" aria-label="Storybook">
+  <div class="leaf" id="L0">
+   <div class="face r cover">
+    <div class="spine"></div>
+    <div class="panel">
+     <h1 class="fr">Who Is This<br>Story For?</h1>
+     <div class="art" id="art-cover"></div>
+     <div class="by fr"><b>A research story about Authenticity Works</b>Marin &amp; Peter · Research Methods, SVA IxD</div>
+    </div>
+   </div>
+   <div class="face l" id="art-1"></div>
+  </div>
+  <div class="leaf" id="L1">
+   <div class="face r txt fr">
+    <p>Once upon a time, there was a little place called Authenticity Works.</p>
+    <p>It believed one simple thing: <span class="say">when grown-ups lead with authenticity, children thrive.</span></p>
+    <p>So it didn’t teach the children. It helped the grown-ups around them.</p>
+    <div class="spot" id="spot-1"></div><div class="pg">1</div>
+   </div>
+   <div class="face l" id="art-2"></div>
+  </div>
+  <div class="leaf" id="L2">
+   <div class="face r txt fr">
+    <p>Leo built Authenticity Works a home on the web.</p>
+    <p><span class="say">“Show the children first,”</span> he said. People feel before they read.</p>
+    <p>The pictures were so lovely that everyone stopped to look. But very few found their way inside.</p>
+    <div class="spot" id="spot-2"></div><div class="pg">2</div>
+   </div>
+   <div class="face l" id="art-3"></div>
+  </div>
+  <div class="leaf" id="L3">
+   <div class="face r txt fr">
+    <p>Ruth helped pay for the work, and she was patient.</p>
+    <p><span class="say">“Help the grown-ups first,”</span> she said. <span class="say">“Then wait, and watch.”</span></p>
+    <p>In six months, she hoped, the children would show what had changed.</p>
+    <div class="spot" id="spot-3"></div><div class="pg">3</div>
+   </div>
+   <div class="face l" id="art-4"></div>
+  </div>
+  <div class="leaf" id="L4">
+   <div class="face r txt fr">
+    <p>Nora found the book first, the way she always does.</p>
+    <p>Her daughter had just invented a brand-new holiday: <span class="say">Christmas Even.</span></p>
+    <p>Nora loved the pictures on the website. But one small question would not go away: <span class="say">“Is this for me?”</span></p>
+    <div class="spot" id="spot-4"></div><div class="pg">4</div>
+   </div>
+   <div class="face l" id="art-5"></div>
+  </div>
+  <div class="leaf" id="L5">
+   <div class="face r txt fr">
+    <p>Three people. Three ways in.</p>
+    <p>Each one loved the story, but no one could see the whole of it yet.</p>
+    <p>So two curious students set out to listen.</p>
+    <div class="spot" id="spot-5"></div><div class="pg">5</div>
+   </div>
+   <div class="face l endp"></div>
+  </div>
+ </div>
+ <div id="hint"><button id="read">Read the story</button><button id="open" class="alt">Turn pages myself</button></div>
+
+<style>
+.slide{position:absolute;inset:0;padding:64px 92px 70px;background:var(--grain),var(--paper);box-shadow:inset 0 0 0 1px #e2d2ad,0 30px 60px rgba(70,45,20,.25);border-radius:6px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,visibility .7s,transform .7s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide:not(#toc):not(#s-end){display:flex;flex-direction:column}
+.mid{margin-block:auto 40px}
+.slide h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;font-size:52px;line-height:1.06;margin:6px 0 18px;max-width:1150px}
+.slide .lab{font-weight:800;font-size:19px;color:#a8701c}
+.slide .pn{position:absolute;bottom:24px;left:0;right:0;text-align:center;font:italic 19px Fraunces,Georgia,serif;color:#9a8262}
+.slide p,.slide li{font-size:22px;line-height:1.45}
+.slide .lede{font-size:25px;max-width:1000px;color:#5a4634;margin:0 0 26px}
+.note{font-size:17px!important;color:#8a7258}
+.card{background:#fffaf0;border-radius:18px;padding:24px 26px;box-shadow:0 2px 0 #e6d5b0,0 12px 24px rgba(90,60,25,.08)}
+.chip{display:inline-block;font-weight:700;font-size:16px;border-radius:20px;padding:3px 12px;margin:0 6px 6px 0}
+</style>
+
+ <!-- Contents -->
+ <section class="slide" id="toc" data-notes="The book closes, and this is what the next nine minutes look like: the brief and how we worked, what desk research showed, what three people told us, and what we take from it.">
+<style>
+#toc{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+#toc h2{font-size:70px;margin-bottom:40px}
+#toc ol{list-style:none;margin:0;padding:0}
+#toc li{display:flex;gap:18px;align-items:center;padding:24px 0;border-bottom:2px solid #e5d6b6;font-size:30px}
+#toc li:last-child{border-bottom:0}
+#toc li .n{font:600 30px Fraunces,Georgia,serif;color:#b67f22;width:58px}
+#toc li b{font-weight:800}
+#toc li svg{width:54px;height:54px;flex:none}
+#toc .vig{height:700px}
+</style>
+  <div>
+   <h2 class="fr">Table of contents</h2>
+   <ol>
+    <li><span class="n">01</span><span><b>Introduction:</b> Brief &amp; methodology</span></li>
+    <li><span class="n">02</span><span><b>Desk Research &amp; Ecosystem Audit</b></span></li>
+    <li><span class="n">03</span><span><b>Primary Research:</b> Stakeholder interviews</span></li>
+    <li><span class="n">04</span><span><b>Strategic Insights:</b> Core takeaways</span></li>
+   </ol>
+  </div>
+  <div class="vig" id="art-toc"></div>
+ </section>
+
+ <!-- 01 brief -->
+ <section class="slide" id="s-brief" data-notes="Authenticity Works is the flagship of the Children's Arts Guild. Its whole idea is that kids do better when the adults around them are more authentic, so it trains adults, not kids. The brief asked us to look at partners and donors: how they see AW and what would make the adult-to-child link clear. Our hunt statement is on the right.">
+<style>
+#s-brief .g{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+#s-brief .who{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}
+#s-brief .facts{margin:18px 0 0;padding:0;list-style:none}
+#s-brief .facts li{display:flex;gap:14px;padding:13px 0;border-top:2px dashed #eadcbc;font-size:23px}
+#s-brief .facts li b{color:#a8701c;min-width:150px}
+#s-brief .hunt{background:var(--grain),#2f4a5a;color:#f8efdc;border-radius:22px;padding:34px 36px;position:relative;overflow:hidden}
+#s-brief .hunt h3{font:700 19px Nunito,sans-serif;color:#f2c96b;margin:0 0 10px}
+#s-brief .hunt q{display:block;font:500 40px/1.22 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;quotes:none}
+#s-brief .brief{margin-top:22px}
+#s-brief .brief h3{font:800 19px Nunito,sans-serif;color:#a8701c;margin:0 0 8px}
+</style>
+  <div class="lab">01 · Introduction</div>
+  <h2>The brief: help people see how helping adults helps kids</h2>
+  <div class="g mid">
+   <div class="card">
+    <div class="who"><div id="art-house" style="height:140px"></div>
+     <div><p style="margin:0;font-size:24px"><b>Authenticity Works</b> is the flagship initiative of the Children’s Arts Guild, a New York nonprofit active since 2011.</p></div></div>
+    <ul class="facts">
+     <li><b>Its belief</b><span>“When adults lead with authenticity, children thrive.”</span></li>
+     <li><b>Who it trains</b><span>Educators, parents and caregivers, health professionals</span></li>
+     <li><b>Who it is for</b><span>Children, who never meet the organization</span></li>
+     <li><b>What it reports</b><span>2,500+ adults reached in 2026, no outcome data for kids</span></li>
+    </ul>
+   </div>
+   <div>
+    <div class="hunt"><h3>Our hunt statement</h3><q>Find out what partners and donors need to see, hear and trust to believe that training adults changes children’s lives.</q></div>
+    <div class="brief card"><h3>What the brief asked</h3><p style="margin:0">Understand how partners and donors see Authenticity Works today, what they value, and how to make the link between adult programs and child outcomes clear and compelling.</p></div>
+   </div>
+  </div>
+  <div class="pn">1</div>
+ </section>
+
+ <!-- 01 method -->
+ <section class="slide" id="s-method" data-notes="We started with desk research on the site, the book, Substack and peer organizations. Then we wrote a separate guide for each person, ran three 30-minute Zoom interviews where one of us led and the other took notes, and coded every transcript with the six class codes in FigJam and Sheets.">
+<style>
+#s-method .path{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+#s-method .path svg.road{position:absolute;left:0;top:50px;width:100%;height:120px;z-index:0}
+#s-method .st{position:relative;z-index:1;text-align:center}
+#s-method .st .ic{width:190px;height:190px;margin:0 auto 10px;border-radius:50%;background:#fffaf0;box-shadow:0 0 0 6px #f0e2c2,0 10px 20px rgba(90,60,25,.12);display:grid;place-items:center}
+#s-method .st .ic svg{width:130px;height:130px}
+#s-method .st h3{font:600 32px Fraunces,Georgia,serif;margin:6px 0 6px}
+#s-method .st p{font-size:21px;margin:0;color:#5f4b38}
+#s-method .ppl{display:flex;gap:22px;align-items:center;margin-top:48px;background:#fffaf0;border-radius:18px;padding:16px 24px;box-shadow:0 2px 0 #e6d5b0}
+#s-method .ppl .p{display:flex;gap:12px;align-items:center;flex:1}
+#s-method .ppl .p div:first-child{width:96px;height:96px;flex:none}
+#s-method .ppl b{display:block;font-size:26px}
+#s-method .ppl span{font-size:19px;color:#7a6550}
+</style>
+  <div class="lab">01 · Introduction</div>
+  <h2>How we worked, over five weeks</h2>
+  <div class="mid"><div class="path">
+   <svg class="road" viewBox="0 0 1400 120" preserveAspectRatio="none"><path d="M150 60 C 350 -10, 450 130, 700 60 S 1050 -10, 1250 60" fill="none" stroke="#d9c39a" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/></svg>
+   <div class="st"><div class="ic" id="ic-desk"></div><h3>Desk research</h3><p>The website, the book, Substack, press, and peer organizations</p></div>
+   <div class="st"><div class="ic" id="ic-guide"></div><h3>Interview guides</h3><p>One guide per person, with a website walk-through for the parent</p></div>
+   <div class="st"><div class="ic" id="ic-talk"></div><h3>Three interviews</h3><p>About 30 minutes each on Zoom. One of us led, the other took notes</p></div>
+   <div class="st"><div class="ic" id="ic-code"></div><h3>Coding &amp; synthesis</h3><p>Six color codes in FigJam and Sheets, then grouping and How Might We</p></div>
+  </div>
+  <div class="ppl">
+   <div class="p"><div id="b-leo-s"></div><div><b>Leo</b><span>Organization affiliate · built the AW website</span></div></div>
+   <div class="p"><div id="b-ruth-s"></div><div><b>Ruth</b><span>Donor · foundation that funds AW</span></div></div>
+   <div class="p"><div id="b-nora-s"></div><div><b>Nora</b><span>Parent of two girls, 4½ and 2½</span></div></div>
+  </div>
+  <p class="note" style="margin-top:12px">Names have been changed.</p></div>
+  <div class="pn">2</div>
+ </section>
+
+ <!-- 02 ecosystem -->
+ <section class="slide" id="s-eco" data-notes="This map is the key idea from desk research. Money and credibility flow in from the left and top. The benefit has to travel through Alex and the team, then through an adult, before it reaches a child. Children never meet the organization, so every claim about kids is second-hand.">
+<style>
+#s-eco svg{width:100%;height:620px;display:block}
+#s-eco text{font-family:Nunito,sans-serif;fill:#463526}
+</style>
+  <div class="lab">02 · Desk research &amp; ecosystem audit</div>
+  <h2>Every benefit has to travel through an adult</h2>
+  <div id="art-eco" class="mid" style="margin-bottom:10px"></div>
+  <div class="pn">3</div>
+ </section>
+
+ <!-- 02 channels -->
+ <section class="slide" id="s-chan" data-notes="We went through every channel. There are lots of ways in for adults, but the impact numbers only count adults. The book is the clearest explanation of the method. And across podcasts, press and the site, Alex is the main voice.">
+<style>
+#s-chan .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+#s-chan .card{padding:22px 20px;display:flex;flex-direction:column}
+#s-chan .card .ic{height:130px;margin-bottom:10px}
+#s-chan .card h3{font:600 27px Fraunces,Georgia,serif;margin:0 0 8px}
+#s-chan .card p{font-size:20px;margin:0 0 12px;color:#5a4634;flex:1}
+#s-chan .card .so{font-size:19px;font-weight:700;color:#a8701c;border-top:2px dashed #eadcbc;padding-top:10px}
+#s-chan .card.hot{box-shadow:0 0 0 3px #d9714f,0 12px 24px rgba(90,60,25,.1)}
+</style>
+  <div class="lab">02 · Desk research &amp; ecosystem audit</div>
+  <h2>Many doors for adults, one voice, and no proof for kids</h2>
+  <p class="lede">We audited each place someone might meet Authenticity Works.</p>
+  <div class="row mid">
+   <div class="card hot"><div class="ic" id="ch-web"></div><h3>Website</h3><p>Workshops, a parent cohort, the book, resources, an AI companion, five ways to give.</p><div class="so">Impact counts adults only. Says “evidence based” but shows no evidence.</div></div>
+   <div class="card"><div class="ic" id="ch-book"></div><h3>The book</h3><p><i>For Real</i>, a guide for adults built around the WHOLE practice, with creative exercises.</p><div class="so">The clearest explanation of the method.</div></div>
+   <div class="card"><div class="ic" id="ch-sub"></div><h3>Substack</h3><p>Framed as a movement of caring adults.</p><div class="so">Speaks to adults, not about kids’ change.</div></div>
+   <div class="card"><div class="ic" id="ch-vid"></div><h3>Video</h3><p>No YouTube channel found. Instagram, LinkedIn and Facebook instead.</p><div class="so">Nobody can see a workshop happen.</div></div>
+   <div class="card"><div class="ic" id="ch-mic"></div><h3>Podcasts &amp; press</h3><p>Boundless Authenticity podcast, Education Talk Radio, a Kirkus review.</p><div class="so">Alex is the main voice everywhere.</div></div>
+  </div>
+  <div class="pn">4</div>
+ </section>
+
+ <!-- 02 peers -->
+ <section class="slide" id="s-peer" data-notes="Most peers either teach kids directly, like CASEL and Second Step, or support adults. The ones closest to AW's model, Hand in Hand and Contentment, still work hard to show what changes for kids. AW only shows adults reached. That is the gap.">
+<style>
+#s-peer .g{display:grid;grid-template-columns:.8fr 1.6fr;gap:30px}
+#s-peer h3{font:600 28px Fraunces,Georgia,serif;margin:0 0 6px}
+#s-peer .sub{font-size:18px;color:#7a6550;margin:0 0 16px}
+#s-peer .k{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:2px dashed #eadcbc}
+#s-peer .k svg{width:64px;height:64px;flex:none}
+#s-peer .k b{display:block;font-size:22px}
+#s-peer .k span{font-size:17px;color:#6a5440}
+#s-peer .bar{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:center;margin:12px 0}
+#s-peer .bar b{font-size:21px;line-height:1.2}
+#s-peer .tr{background:#efe3c7;border-radius:12px;height:46px;position:relative;overflow:hidden}
+#s-peer .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:12px;background:#9cb995;display:flex;align-items:center;padding-left:14px;font-style:normal;font-size:16px;font-weight:700;color:#2f4530;white-space:nowrap;animation:grow 1.4s cubic-bezier(.3,.8,.3,1) both}
+#s-peer .tr i.me{background:#d9714f;color:#fff}
+#s-peer .tr em{position:absolute;left:calc(var(--w) + 14px);top:0;bottom:0;display:flex;align-items:center;font-style:normal;font-size:16px;color:#6a5440;font-weight:600}
+@keyframes grow{from{width:0}}
+#s-peer .take{margin-top:18px;background:var(--grain),#2f4a5a;color:#f8efdc;border-radius:16px;padding:18px 24px;font-size:22px}
+</style>
+  <div class="lab">02 · Desk research &amp; ecosystem audit</div>
+  <h2>Peers that work through adults still show what changes for kids</h2>
+  <div class="g mid">
+   <div class="card">
+    <h3>Teach children directly</h3><p class="sub">Measure student skills</p>
+    <div class="k" id="pk1"></div>
+    <div class="k" id="pk2"></div>
+    <h3 style="margin-top:16px">Youth mental health</h3>
+    <div class="k" id="pk3"></div>
+   </div>
+   <div class="card">
+    <h3>Help children through adults</h3><p class="sub">How clearly each one shows change in children (our read from desk research, not a measured score)</p>
+    <div class="bar"><b>The Contentment Foundation</b><div class="tr" style="--w:78%"><i style="width:78%">Students reached + theory of change</i></div></div>
+    <div class="bar"><b>Hand in Hand Parenting</b><div class="tr" style="--w:64%"><i style="width:64%">Parent stories, cost per parent</i><em></em></div></div>
+    <div class="bar"><b>Center for Courage &amp; Renewal</b><div class="tr" style="--w:48%"><i style="width:48%">Outside evaluation</i><em>student impact via teacher quotes</em></div></div>
+    <div class="bar"><b>Authenticity Works</b><div class="tr" style="--w:14%"><i class="me" style="width:14%">Adults</i><em>number of adults reached only</em></div></div>
+    <div class="take">The gap: Authenticity Works explains <b>why</b> adults matter, but never shows <b>what changed</b> for a child.</div>
+   </div>
+  </div>
+  <div class="pn">5</div>
+ </section>
+
+ <!-- 02 theory of change -->
+ <section class="slide" id="s-toc2" data-notes="Here is our rough theory of change, mapped back from the long-term goal. The site only shows step one, the number of adults trained. Steps two to five are what donors are asked to take on faith. Our interviews tried to find where people stop believing.">
+<style>
+#s-toc2 svg{width:100%;height:620px;display:block}
+#s-toc2 text{font-family:Nunito,sans-serif;fill:#463526}
+</style>
+  <div class="lab">02 · Desk research &amp; ecosystem audit</div>
+  <h2>The site shows step one. Donors are asked to believe the rest.</h2>
+  <div id="art-path" class="mid"></div>
+  <div class="pn">6</div>
+ </section>
+
+ <!-- 03 people -->
+ <section class="slide" id="s-ppl" data-notes="We talked to three people who each see AW from a different side: Leo built the website, Ruth's foundation funds the work, and Nora is a parent who had never been to a workshop. Names are changed.">
+<style>
+#s-ppl .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+#s-ppl .card{text-align:center;padding:26px 26px 22px}
+#s-ppl .pt{width:260px;height:260px;margin:0 auto 6px}
+#s-ppl h3{font:600 40px Fraunces,Georgia,serif;margin:0}
+#s-ppl .role{font-weight:800;font-size:19px;color:#a8701c;margin:2px 0 12px}
+#s-ppl p{font-size:22px;margin:0 0 6px;color:#5a4634}
+#s-ppl .meta{font-size:19px;color:#8a7258;border-top:2px dashed #eadcbc;margin-top:12px;padding-top:10px}
+</style>
+  <div class="lab">03 · Primary research</div>
+  <h2>We listened to three people who see it from three sides</h2>
+  <div class="g mid" style="margin-bottom:0">
+   <div class="card"><div class="pt" id="p-leo"></div><h3>Leo</h3><div class="role">Organization affiliate</div><p>Web designer who built the Authenticity Works site and still works with Alex.</p><div class="meta">Peter led · about 30 min</div></div>
+   <div class="card"><div class="pt" id="p-ruth"></div><h3>Ruth</h3><div class="role">Donor</div><p>Works at a foundation that funds Authenticity Works, and has known it from the start.</p><div class="meta">Peter led · Dec 11</div></div>
+   <div class="card"><div class="pt" id="p-nora"></div><h3>Nora</h3><div class="role">Parent</div><p>Mom of two girls, 4½ and 2½. Has never attended a workshop. Owns the book.</p><div class="meta">Marin led · Dec 4 · 32 min</div></div>
+  </div>
+  <p class="note" style="text-align:center;margin:14px 0 30px">Names have been changed.</p>
+  <div class="pn">7</div>
+ </section>
+
+ <!-- 03 coding -->
+ <section class="slide" id="s-code" data-notes="We coded with the six class codes. For Nora, I colored the exact phrases in the transcript instead of whole answers, 59 phrases in all. Most fell under attention-catching insight. Here is one answer as it looks in our sheet.">
+<style>
+#s-code .g{display:grid;grid-template-columns:.9fr 1.3fr;gap:30px}
+#s-code .cb{display:grid;grid-template-columns:260px 1fr 50px;gap:14px;align-items:center;margin:18px 0}
+#s-code .cb b{font-size:22px}
+#s-code .cb .t{height:36px;background:#efe3c7;border-radius:8px;overflow:hidden}
+#s-code .cb .t i{display:block;height:100%;border-radius:8px;animation:grow 1.3s cubic-bezier(.3,.8,.3,1) both}
+#s-code .cb span{font:600 28px Fraunces,Georgia,serif;text-align:right}
+#s-code .tx{font-size:26px;line-height:1.6;color:#2d2219}
+#s-code .tx .w{font-weight:700}
+#s-code .sp{font:800 19px Nunito,sans-serif;color:#8a7258;margin-bottom:8px}
+</style>
+  <div class="lab">03 · Primary research</div>
+  <h2>We colored the exact words, not whole answers</h2>
+  <div class="g mid">
+   <div class="card">
+    <div class="sp">Nora’s transcript · 59 coded phrases</div>
+    <div id="code-bars"></div>
+    <p class="note" style="margin:14px 0 0">Leo’s interview: 15 coded notes in FigJam, mostly attention-catching and suggestions.</p>
+   </div>
+   <div class="card">
+    <div class="sp">Nora, 12:29 and 22:47</div>
+    <p class="tx">“I think <span class="w" style="color:#d9822b">depending on the topic and who it was coming from</span>, I think yes. I will say that I think <span class="w" style="color:#d9822b">our interest in that would be highest when we are having more issues</span>.”</p>
+    <p class="tx">“I think <span class="w" style="color:#c43d33">the nav is a little bit funky</span>… <span class="w" style="color:#4f8a3e">I do appreciate the large photos to have it start with because it really sets the tone</span>… <span class="w" style="color:#d9822b">So I don’t actually know if I’m the audience for this.</span> I think <span class="w" style="color:#7a5bb0">having the image of the book at the bottom works</span>… <span class="w" style="color:#b0558a">I just still have more questions.</span>”</p>
+   </div>
+  </div>
+  <div class="pn">8</div>
+ </section>
+
+ <!-- 03 Leo -->
+ <section class="slide pers" id="s-leo" data-notes="Leo has worked with Alex for years and was very confident about the site. The design puts photos of kids first. The traffic is decent with no ads, but sign-ups through the site are low, and nobody he knows can connect the site to donations. His quote sums up the organization: it's all Alex.">
+<style>
+.pers .g{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:center;margin-block:auto 30px}
+.pers .por{background:var(--grain),#f0e2c2;border-radius:200px 200px 26px 26px;height:540px;position:relative;overflow:hidden}
+.pers .por > div{position:absolute;inset:0}
+.pers .nm{margin-top:14px;text-align:center}
+.pers .nm b{font:600 38px Fraunces,Georgia,serif;display:block}
+.pers .nm span{font-weight:800;font-size:19px;color:#a8701c}
+.pers blockquote{margin:10px 0 30px;font:500 54px/1.12 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;color:#3c2c1f}
+.pers ul{list-style:none;margin:0;padding:0}
+.pers li{display:grid;grid-template-columns:22px 1fr;gap:16px;padding:16px 0;border-top:2px dashed #eadcbc;font-size:25px;line-height:1.4}
+.pers li i{width:20px;height:20px;border-radius:50%;margin-top:9px}
+</style>
+  <div class="lab">03 · Primary research · Organization affiliate</div>
+  <div class="g">
+   <div><div class="por"><div id="pp-leo"></div></div><div class="nm"><b>Leo</b><span>Built the Authenticity Works website</span></div></div>
+   <div>
+    <blockquote>“It’s all him. He’s driving everything.”</blockquote>
+    <ul>
+     <li><i style="background:#7a5bb0"></i><span>Designed the homepage so nothing “got in the way of the message”: <b>photos of kids first</b>, then Alex’s motto, then workshops.</span></li>
+     <li><i style="background:#c43d33"></i><span>About <b>2,000 visitors a month</b> with no ads, but workshop sign-ups through the site are <b>“pretty low.”</b></span></li>
+     <li><i style="background:#c43d33"></i><span>Has no access to donation data, so <b>nobody can link the site to giving</b>.</span></li>
+     <li><i style="background:#d9822b"></i><span>Still says he is “not seeing anything that isn’t working” on the site.</span></li>
+     <li><i style="background:#3f7fc8"></i><span>Would add <b>video of Alex at work</b> “so people can actually see what it is.”</span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="pn">9</div>
+ </section>
+
+ <!-- 03 Ruth -->
+ <section class="slide pers" id="s-ruth" data-notes="Ruth's foundation funds AW, and she has known it from the beginning. She sees this as social-emotional skill work that books cannot teach, and more needed now that times change so fast. The first pilot trained adults first, and they expect to see behavior change in about six months. This comes from our notes; we are still reviewing the recording.">
+  <div class="lab">03 · Primary research · Donor</div>
+  <div class="g">
+   <div><div class="por"><div id="pp-ruth"></div></div><div class="nm"><b>Ruth</b><span>Funds the work through a foundation</span></div></div>
+   <div>
+    <blockquote>Social-emotional skills are work we need, and “you cannot learn from books.”</blockquote>
+    <ul>
+     <li><i style="background:#4f8a3e"></i><span>Has known Authenticity Works <b>from the start</b> and keeps supporting it.</span></li>
+     <li><i style="background:#d9822b"></i><span>Times are <b>changing faster</b> (AI, the pandemic), which makes the work feel more needed.</span></li>
+     <li><i style="background:#7a5bb0"></i><span>The first pilot <b>trained the adults first</b>, then checks whether anything needs to change: “do, then evaluate.”</span></li>
+     <li><i style="background:#3f7fc8"></i><span>Expects to see <b>behavior change in about six months</b> and connect it to the work.</span></li>
+    </ul>
+    <p class="note" style="margin-top:14px">From our interview notes. We are still reviewing the recording.</p>
+   </div>
+  </div>
+  <div class="pn">10</div>
+ </section>
+
+ <!-- 03 Nora -->
+ <section class="slide pers" id="s-nora" data-notes="Nora was the most surprising. Her own idea of authenticity matches AW's almost word for word. She'd go to a workshop when a need comes up and it comes from someone she trusts. She found the book first. On the homepage she loved the photos but could not tell whether a parent can join, thought it might be art therapy, and was not sure who 'health professionals' meant.">
+  <div class="lab">03 · Primary research · Parent</div>
+  <div class="g">
+   <div><div class="por"><div id="pp-nora"></div></div><div class="nm"><b>Nora</b><span>Mom of two, has never been to a workshop</span></div></div>
+   <div>
+    <blockquote>“I don’t actually know if I’m the audience for this.”</blockquote>
+    <ul>
+     <li><i style="background:#d9822b"></i><span>Authenticity is kids <b>“coming up with things on their own,”</b> like her daughter’s <i>Christmas Even</i>.</span></li>
+     <li><i style="background:#d9822b"></i><span>Would join a workshop <b>“depending on the topic and who it was coming from,”</b> mostly when a problem comes up.</span></li>
+     <li><i style="background:#7a5bb0"></i><span>Asks <b>mom friends</b> first, then <b>books and their authors</b>. She owns the AW book but hadn’t read it.</span></li>
+     <li><i style="background:#c43d33"></i><span>On the homepage: loved the photos, but guessed <b>art therapy</b> and wasn’t sure who <b>“health professionals”</b> means.</span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="pn">11</div>
+ </section>
+
+ <!-- 04 insights -->
+ <section class="slide" id="s-ins" data-notes="Four takeaways. One: the photos win people over, but the next step is unclear. Two: trust travels through people, mostly Alex. Three: everyone can see the adults, but nobody can see the change in kids yet. Four: parents look for help when a need comes up.">
+<style>
+#s-ins .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#s-ins .card{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start;padding:30px 30px}
+#s-ins .card .ic{height:150px}
+#s-ins h3{font:600 33px/1.12 Fraunces,Georgia,serif;margin:0 0 8px}
+#s-ins p{font-size:21px;margin:0 0 12px;color:#5a4634}
+#s-ins .ev{display:flex;flex-wrap:wrap;gap:6px}
+#s-ins .ev span{font-size:17px;font-weight:700;background:#f3e6c9;color:#6b4a22;border-radius:14px;padding:3px 10px}
+</style>
+  <div class="lab">04 · Strategic insights</div>
+  <h2>Four things we heard across all three stories</h2>
+  <div class="g mid">
+   <div class="card"><div class="ic" id="in1"></div><div><h3>The photos win people over, but the next step is unclear</h3><p>People feel the warmth right away. Then they can’t tell whether it’s for them or how to join.</p><div class="ev"><span>Nora: “not sure I’m the audience”</span><span>Leo: sign-ups “pretty low”</span></div></div></div>
+   <div class="card"><div class="ic" id="in2"></div><div><h3>Trust travels through people, mostly Alex</h3><p>People come in through someone they know or a book’s author, not through the website.</p><div class="ev"><span>Leo: “It’s all him”</span><span>Nora: mom friends, then books</span><span>Ruth: known AW from the start</span></div></div></div>
+   <div class="card"><div class="ic" id="in3"></div><div><h3>Everyone sees the adults. No one sees the change in kids yet.</h3><p>The site counts adults trained. A child’s own words, like <i>Christmas Even</i>, are the kind of sign parents already notice.</p><div class="ev"><span>Desk research: step 1 only</span><span>Ruth: waiting 6 months for data</span></div></div></div>
+   <div class="card"><div class="ic" id="in4"></div><div><h3>Parents look for help when a need comes up</h3><p>A general workshop is easy to skip. A specific topic at the right moment is not.</p><div class="ev"><span>Nora: “when we are having more issues”</span><span>Nora: talking before kindergarten</span></div></div></div>
+  </div>
+  <div class="pn">12</div>
+ </section>
+
+ <!-- 04 HMW -->
+ <section class="slide" id="s-hmw" data-notes="These turn the takeaways into questions we'll design recommendations for. The first one has the strongest evidence, from both Leo and Nora.">
+<style>
+#s-hmw .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+#s-hmw .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+#s-hmw .card .ic{height:260px;background:var(--grain),#f0e2c2}
+#s-hmw .card div.b{padding:22px 24px 24px}
+#s-hmw .card .h{font:800 19px Nunito,sans-serif;color:#a8701c;margin-bottom:6px}
+#s-hmw .card p.q{font:500 33px/1.2 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;margin:0 0 12px;color:#3c2c1f}
+#s-hmw .card p.f{font-size:20px;color:#6a5440;margin:0}
+#s-hmw .card.top{box-shadow:0 0 0 3px #d9714f,0 12px 24px rgba(90,60,25,.1)}
+</style>
+  <div class="lab">04 · Strategic insights</div>
+  <h2>How might we…</h2>
+  <div class="g mid">
+   <div class="card top"><div class="ic" id="hm1"></div><div class="b"><div class="h">Strongest evidence</div><p class="q">…help each visitor see right away whether Authenticity Works is for them, and how to join?</p><p class="f">From takeaways 1 and 4</p></div></div>
+   <div class="card"><div class="ic" id="hm2"></div><div class="b"><div class="h">For donors and parents</div><p class="q">…show what changes for children, in a way both donors and parents trust?</p><p class="f">From takeaway 3</p></div></div>
+   <div class="card"><div class="ic" id="hm3"></div><div class="b"><div class="h">Beyond the website</div><p class="q">…use the book and the people who already trust Alex as ways in?</p><p class="f">From takeaway 2</p></div></div>
+  </div>
+  <div class="pn">13</div>
+ </section>
+
+ <!-- 04 next -->
+ <section class="slide" id="s-next" data-notes="What we are still unsure about: we have one person per group, so we can't generalize yet. We need to ask Alex whether parents are supposed to join directly or through schools. And Ruth's notes are short. Next we compare with the other teams' interviews and turn the HMWs into two or three recommendations for the final on December 16.">
+<style>
+#s-next .g{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+#s-next h3{font:600 36px Fraunces,Georgia,serif;margin:0 0 12px}
+#s-next ul{margin:0;padding:0;list-style:none}
+#s-next li{padding:20px 0;border-top:2px dashed #eadcbc;font-size:26px}
+#s-next ol{margin:0;padding:0;list-style:none;counter-reset:s}
+#s-next ol li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+#s-next ol li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:#2f4a5a;color:#f8efdc;display:grid;place-items:center;font:600 19px Fraunces,Georgia,serif}
+</style>
+  <div class="lab">04 · Strategic insights</div>
+  <h2>What we still don’t know, and what comes next</h2>
+  <div class="g mid">
+   <div class="card"><h3>Still unsure</h3><ul>
+    <li><b>One person per group.</b> We can’t generalize from three interviews yet.</li>
+    <li><b>Are parents meant to join directly,</b> or only through schools? Nora’s confusion might be a design choice. We need to ask Alex.</li>
+    <li><b>Ruth’s interview notes are short.</b> We will check them against the recording.</li>
+   </ul></div>
+   <div class="card"><h3>Next steps</h3><ol>
+    <li><span>Compare with the other teams’ parent and educator interviews.</span></li>
+    <li><span>Turn the three How Might We questions into 2 or 3 recommendations.</span></li>
+    <li><span>Build one visualization for the final presentation on Dec 16.</span></li>
+   </ol></div>
+  </div>
+  <div class="pn">14</div>
+ </section>
+
+ <!-- end -->
+ <section class="slide" id="s-end" data-notes="Thank you. Happy to take questions.">
+<style>
+#s-end{background:var(--grain),#2f4a5a;color:#f8efdc;display:flex;align-items:center;overflow:hidden}
+#s-end h2{color:#f8efdc;font-size:76px}
+#s-end p{font-size:26px;color:#e8dcc2;max-width:560px}
+#s-end .art{position:absolute;right:0;bottom:0;width:960px;height:900px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+#s-end > div:first-child{position:relative;z-index:1}
+</style>
+  <div>
+   <div class="lab" style="color:#f2c96b">The end, for now</div>
+   <h2>Thank you</h2>
+   <p>Marin &amp; Peter · Research Methods, SVA IxD · Fall 2026</p>
+   <p style="font-size:20px;color:#c9bca0">Client: Authenticity Works, an initiative of the Children’s Arts Guild</p>
+  </div>
+  <div class="art" id="art-end"></div>
+ </section>
+</div>
+
+<style>
+#bar{position:fixed;right:16px;bottom:14px;display:flex;gap:10px;align-items:center;background:rgba(58,42,28,.82);color:#f8efdc;border-radius:30px;padding:6px 8px;transition:opacity .4s;z-index:10}
+#bar button{font:700 15px Nunito,sans-serif;color:#f8efdc;background:transparent;border:0;border-radius:22px;min-width:44px;height:40px;padding:0 14px;cursor:pointer}
+#bar button:hover,#bar button:focus-visible{background:rgba(255,255,255,.16);outline:none}
+#bar span{font-size:14px;min-width:64px;text-align:center}
+#bar.hide{opacity:0}
+#notes{position:fixed;right:16px;bottom:66px;width:min(900px,92vw);background:#fffaf0;color:#3c2c1f;border-radius:14px;padding:16px 20px;font-size:17px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:11}
+#notes.on{display:block}
+</style>
+<div id="bar"><button id="prev" aria-label="Previous">←</button><span id="cnt"></span><button id="next" aria-label="Next">→</button><button id="nb">Notes</button></div>
+<div id="notes"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+  <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+  <radialGradient id="glow"><stop offset="0" stop-color="#fff1b8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd970" stop-opacity=".5"/><stop offset="1" stop-color="#ffd970" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lamp"><stop offset="0" stop-color="#ffe7a6" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4dfae"/><stop offset="1" stop-color="#f8f0de"/></linearGradient>
+  <linearGradient id="skyCool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe2e6"/><stop offset="1" stop-color="#f6efdf"/></linearGradient>
+  <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25304d"/><stop offset=".7" stop-color="#4b5d84"/><stop offset="1" stop-color="#7d86a3"/></linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7c98e"/><stop offset="1" stop-color="#f1dcae"/></linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbef"/><stop offset="1" stop-color="#f3e6c8"/></linearGradient>
+  <linearGradient id="can" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9c8d6"/><stop offset="1" stop-color="#7ea5b8"/></linearGradient>
+ </defs>
+</svg>
+
+<style>
+@keyframes sway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+@keyframes paint{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fly{0%{transform:translate(-120px,30px)}100%{transform:translate(720px,-60px)}}
+@keyframes rise{0%{transform:translateY(40px) scale(.6);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(-260px) scale(1);opacity:0}}
+@keyframes drop{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(120px);opacity:0}}
+@keyframes grow2{0%,10%{transform:scale(.55)}60%,100%{transform:scale(1)}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(14px,-18px)}66%{transform:translate(-10px,-6px)}}
+@keyframes draw{0%{stroke-dashoffset:var(--l)}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes flipcal{0%,70%{transform:rotateX(0)}85%,100%{transform:rotateX(-180deg);opacity:0}}
+@keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.8}100%{transform:translateY(-40px);opacity:0}}
+@keyframes walk{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@keyframes cloud{0%{transform:translateX(-60px)}100%{transform:translateX(60px)}}
+@keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+svg .a{transform-box:fill-box}
+.blink{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+</style>
+
+<script>
+{
+const K='#463526',SK='#f6d6bc',SKD='#e5b493',CH='#ee9a86';
+const SW='stroke="'+K+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+const $=id=>document.getElementById(id);
+const put=(id,s)=>{const e=$(id);if(e)e.innerHTML=s};
+const svg=(vb,body,extra='')=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${extra}>${body}</svg>`;
+const lim=(d,c,w)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const hand=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${SK}" ${SW}/>`;
+const shoe=(x,y,c='#5a4232',f=1)=>`<path d="M${x-12*f} ${y}c0-10 6-14 14-14s12 6 12 14z" fill="${c}" ${SW}/>`;
+
+/* characters */
+const CH_={
+ leo:{hair:'#5b3e2b',style:'short',beard:1,glasses:1,top:'#5f9a96',top2:'#4d827f',bottom:'#4f5d75'},
+ ruth:{hair:'#dcd8d0',style:'bun',glasses:1,top:'#d9a54c',top2:'#bf8c37',bottom:'#8f7088'},
+ nora:{hair:'#9b5a38',style:'long',top:'#e9a08a',top2:'#d08470',bottom:'#5f7f9a'},
+ kid:{hair:'#6b4630',style:'pig',top:'#e8bb57',top2:'#cf9f3c',bottom:'#8fb6c9'},
+ sis:{hair:'#7a5236',style:'bob',top:'#9cc3a0',top2:'#82a986',bottom:'#e9a08a'},
+ grown:{hair:'#3f2c22',style:'curly',top:'#7fa6b5',top2:'#66899a',bottom:'#5d5a73',skin:'#c99272',skinD:'#a97658'}
+};
+function head(o){
+ const{x,y,r}=o,h=o.hair,sk=o.skin||SK,skd=o.skinD||SKD;let s='';
+ if(o.style==='long')s+=`<path d="M${x-r*1.05} ${y-r*.15}C${x-r*1.38} ${y+r*1.1} ${x-r*1.2} ${y+r*1.95} ${x-r*.55} ${y+r*2.05}L${x+r*.55} ${y+r*2.05}C${x+r*1.2} ${y+r*1.95} ${x+r*1.38} ${y+r*1.1} ${x+r*1.05} ${y-r*.15}C${x+r*.95} ${y-r*1.3} ${x-r*.95} ${y-r*1.3} ${x-r*1.05} ${y-r*.15}Z" fill="${h}" ${SW}/>`;
+ if(o.style==='bob')s+=`<path d="M${x-r*1.05} ${y-r*.1}C${x-r*1.25} ${y+r*.7} ${x-r*1.1} ${y+r*1.05} ${x-r*.7} ${y+r*1.05}L${x+r*.7} ${y+r*1.05}C${x+r*1.1} ${y+r*1.05} ${x+r*1.25} ${y+r*.7} ${x+r*1.05} ${y-r*.1}C${x+r*.95} ${y-r*1.3} ${x-r*.95} ${y-r*1.3} ${x-r*1.05} ${y-r*.1}Z" fill="${h}" ${SW}/>`;
+ if(o.style==='bun')s+=`<circle cx="${x+r*.1}" cy="${y-r*1.12}" r="${r*.42}" fill="${h}" ${SW}/>`;
+ if(o.style==='pig')s+=`<circle cx="${x-r*1.08}" cy="${y-r*.15}" r="${r*.4}" fill="${h}" ${SW}/><circle cx="${x+r*1.08}" cy="${y-r*.15}" r="${r*.4}" fill="${h}" ${SW}/><circle cx="${x-r*.82}" cy="${y-r*.32}" r="${r*.1}" fill="#e3876a"/><circle cx="${x+r*.82}" cy="${y-r*.32}" r="${r*.1}" fill="#e3876a"/>`;
+ if(o.style==='curly')s+=[[-.9,-.4],[-.6,-.95],[0,-1.12],[.6,-.95],[.9,-.4]].map(([a,b])=>`<circle cx="${x+r*a}" cy="${y+r*b}" r="${r*.42}" fill="${h}" ${SW}/>`).join('');
+ s+=`<ellipse cx="${x-r*.9}" cy="${y+r*.12}" rx="${r*.17}" ry="${r*.22}" fill="${sk}" ${SW}/><ellipse cx="${x+r*.9}" cy="${y+r*.12}" rx="${r*.17}" ry="${r*.22}" fill="${sk}" ${SW}/>`;
+ s+=`<ellipse cx="${x}" cy="${y}" rx="${r*.9}" ry="${r}" fill="${sk}" ${SW}/>`;
+ s+=`<path d="M${x+r*.3} ${y-r*.92}C${x+r*.98} ${y-r*.5} ${x+r*.98} ${y+r*.6} ${x+r*.15} ${y+r*.99}C${x+r*.62} ${y+r*.45} ${x+r*.66} ${y-r*.4} ${x+r*.3} ${y-r*.92}Z" fill="${skd}" opacity=".45"/>`;
+ if(o.beard)s+=`<path d="M${x-r*.87} ${y+r*.02}C${x-r*.88} ${y+r*1.25} ${x+r*.88} ${y+r*1.25} ${x+r*.87} ${y+r*.02}C${x+r*.55} ${y+r*.52} ${x-r*.55} ${y+r*.52} ${x-r*.87} ${y+r*.02}Z" fill="${h}" ${SW}/>`;
+ s+=`<ellipse cx="${x-r*.52}" cy="${y+r*.4}" rx="${r*.18}" ry="${r*.11}" fill="${CH}" opacity=".7"/><ellipse cx="${x+r*.52}" cy="${y+r*.4}" rx="${r*.18}" ry="${r*.11}" fill="${CH}" opacity=".7"/>`;
+ if(o.eyes==='down')s+=`<path d="M${x-r*.45} ${y+r*.14}q${r*.12} ${r*.1} ${r*.24} 0M${x+r*.21} ${y+r*.14}q${r*.12} ${r*.1} ${r*.24} 0" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`;
+ else s+=`<g class="blink"><ellipse cx="${x-r*.33}" cy="${y+r*.1}" rx="${r*.08}" ry="${r*.12}" fill="${K}"/><ellipse cx="${x+r*.33}" cy="${y+r*.1}" rx="${r*.08}" ry="${r*.12}" fill="${K}"/></g><circle cx="${x-r*.3}" cy="${y+r*.05}" r="${r*.025}" fill="#fff"/><circle cx="${x+r*.36}" cy="${y+r*.05}" r="${r*.025}" fill="#fff"/>`;
+ s+=`<path d="M${x-r*.05} ${y+r*.28}q${r*.08} ${r*.06} ${r*.13} 0" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`;
+ if(o.mouth==='o')s+=`<ellipse cx="${x}" cy="${y+r*.58}" rx="${r*.12}" ry="${r*.14}" fill="#9c4c42" ${SW}/>`;
+ else if(o.mouth==='big')s+=`<path d="M${x-r*.24} ${y+r*.48}Q${x} ${y+r*.82} ${x+r*.24} ${y+r*.48}Z" fill="#9c4c42" ${SW}/>`;
+ else s+=`<path d="M${x-r*.19} ${y+r*.5}Q${x} ${y+r*.66} ${x+r*.19} ${y+r*.5}" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`;
+ const fr=`M${x-r*.97} ${y+r*.12}C${x-r*1.05} ${y-r*1.28} ${x+r*1.05} ${y-r*1.28} ${x+r*.97} ${y+r*.12}C${x+r*.78} ${y-r*.42} ${x+r*.2} ${y-r*.58} ${x-r*.15} ${y-r*.36}C${x-r*.45} ${y-r*.2} ${x-r*.78} ${y-r*.22} ${x-r*.97} ${y+r*.12}Z`;
+ if(o.style==='bun')s+=`<path d="M${x-r*.93} ${y+r*.05}C${x-r*1.02} ${y-r*1.25} ${x+r*1.02} ${y-r*1.25} ${x+r*.93} ${y+r*.05}C${x+r*.78} ${y-r*.55} ${x-r*.78} ${y-r*.55} ${x-r*.93} ${y+r*.05}Z" fill="${h}" ${SW}/><path d="M${x-r*.3} ${y-r*.8}q${r*.3} ${-r*.15} ${r*.6} ${r*.1}" fill="none" stroke="#b9b3a8" stroke-width="2"/>`;
+ else if(o.style!=='curly')s+=`<path d="${fr}" fill="${h}" ${SW}/>`;
+ if(o.style==='short')s+=`<path d="M${x-r*.2} ${y-r*.98}q${r*.1} ${-r*.3} ${r*.35} ${-r*.18}M${x+r*.15} ${y-r*.98}q${r*.2} ${-r*.25} ${r*.4} ${-r*.05}" fill="none" ${SW}/>`;
+ if(o.glasses)s+=`<g fill="rgba(255,255,255,.18)" stroke="${K}" stroke-width="2.4"><circle cx="${x-r*.33}" cy="${y+r*.1}" r="${r*.23}"/><circle cx="${x+r*.33}" cy="${y+r*.1}" r="${r*.23}"/><path d="M${x-r*.1} ${y+r*.08}h${r*.2}" fill="none"/></g>`;
+ return s;
+}
+function torso(x,t,w,h,c,c2){return `<path d="M${x-w*.32} ${t}C${x-w*.55} ${t} ${x-w*.52} ${t+h*.35} ${x-w*.5} ${t+h}L${x+w*.5} ${t+h}C${x+w*.52} ${t+h*.35} ${x+w*.55} ${t} ${x+w*.32} ${t}Z" fill="${c}" ${SW}/><path d="M${x+w*.15} ${t+3}C${x+w*.4} ${t+4} ${x+w*.47} ${t+h*.4} ${x+w*.47} ${t+h-3}L${x+w*.22} ${t+h-3}C${x+w*.26} ${t+h*.5} ${x+w*.25} ${t+h*.2} ${x+w*.15} ${t+3}Z" fill="${c2}" opacity=".8"/>`}
+function stand(x,foot,H,c,opt={}){ // standing figure
+ const r=H*.13,hy=foot-H+r,tt=hy+r*.95,th=H*.34,lt=tt+th;let s='';
+ s+=lim(`M${x-H*.07} ${lt-4}L${x-H*.08} ${foot-6}`,c.bottom,H*.08)+lim(`M${x+H*.07} ${lt-4}L${x+H*.08} ${foot-6}`,c.bottom,H*.08);
+ s+=shoe(x-H*.09,foot,'#5a4232',H/160)+shoe(x+H*.09,foot,'#5a4232',H/160);
+ s+=lim(`M${x-H*.13} ${tt+8}Q${x-H*.2} ${tt+th*.6} ${x-H*.17} ${tt+th*.95}`,c.top,H*.065)+hand(x-H*.17,tt+th*.98,H*.045);
+ const ra=opt.wave?`<g class="a" style="transform-origin:${x+H*.13}px ${tt+8}px;transform-box:view-box;animation:wave 1.4s ease-in-out infinite">${lim(`M${x+H*.13} ${tt+8}Q${x+H*.26} ${tt-th*.1} ${x+H*.24} ${tt-th*.55}`,c.top,H*.065)}${hand(x+H*.24,tt-th*.6,H*.045)}</g>`:lim(`M${x+H*.13} ${tt+8}Q${x+H*.2} ${tt+th*.6} ${x+H*.17} ${tt+th*.95}`,c.top,H*.065)+hand(x+H*.17,tt+th*.98,H*.045);
+ s+=torso(x,tt,H*.3,th,c.top,c.top2)+ra;
+ s+=head({x,y:hy,r,...c,mouth:opt.mouth,eyes:opt.eyes});
+ return s;
+}
+function bust(c,bg){ // portrait 400x470
+ let s=`<rect width="400" height="470" fill="${bg}"/>`;
+ s+=`<g filter="url(#rough)"><circle cx="320" cy="90" r="70" fill="#fff" opacity=".35"/><path d="M-20 380 Q120 330 220 360 T430 340 V480 H-20Z" fill="#fff" opacity=".25"/></g>`;
+ s+=`<path d="M70 470 C70 360 120 320 200 318 C280 320 330 360 330 470Z" fill="${c.top}" ${SW}/><path d="M230 330 C300 340 322 390 326 470 H262 C262 420 255 370 230 330Z" fill="${c.top2}" opacity=".8"/>`;
+ s+=`<path d="M176 300 v30 q24 18 48 0 v-30" fill="${c.skin||SK}" ${SW}/>`;
+ if(c===CH_.ruth)s+=`<path d="M150 330 q50 40 100 0 l-10 40 q-40 20 -80 0z" fill="#e9e2d2" ${SW}/>`;
+ if(c===CH_.nora)s+=`<path d="M150 335 q50 30 100 0 q10 20 -6 40 q-44 22 -88 0 q-16 -20 -6 -40z" fill="#f1d9a8" ${SW}/>`;
+ if(c===CH_.leo)s+=`<path d="M170 322 l30 34 l30 -34" fill="none" ${SW}/>`;
+ s+=`<g class="a" style="transform-origin:200px 320px;transform-box:view-box;animation:tilt 6s ease-in-out infinite">${head({x:200,y:215,r:92,...c})}</g>`;
+ return svg('0 0 400 470',s,'preserveAspectRatio="xMidYMid slice"');
+}
+function mini(c){return svg('0 0 100 100',`<circle cx="50" cy="50" r="48" fill="#f0e2c2"/><path d="M18 100 C18 76 32 68 50 68 C68 68 82 76 82 100Z" fill="${c.top}" ${SW}/>${head({x:50,y:46,r:21,...c})}`)}
+
+/* COVER */
+put('art-cover',svg('0 0 560 420',`
+ <g filter="url(#rough)"><ellipse cx="280" cy="350" rx="250" ry="52" fill="#f0dca9"/><circle cx="430" cy="90" r="62" fill="#f6d684" opacity=".8"/></g>
+ <g class="a" style="transform-origin:430px 90px;transform-box:view-box;animation:spin 40s linear infinite">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M430 ${90-78}v-16" stroke="#e8b44e" stroke-width="5" stroke-linecap="round" transform="rotate(${a} 430 90)"/>`).join('')}</g>
+ <path d="M80 300 L470 300 L500 372 L50 372Z" fill="#fffaf0" ${SW}/>
+ <path d="M140 352 Q200 300 260 352" fill="none" stroke="#e3876a" stroke-width="10" stroke-linecap="round" style="--l:200;stroke-dasharray:200;animation:draw 6s ease-in-out infinite"/>
+ <path d="M152 352 Q200 314 248 352" fill="none" stroke="#e7bf6a" stroke-width="10" stroke-linecap="round" style="--l:160;stroke-dasharray:160;animation:draw 6s .4s ease-in-out infinite"/>
+ <path d="M164 352 Q200 328 236 352" fill="none" stroke="#8fb6c9" stroke-width="10" stroke-linecap="round" style="--l:120;stroke-dasharray:120;animation:draw 6s .8s ease-in-out infinite"/>
+ <circle cx="330" cy="336" r="12" fill="#8daa86" opacity=".9"/><circle cx="356" cy="345" r="8" fill="#e3876a" opacity=".9"/>
+ ${[['#e3876a',420],['#8fb6c9',448],['#e7bf6a',476]].map(([c,x])=>`<ellipse cx="${x}" cy="362" rx="12" ry="5" fill="${c}"/><path d="M${x-12} 362v14q12 6 24 0v-14" fill="#fffaf0" ${SW}/><ellipse cx="${x}" cy="362" rx="12" ry="5" fill="${c}" ${SW}/>`).join('')}
+ <!-- grown-up kneeling behind -->
+ ${lim('M380 260 Q395 300 365 330','#5d5a73',26)}
+ <path d="M330 190 C300 190 298 230 300 290 L410 290 C412 230 410 190 380 190Z" fill="#7fa6b5" ${SW}/>
+ <path d="M372 194 C400 198 404 240 404 286 L380 286 C382 250 384 215 372 194Z" fill="#66899a" opacity=".8"/>
+ <g class="a" style="transform-origin:330px 205px;transform-box:view-box;animation:tilt 5s ease-in-out infinite">${lim('M330 205 Q290 240 262 262','#7fa6b5',20)}${hand(258,264,10)}</g>
+ <g class="a" style="transform-origin:355px 180px;transform-box:view-box;animation:tilt 7s ease-in-out infinite">${head({x:355,y:140,r:44,...CH_.grown,eyes:'down'})}</g>
+ <!-- child -->
+ <path d="M200 300 q-40 8 -46 40 l70 0z" fill="#8fb6c9" ${SW}/>
+ <path d="M180 216 C150 216 146 260 150 312 L250 312 C254 260 250 216 220 216Z" fill="#e8bb57" ${SW}/>
+ <path d="M212 220 C238 224 244 262 246 308 L226 308 C228 270 226 240 212 220Z" fill="#cf9f3c" opacity=".8"/>
+ <path d="M168 250h60" stroke="${K}" stroke-width="2"/><circle cx="198" cy="262" r="3" fill="${K}"/><circle cx="198" cy="282" r="3" fill="${K}"/>
+ <g class="a" style="transform-origin:226px 232px;transform-box:view-box;animation:paint 1.8s ease-in-out infinite">${lim('M226 232 Q255 268 236 318','#e8bb57',18)}${hand(234,322,9)}<path d="M236 322 l-8 26" stroke="#9b6a3c" stroke-width="5" stroke-linecap="round"/><path d="M228 348 l-3 9" stroke="#e3876a" stroke-width="7" stroke-linecap="round"/></g>
+ ${lim('M172 232 Q150 270 168 300','#e8bb57',18)}${hand(170,303,9)}
+ <g class="a" style="transform-origin:200px 196px;transform-box:view-box;animation:tilt 4s ease-in-out infinite">${head({x:200,y:168,r:46,...CH_.kid,eyes:'down',mouth:'smile'})}</g>
+ <!-- cat -->
+ <g transform="translate(70 300)">
+  <g class="a" style="transform-origin:46px 52px;transform-box:view-box;animation:tail 2.4s ease-in-out infinite"><path d="M46 52 q34 -6 30 -40" fill="none" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M46 52 q34 -6 30 -40" fill="none" stroke="#e0a35a" stroke-width="8" stroke-linecap="round"/></g>
+  <path d="M6 60 C2 30 16 18 30 18 C46 18 56 32 52 60Z" fill="#e0a35a" ${SW}/>
+  <circle cx="28" cy="10" r="18" fill="#e0a35a" ${SW}/><path d="M14 0 l-2 -14 l12 8M42 0 l2 -14 l-12 8" fill="#e0a35a" ${SW}/>
+  <path d="M20 10q3 3 6 0M30 10q3 3 6 0" fill="none" stroke="${K}" stroke-width="2.2" stroke-linecap="round"/><path d="M26 16q2 2 4 0" fill="none" stroke="${K}" stroke-width="2"/>
+ </g>
+ <g class="a" style="animation:drift 5s ease-in-out infinite"><path d="M110 120 q-14 -18 0 -20 q8 0 0 20 q14 -18 22 -10 q4 8 -22 10z" fill="#e3876a" ${SW}/></g>
+`));
+
+/* ART 1: AW world */
+put('art-1',svg('0 0 640 760',`
+ <rect width="640" height="760" fill="url(#skyDay)"/>
+ <g filter="url(#rough)"><circle cx="500" cy="150" r="58" fill="#f3c968"/><path d="M-20 470 Q160 380 330 440 T660 410 V760 H-20Z" fill="#cbd8b6"/><path d="M-20 520 Q200 470 380 515 T660 500 V760 H-20Z" fill="#b2c79c"/><path d="M-20 600 Q300 560 660 600 V760 H-20Z" fill="#ecdcae"/></g>
+ <g class="a" style="transform-origin:500px 150px;transform-box:view-box;animation:spin 50s linear infinite">${[0,40,80,120,160,200,240,280,320].map(a=>`<path d="M500 72v-18" stroke="#e7b44a" stroke-width="5" stroke-linecap="round" transform="rotate(${a} 500 150)"/>`).join('')}</g>
+ <g class="a" style="animation:fly 14s linear infinite"><path d="M0 120 q10 -10 20 0 q10 -10 20 0" fill="none" ${SW}/><path d="M50 150 q8 -8 16 0 q8 -8 16 0" fill="none" ${SW}/></g>
+ <g class="a" style="transform-origin:150px 600px;transform-box:view-box;animation:sway 6s ease-in-out infinite">
+  <path d="M130 610 C140 520 120 420 150 300 L180 300 C172 420 196 520 196 610Z" fill="#9b7652" ${SW}/>
+  <path d="M168 310 C176 420 186 520 190 600 L196 610 C196 520 176 420 180 300Z" fill="#7d5c3f"/>
+  <g filter="url(#rough2)">${[[60,250,80,'#8daa86'],[150,190,95,'#97b38f'],[240,260,78,'#8daa86'],[110,320,70,'#7d9e78'],[210,330,66,'#7d9e78']].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${K}" stroke-width="2.4"/>`).join('')}</g>
+  <path d="M70 330 Q150 380 260 330" fill="none" stroke="#6b8a66" stroke-width="10" opacity=".5"/>
+ </g>
+ <!-- easel -->
+ <path d="M400 640 L440 340 M520 640 L480 340 M460 330 L460 650" stroke="#a87a4c" stroke-width="10" stroke-linecap="round"/>
+ <rect x="372" y="350" width="176" height="170" rx="4" fill="#fffaf0" ${SW}/>
+ <circle cx="500" cy="400" r="26" fill="none" stroke="#e7bf6a" stroke-width="10" style="--l:170;stroke-dasharray:170;animation:draw 7s ease-in-out infinite"/>
+ <path d="M392 490 Q450 420 528 490" fill="none" stroke="#e3876a" stroke-width="10" stroke-linecap="round" style="--l:190;stroke-dasharray:190;animation:draw 7s .5s ease-in-out infinite"/>
+ <path d="M408 492 Q450 444 512 492" fill="none" stroke="#8fb6c9" stroke-width="10" stroke-linecap="round" style="--l:150;stroke-dasharray:150;animation:draw 7s 1s ease-in-out infinite"/>
+ <path d="M400 536 h120" stroke="#a87a4c" stroke-width="10" stroke-linecap="round"/>
+ <!-- child -->
+ ${lim('M300 600 L296 650','#8fb6c9',20)}${lim('M330 600 L336 650','#8fb6c9',20)}${shoe(294,664)}${shoe(338,664)}
+ <path d="M290 500 C262 500 258 560 262 610 L368 610 C372 560 368 500 340 500Z" fill="#e8bb57" ${SW}/>
+ <path d="M330 504 C356 510 360 560 362 606 L342 606 C344 570 342 530 330 504Z" fill="#cf9f3c" opacity=".8"/>
+ ${lim('M282 520 Q262 560 276 590','#e8bb57',18)}${hand(277,594,10)}
+ <g class="a" style="transform-origin:340px 516px;transform-box:view-box;animation:paint 1.6s ease-in-out infinite">${lim('M340 516 Q372 480 400 470','#e8bb57',18)}${hand(404,468,10)}<path d="M404 468 l18 -14" stroke="#9b6a3c" stroke-width="5" stroke-linecap="round"/><path d="M422 454 l7 -5" stroke="#e3876a" stroke-width="8" stroke-linecap="round"/></g>
+ <g class="a" style="transform-origin:315px 500px;transform-box:view-box;animation:tilt 4s ease-in-out infinite">${head({x:315,y:450,r:48,...CH_.kid,mouth:'smile'})}</g>
+ <!-- grown-up kneeling -->
+ ${lim('M560 640 Q600 640 600 690','#5d5a73',26)}${lim('M540 600 Q520 660 560 690','#5d5a73',26)}
+ <path d="M528 520 C500 520 498 570 502 640 L606 640 C610 570 606 520 578 520Z" fill="#7fa6b5" ${SW}/>
+ <path d="M570 524 C596 530 600 580 602 636 L580 636 C582 590 580 550 570 524Z" fill="#66899a" opacity=".8"/>
+ ${lim('M526 540 Q500 590 530 600','#7fa6b5',18)}${hand(534,602,10)}${lim('M580 544 Q560 590 540 600','#7fa6b5',18)}
+ <g class="a" style="transform-origin:553px 520px;transform-box:view-box;animation:tilt 5s ease-in-out infinite">${head({x:553,y:476,r:46,...CH_.grown,mouth:'smile'})}</g>
+ ${[[90,690],[230,700],[600,712],[420,715]].map(([x,y])=>`<path d="M${x} ${y}l-6 -16M${x} ${y}l0 -18M${x} ${y}l6 -16" stroke="#7d9e78" stroke-width="3" stroke-linecap="round"/>`).join('')}
+`,'preserveAspectRatio="xMidYMid slice"'));
+
+/* ART 2: Leo */
+const kidFace=(x,y,c,hair,style)=>`${head({x,y,r:16,hair,style,top:c})}`;
+const polaroid=(x,y,d,hair,style,bg)=>`<g class="a" style="animation:rise 6s ${d}s ease-in infinite"><g transform="translate(${x} ${y}) rotate(${(d*7)%14-7})"><rect x="-38" y="-40" width="76" height="86" rx="3" fill="#fffaf0" ${SW}/><rect x="-30" y="-32" width="60" height="58" fill="${bg}"/>${kidFace(0,-2,'#e8bb57',hair,style)}<path d="M-30 26 h60" stroke="${K}" stroke-width="2"/></g></g>`;
+put('art-2',svg('0 0 640 760',`
+ <rect width="640" height="760" fill="url(#wall)"/>
+ <g filter="url(#rough)"><rect x="60" y="80" width="230" height="200" rx="6" fill="#cfe2ea"/><circle cx="230" cy="140" r="30" fill="#f6d684"/></g>
+ <rect x="60" y="80" width="230" height="200" rx="6" fill="none" stroke="#a87a4c" stroke-width="12"/><path d="M175 80v200M60 180h230" stroke="#a87a4c" stroke-width="8"/>
+ <g class="a" style="animation:cloud 9s ease-in-out infinite alternate"><path d="M90 150 q10 -24 34 -12 q14 -18 32 0 q20 -2 18 16 z" fill="#fff" opacity=".9"/></g>
+ <!-- plant -->
+ <path d="M520 470 l12 70 h40 l12 -70z" fill="#d9714f" ${SW}/>
+ ${[[-30,-70],[0,-95],[30,-75],[-15,-50],[20,-45]].map(([a,b])=>`<path d="M552 470 Q${552+a*.4} ${470+b*.5} ${552+a} ${470+b}" fill="none" stroke="#5d8160" stroke-width="4"/><ellipse cx="${552+a}" cy="${470+b}" rx="14" ry="8" fill="#8daa86" ${SW} transform="rotate(${a} ${552+a} ${470+b})"/>`).join('')}
+ <!-- Leo -->
+ <g class="a" style="transform-origin:320px 520px;transform-box:view-box;animation:bob 5s ease-in-out infinite">
+  ${torso(320,410,190,150,CH_.leo.top,CH_.leo.top2)}
+  ${head({x:320,y:345,r:58,...CH_.leo,mouth:'smile'})}
+ </g>
+ ${lim('M240 440 Q220 520 270 560','#5f9a96',30)}${lim('M400 440 Q420 520 372 560','#5f9a96',30)}
+ <!-- desk -->
+ <rect x="-10" y="560" width="660" height="40" fill="#b98c5c" ${SW}/><rect x="-10" y="600" width="660" height="170" fill="#a47648"/>
+ <path d="M-10 640 h660" stroke="#8f633a" stroke-width="3"/>
+ <!-- laptop -->
+ <path d="M190 560 L450 560 L470 574 L170 574Z" fill="#9aa3ad" ${SW}/>
+ <path d="M206 560 L224 430 L416 430 L434 560Z" fill="#c3cbd3" ${SW}/>
+ <path d="M226 548 L240 444 L400 444 L414 548Z" fill="url(#screen)"/>
+ <rect x="258" y="456" width="124" height="44" rx="3" fill="#e7bf6a" opacity=".85"/><circle cx="296" cy="478" r="9" fill="${SK}"/><circle cx="324" cy="476" r="11" fill="${SK}"/><path d="M262 514h70M262 524h50" stroke="#b9a684" stroke-width="5" stroke-linecap="round"/><rect x="344" y="510" width="40" height="16" rx="8" fill="#d9714f"/>
+ ${hand(270,560,14)}${hand(372,560,14)}
+ <!-- mug -->
+ <path d="M98 520 h50 v40 q0 12 -12 12 h-26 q-12 0 -12 -12z" fill="#efe3c7" ${SW}/><path d="M148 530 q18 0 18 14 q0 12 -18 12" fill="none" ${SW}/>
+ ${[110,126,140].map((x,i)=>`<path class="a" style="animation:steam 3s ${i*.8}s ease-out infinite" d="M${x} 510 q-8 -10 0 -20 q8 -10 0 -20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`).join('')}
+ ${polaroid(260,420,0,'#6b4630','pig','#cfe2ea')}${polaroid(330,420,2,'#3f2c22','curly','#f3d9a0')}${polaroid(390,420,4,'#9b5a38','bob','#d8e5c6')}
+ ${[[220,300,.6],[440,280,2.6],[470,340,4.4]].map(([x,y,d])=>`<g class="a" style="animation:rise 6s ${d}s ease-in infinite"><path d="M${x} ${y} c-10 -14 -26 -2 -14 12 l14 12 l14 -12 c12 -14 -4 -26 -14 -12z" fill="#e3876a" ${SW}/></g>`).join('')}
+`,'preserveAspectRatio="xMidYMid slice"'));
+
+/* ART 3: Ruth */
+put('art-3',svg('0 0 640 760',`
+ <rect width="640" height="760" fill="url(#skyCool)"/>
+ <g filter="url(#rough)"><path d="M-20 420 Q120 360 260 400 T660 380 V760 H-20Z" fill="#c9d9bd"/>${[[60,380,50],[130,360,60],[560,350,58],[620,380,40]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#a9c29e"/>`).join('')}<path d="M-20 500 Q320 470 660 500 V760 H-20Z" fill="#d9b98a"/></g>
+ ${[540,590,640].map(y=>`<path d="M-10 ${y} Q320 ${y-16} 650 ${y}" fill="none" stroke="#b78e60" stroke-width="5" stroke-linecap="round"/>`).join('')}
+ <!-- fence & calendar -->
+ <path d="M40 520 V300 M80 520 V320" stroke="#a87a4c" stroke-width="12" stroke-linecap="round"/><path d="M20 360 h90" stroke="#a87a4c" stroke-width="10"/>
+ <g transform="translate(36 250)"><rect x="0" y="0" width="96" height="96" rx="6" fill="#fffaf0" ${SW}/><rect x="0" y="0" width="96" height="24" rx="6" fill="#d9714f" ${SW}/>
+  <text x="48" y="78" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="48" font-weight="600" fill="${K}">6</text>
+  <g class="a" style="transform-origin:48px 24px;transform-box:view-box;animation:flipcal 4s ease-in infinite"><rect x="2" y="24" width="92" height="70" fill="#fffaf0" stroke="${K}" stroke-width="2"/><text x="48" y="78" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="48" font-weight="600" fill="#b9a684">5</text></g>
+ </g>
+ <g class="a" style="animation:bob 3s ease-in-out infinite"><path d="M70 300 q12 -16 26 -4 l10 -4 l-6 8 q4 12 -14 14 q-18 0 -16 -14z" fill="#8fb6c9" ${SW}/><circle cx="92" cy="295" r="2" fill="${K}"/></g>
+ <!-- seedling -->
+ <ellipse cx="220" cy="612" rx="56" ry="12" fill="#a67b4f"/>
+ <g class="a" style="transform-origin:220px 612px;transform-box:view-box;animation:grow2 8s ease-in-out infinite alternate">
+  <path d="M220 612 C218 570 224 540 220 500" fill="none" stroke="#5d8160" stroke-width="6" stroke-linecap="round"/>
+  <path d="M220 540 C190 520 172 530 168 545 C190 556 208 552 220 540Z" fill="#8daa86" ${SW}/>
+  <path d="M220 515 C250 492 272 500 276 516 C254 528 234 526 220 515Z" fill="#9cba93" ${SW}/>
+  <path d="M220 500 C212 480 220 466 232 462 C236 480 230 494 220 500Z" fill="#8daa86" ${SW}/>
+ </g>
+ ${[0,1,2,3].map(i=>`<path class="a" style="animation:drop 1.6s ${i*.4}s linear infinite" d="M${282+i*10} ${470+i*4} q4 8 0 12 q-4 -4 0 -12z" fill="#7ea5b8"/>`).join('')}
+ <!-- Ruth kneeling -->
+ ${lim('M450 640 Q500 640 510 690','#8f7088',30)}${lim('M420 610 Q400 670 450 696','#8f7088',30)}
+ <path d="M400 480 C364 480 360 560 366 650 L500 650 C506 560 500 480 464 480Z" fill="#d9a54c" ${SW}/>
+ <path d="M454 486 C488 494 494 560 496 646 L470 646 C472 580 470 530 454 486Z" fill="#bf8c37" opacity=".8"/>
+ <path d="M400 482 q32 26 64 0" fill="#e9e2d2" ${SW}/>
+ <g class="a" style="transform-origin:400px 500px;transform-box:view-box;animation:tilt 4s ease-in-out infinite">
+  ${lim('M396 500 Q350 530 330 470','#d9a54c',22)}${hand(330,466,12)}
+  <g transform="rotate(-24 330 462)"><path d="M300 430 h70 l8 62 h-86z" fill="url(#can)" ${SW}/><path d="M300 446 L240 420" stroke="${K}" stroke-width="14" stroke-linecap="round"/><path d="M300 446 L240 420" stroke="#8fb6c9" stroke-width="9" stroke-linecap="round"/><path d="M370 440 q34 0 30 34" fill="none" ${SW}/><ellipse cx="236" cy="418" rx="8" ry="12" fill="#8fb6c9" ${SW}/></g>
+ </g>
+ ${lim('M466 500 Q470 560 420 580','#d9a54c',22)}${hand(416,582,12)}
+ <g class="a" style="transform-origin:432px 470px;transform-box:view-box;animation:tilt 6s ease-in-out infinite">${head({x:432,y:420,r:54,...CH_.ruth,eyes:'down',mouth:'smile'})}</g>
+ ${[[120,700],[340,712],[590,700]].map(([x,y])=>`<path d="M${x} ${y}l-6 -16M${x} ${y}l0 -18M${x} ${y}l6 -16" stroke="#7d9e78" stroke-width="3" stroke-linecap="round"/>`).join('')}
+`,'preserveAspectRatio="xMidYMid slice"'));
+
+/* ART 4: Nora */
+put('art-4',svg('0 0 640 760',`
+ <rect width="640" height="760" fill="url(#wall)"/>
+ <rect x="380" y="70" width="200" height="190" rx="6" fill="#3b4a6b"/>
+ ${[[420,110],[470,160],[540,120],[510,210],[430,200]].map(([x,y],i)=>`<circle class="a" style="animation:twinkle 2.5s ${i*.5}s infinite" cx="${x}" cy="${y}" r="3.5" fill="#fff4c2"/>`).join('')}
+ <rect x="380" y="70" width="200" height="190" rx="6" fill="none" stroke="#a87a4c" stroke-width="12"/><path d="M480 70v190M380 165h200" stroke="#a87a4c" stroke-width="8"/>
+ <circle cx="130" cy="330" r="190" fill="url(#lamp)"/>
+ <path d="M95 250 h70 l18 70 h-106z" fill="#f3e0b0" ${SW}/><path d="M130 320 v260" stroke="#8f633a" stroke-width="8"/>
+ <ellipse cx="320" cy="700" rx="300" ry="50" fill="#c98f6f" opacity=".55"/>
+ <!-- tree -->
+ <g transform="translate(560 300)">
+  <path d="M-12 330 h24 v40 h-24z" fill="#8f633a" ${SW}/>
+  ${[[0,250,110],[0,170,90],[0,95,68],[0,30,46]].map(([x,y,w])=>`<path d="M${-w} ${y+60} L0 ${y-30} L${w} ${y+60}Z" fill="#5d8160" ${SW}/>`).join('')}
+  ${[[-50,300],[40,290],[-30,220],[50,200],[-20,140],[30,120],[0,60],[-60,250],[70,250]].map(([x,y],i)=>`<circle class="a" style="animation:twinkle 1.8s ${i*.25}s infinite" cx="${x}" cy="${y}" r="7" fill="${['#f6d684','#e3876a','#bfd8e2'][i%3]}"/>`).join('')}
+  <path d="M0 -50 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-17 9 l4 -18 l-13 -12 l18 -2z" fill="#f3c968" ${SW} class="a" style="animation:twinkle 3s infinite"/>
+ </g>
+ <!-- armchair -->
+ <path d="M90 470 q0 -120 120 -120 h70 q120 0 120 120 v170 h-310z" fill="#d98a6c" ${SW}/>
+ <path d="M70 520 q0 -40 40 -40 q40 0 40 40 v140 h-80z M350 520 q0 -40 40 -40 q40 0 40 40 v140 h-80z" fill="#c97a5c" ${SW}/>
+ <rect x="80" y="640" width="340" height="30" rx="8" fill="#b96a4e" ${SW}/>
+ <!-- Nora -->
+ ${lim('M210 600 Q260 640 250 690','#5f7f9a',32)}${lim('M290 600 Q320 640 316 690','#5f7f9a',32)}${shoe(250,700,'#6a4a36',1.3)}${shoe(318,700,'#6a4a36',1.3)}
+ ${torso(250,470,170,150,'#e9a08a','#d08470')}
+ <path d="M210 472 q40 34 80 0 q10 24 -6 44 q-34 20 -68 0 q-16 -20 -6 -44z" fill="#f1d9a8" ${SW}/>
+ <!-- book in hands -->
+ <g class="a" style="transform-origin:250px 560px;transform-box:view-box;animation:tilt 5s ease-in-out infinite">
+  ${lim('M180 500 Q170 560 210 580','#e9a08a',24)}${lim('M320 500 Q330 560 290 580','#e9a08a',24)}
+  <path d="M190 560 L250 574 L310 560 L310 600 L250 612 L190 600Z" fill="#fffaf0" ${SW}/><path d="M250 574 V612" stroke="${K}" stroke-width="2"/>
+  <path d="M200 572 l36 8M200 584 l36 8M264 580 l36 -8M264 592 l36 -8" stroke="#c9b48c" stroke-width="3"/>
+  <path d="M186 600 L250 614 L314 600 L314 608 L250 622 L186 608Z" fill="#e7bf6a" ${SW}/>
+  ${hand(206,586,12)}${hand(294,586,12)}
+ </g>
+ <g class="a" style="transform-origin:250px 470px;transform-box:view-box;animation:tilt 6s ease-in-out infinite">${head({x:250,y:410,r:56,...CH_.nora,eyes:'down',mouth:'smile'})}</g>
+ <!-- thought -->
+ <g class="a" style="animation:bob 3s ease-in-out infinite"><circle cx="300" cy="320" r="8" fill="#fffaf0" ${SW}/><circle cx="320" cy="290" r="13" fill="#fffaf0" ${SW}/><path d="M300 250 q-10 -60 50 -70 q40 -40 90 0 q50 0 40 50 q20 40 -40 50 q-40 30 -90 0 q-50 0 -50 -30z" fill="#fffaf0" ${SW}/>
+  <text x="400" y="248" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="64" font-weight="600" fill="#b67f22">?</text></g>
+ <!-- daughter -->
+ <g class="a" style="animation:jump 1.2s ease-in-out infinite">
+  ${stand(460,690,200,CH_.kid,{wave:1,mouth:'big'})}
+ </g>
+ <g transform="translate(470 420)"><path d="M0 0 q0 -40 60 -40 h70 q40 0 40 40 q0 34 -40 34 h-80 l-26 20 l6 -20 q-30 -4 -30 -34z" fill="#fffaf0" ${SW}/><text x="84" y="-2" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="22" font-style="italic" fill="${K}">Christmas</text><text x="84" y="22" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="22" font-style="italic" fill="${K}">Even!</text></g>
+ <!-- little sister & blocks -->
+ <g transform="translate(70 610)">${[[0,60,'#e3876a'],[40,60,'#8fb6c9'],[20,26,'#e7bf6a']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="36" height="34" rx="3" fill="${c}" ${SW}/>`).join('')}</g>
+`,'preserveAspectRatio="xMidYMid slice"'));
+
+/* ART 5: Night paths */
+put('art-5',svg('0 0 640 760',`
+ <rect width="640" height="760" fill="url(#skyNight)"/>
+ ${[[60,80],[140,150],[230,60],[330,120],[420,70],[90,230],[500,170],[260,200],[580,110]].map(([x,y],i)=>`<circle class="a" style="animation:twinkle ${2+i%3}s ${i*.3}s infinite" cx="${x}" cy="${y}" r="${i%2?2.5:3.5}" fill="#fff4c2"/>`).join('')}
+ <path d="M520 60 a50 50 0 1 0 40 82 a40 40 0 1 1 -40 -82z" fill="#f6e6b0"/>
+ <g filter="url(#rough)"><path d="M-20 400 Q160 320 330 370 T660 340 V760 H-20Z" fill="#3e4d6e"/><path d="M-20 470 Q200 410 380 450 T660 440 V760 H-20Z" fill="#4f6a6a"/><path d="M-20 560 Q300 520 660 560 V760 H-20Z" fill="#62806c"/></g>
+ <!-- house -->
+ <g transform="translate(320 330)"><path d="M-60 60 V0 L0 -50 L60 0 V60Z" fill="#c98f6f" ${SW}/><path d="M-72 4 L0 -62 L72 4" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="20" r="80" fill="url(#glow)"/><path d="M-16 60 V24 q16 -16 32 0 V60z" fill="#ffd970" ${SW}/><circle cx="34" cy="12" r="10" fill="#ffe7a6" ${SW}/></g>
+ <!-- paths -->
+ <path d="M320 392 C300 460 120 520 60 760" fill="none" stroke="#e9d9a8" stroke-width="22" stroke-linecap="round" opacity=".55"/>
+ <path d="M320 392 C330 480 300 600 320 760" fill="none" stroke="#e9d9a8" stroke-width="22" stroke-linecap="round" opacity=".55"/>
+ <path d="M320 392 C350 470 520 520 600 760" fill="none" stroke="#e9d9a8" stroke-width="22" stroke-linecap="round" opacity=".55"/>
+ <g class="a" style="animation:walk .9s ease-in-out infinite">${stand(150,640,150,CH_.leo)}</g>
+ <g class="a" style="animation:walk .9s .3s ease-in-out infinite">${stand(330,680,150,CH_.ruth)}</g>
+ <g class="a" style="animation:walk .9s .6s ease-in-out infinite">${stand(500,650,150,CH_.nora)}</g>
+ ${[[100,420],[220,500],[420,470],[560,520],[260,600],[470,600]].map(([x,y],i)=>`<g class="a" style="animation:drift ${5+i%3}s ${i*.6}s ease-in-out infinite"><circle cx="${x}" cy="${y}" r="16" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="3" fill="#fff4c2"/></g>`).join('')}
+`,'preserveAspectRatio="xMidYMid slice"'));
+
+/* spots */
+const spot=b=>svg('0 0 230 130',b);
+put('spot-1',spot(`${[['#e3876a',70],['#8fb6c9',115],['#e7bf6a',160]].map(([c,x])=>`<path d="M${x-20} 70v34q20 10 40 0v-34" fill="#fffaf0" ${SW}/><ellipse cx="${x}" cy="70" rx="20" ry="8" fill="${c}" ${SW}/>`).join('')}<path d="M150 60 l30 -40" stroke="#9b6a3c" stroke-width="6" stroke-linecap="round"/><path d="M180 20 l8 -10" stroke="#e3876a" stroke-width="9" stroke-linecap="round"/>`));
+put('spot-2',spot(`<g transform="translate(115 66) rotate(-6)"><rect x="-44" y="-50" width="88" height="100" rx="3" fill="#fffaf0" ${SW}/><rect x="-36" y="-42" width="72" height="66" fill="#cfe2ea"/>${head({x:0,y:-8,r:20,...CH_.kid})}</g><path d="M190 40 c-8 -12 -22 -2 -12 10 l12 10 l12 -10 c10 -12 -4 -22 -12 -10z" fill="#e3876a" ${SW}/>`));
+put('spot-3',spot(`<ellipse cx="115" cy="112" rx="50" ry="10" fill="#c9a27a"/><path d="M115 112 C113 80 118 60 115 40" fill="none" stroke="#5d8160" stroke-width="5" stroke-linecap="round"/><path d="M115 70 C90 55 74 62 72 74 C92 84 106 80 115 70Z" fill="#8daa86" ${SW}/><path d="M115 52 C140 36 158 42 160 54 C142 64 126 62 115 52Z" fill="#9cba93" ${SW}/>`));
+put('spot-4',spot(`<path d="M115 14 l10 22 l24 3 l-18 16 l5 24 l-21 -12 l-21 12 l5 -24 l-18 -16 l24 -3z" fill="#f3c968" ${SW}/><path d="M60 110 L115 120 L170 110 L170 80 L115 90 L60 80Z" fill="#fffaf0" ${SW}/><path d="M115 90V120" stroke="${K}" stroke-width="2"/>`));
+put('spot-5',spot(`<path d="M115 20 v14" stroke="${K}" stroke-width="3"/><path d="M95 34 h40 l-6 10 h-28z" fill="#a87a4c" ${SW}/><rect x="98" y="44" width="34" height="50" rx="6" fill="#ffe7a6" ${SW}/><circle cx="115" cy="69" r="40" fill="url(#glow)"/><path d="M95 94 h40 l-4 10 h-32z" fill="#a87a4c" ${SW}/>`));
+
+/* TOC vignette: open book with three characters */
+put('art-toc',svg('0 0 600 700',`
+ <g filter="url(#rough)"><circle cx="300" cy="300" r="250" fill="#f0e2c2"/></g>
+ <circle cx="300" cy="300" r="250" fill="url(#lamp)" opacity=".6"/>
+ <path d="M60 560 Q180 520 300 560 Q420 520 540 560 L540 610 Q420 570 300 610 Q180 570 60 610Z" fill="#fffaf0" ${SW}/>
+ <path d="M60 610 Q180 570 300 610 Q420 570 540 610 L540 626 Q420 590 300 630 Q180 590 60 626Z" fill="#e7bf6a" ${SW}/><path d="M300 560V630" stroke="${K}" stroke-width="2.4"/>
+ ${[[100,548],[130,556],[160,560]].map(([x,y])=>`<path d="M${x} ${y-6} h120" stroke="#e2d2ad" stroke-width="3"/>`).join('')}
+ <g class="a" style="animation:bob 3s ease-in-out infinite">${stand(170,560,230,CH_.leo,{wave:1})}</g>
+ <g class="a" style="animation:bob 3s .5s ease-in-out infinite">${stand(300,560,240,CH_.ruth)}</g>
+ <g class="a" style="animation:bob 3s 1s ease-in-out infinite">${stand(430,560,230,CH_.nora)}</g>
+ ${[[110,180],[480,150],[300,110],[520,330]].map(([x,y],i)=>`<path class="a" style="animation:twinkle 2.4s ${i*.5}s infinite" d="M${x} ${y-14}l4 10l10 4l-10 4l-4 10l-4 -10l-10 -4l10 -4z" fill="#e7b44a"/>`).join('')}
+`));
+
+/* house mini */
+put('art-house',svg('0 0 150 140',`<g filter="url(#rough)"><circle cx="75" cy="72" r="66" fill="#f0e2c2"/></g><path d="M35 120 V70 L75 36 L115 70 V120Z" fill="#c98f6f" ${SW}/><path d="M26 74 L75 28 L124 74" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M64 120 V92 q11 -10 22 0 V120z" fill="#ffd970" ${SW}/><circle cx="96" cy="84" r="7" fill="#ffe7a6" ${SW}/>`));
+
+put('b-leo-s',mini(CH_.leo));put('b-ruth-s',mini(CH_.ruth));put('b-nora-s',mini(CH_.nora));
+
+/* method icons */
+const ic=b=>svg('0 0 104 104',b);
+put('ic-desk',ic(`<rect x="16" y="22" width="60" height="44" rx="4" fill="#cfe2ea" ${SW}/><path d="M10 72h72" ${SW}/><circle cx="66" cy="62" r="18" fill="rgba(255,255,255,.6)" ${SW}/><path d="M79 75l14 14" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`));
+put('ic-guide',ic(`<rect x="24" y="14" width="56" height="76" rx="4" fill="#fffaf0" ${SW}/><path d="M34 32h36M34 44h30M34 56h36M34 68h22" stroke="#c9b48c" stroke-width="4" stroke-linecap="round"/><path d="M70 66l14-24 8 4-14 24-9 4z" fill="#e7bf6a" ${SW}/>`));
+put('ic-talk',ic(`<path d="M10 22h50q8 0 8 8v24q0 8-8 8H34l-12 10v-10h-12q-8 0-8-8V30q0-8 8-8z" fill="#bfd8e2" ${SW}/><path d="M94 46H54q-8 0-8 8v18q0 8 8 8h22l12 9v-9h6q8 0 8-8V54q0-8-8-8z" fill="#f3d9a0" ${SW}/>`));
+put('ic-code',ic(`${[['#B3EFBD',14,16],['#FFD3A8',52,16],['#D3BDFF',14,52],['#FFB8A8',52,52]].map(([c,x,y])=>`<rect x="${x}" y="${y}" width="36" height="34" rx="3" fill="${c}" ${SW}/>`).join('')}`));
+
+/* ecosystem diagram */
+const node=(x,y,r,fill,inner)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${SW}/>${inner}`;
+put('art-eco',svg('0 0 1420 620',`
+ <g filter="url(#rough)"><path d="M40 420 Q360 330 710 420 T1390 410" fill="none" stroke="#e5d3a7" stroke-width="90" stroke-linecap="round"/></g>
+ ${[[210,400,470,400],[620,400,880,400],[1040,400,1220,400]].map(([a,b,c,d])=>`<path d="M${a} ${b} L${c} ${d}" stroke="#b67f22" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/><path d="M${c-14} ${d-12} L${c+4} ${d} L${c-14} ${d+12}" fill="none" stroke="#b67f22" stroke-width="5" stroke-linecap="round"/>`).join('')}
+ <path d="M545 210 L545 300" stroke="#b67f22" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/><path d="M533 286 L545 304 L557 286" fill="none" stroke="#b67f22" stroke-width="5" stroke-linecap="round"/>
+ ${node(130,400,90,'#f3e6c9',`<path d="M100 420 h60 l-6 40 h-48z" fill="#e7bf6a" ${SW}/><circle cx="118" cy="392" r="16" fill="#f3c968" ${SW}/><circle cx="148" cy="380" r="16" fill="#f3c968" ${SW}/><path d="M130 352 c-8 -12 -22 -2 -12 10 l12 10 l12 -10 c10 -12 -4 -22 -12 -10z" fill="#e3876a" ${SW}/>`)}
+ <text x="130" y="530" text-anchor="middle" font-size="26" font-weight="800">Funders &amp; donors</text><text x="130" y="560" text-anchor="middle" font-size="19">5 foundations, monthly givers,</text><text x="130" y="584" text-anchor="middle" font-size="19">sponsors</text>
+ ${node(545,400,110,'#fffaf0',`<path d="M500 450 V400 L545 362 L590 400 V450Z" fill="#c98f6f" ${SW}/><path d="M488 404 L545 352 L602 404" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M533 450 V420 q12 -10 24 0 V450z" fill="#ffd970" ${SW}/>`)}
+ <text x="545" y="548" text-anchor="middle" font-size="28" font-weight="800">Authenticity Works</text><text x="545" y="578" text-anchor="middle" font-size="19">Alex and team, the book, workshops,</text><text x="545" y="602" text-anchor="middle" font-size="19">online tools</text>
+ ${node(960,400,90,'#e3eef1',`<g transform="translate(0 0)">${head({x:925,y:395,r:20,...CH_.grown})}${head({x:960,y:380,r:22,...CH_.nora})}${head({x:995,y:395,r:20,...CH_.leo})}</g>`)}
+ <text x="960" y="530" text-anchor="middle" font-size="26" font-weight="800">Adults who take part</text><text x="960" y="560" text-anchor="middle" font-size="19">Educators, parents and caregivers,</text><text x="960" y="584" text-anchor="middle" font-size="19">health professionals</text>
+ ${node(1300,400,90,'#f7e3b5',`${head({x:1300,y:392,r:34,...CH_.kid,mouth:'big'})}`)}
+ <text x="1300" y="530" text-anchor="middle" font-size="26" font-weight="800">Children</text><text x="1300" y="560" text-anchor="middle" font-size="19">The people it is for.</text><text x="1300" y="584" text-anchor="middle" font-size="19" font-weight="800" fill="#d9714f">They never meet AW.</text>
+ <rect x="300" y="20" width="490" height="190" rx="22" fill="#fffaf0" ${SW}/>
+ <text x="545" y="62" text-anchor="middle" font-size="24" font-weight="800">Partners give credibility and a stage</text>
+ <text x="545" y="98" text-anchor="middle" font-size="18">Schools &amp; systems: NYC Dept. of Education, NYSED,</text>
+ <text x="545" y="124" text-anchor="middle" font-size="18">Pennsylvania Dept. of Education, Bank Street</text>
+ <text x="545" y="158" text-anchor="middle" font-size="18">Field groups: National Art Education Association,</text>
+ <text x="545" y="184" text-anchor="middle" font-size="18">National School Boards Association, SXSW</text>
+ <text x="1060" y="190" text-anchor="middle" font-size="21" font-style="italic" fill="#7a6550">The partner logos don’t say what</text><text x="1060" y="218" text-anchor="middle" font-size="21" font-style="italic" fill="#7a6550">each relationship is: client, host,</text><text x="1060" y="246" text-anchor="middle" font-size="21" font-style="italic" fill="#7a6550">or past event partner.</text>
+`));
+
+/* channel icons */
+const ch=b=>svg('0 0 200 110',b);
+put('ch-web',ch(`<rect x="40" y="10" width="120" height="80" rx="6" fill="#c3cbd3" ${SW}/><rect x="50" y="20" width="100" height="58" fill="url(#screen)"/><rect x="58" y="26" width="84" height="26" fill="#e7bf6a" opacity=".85"/><path d="M58 60h50M58 68h34" stroke="#b9a684" stroke-width="4" stroke-linecap="round"/><path d="M26 96h148" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`));
+put('ch-book',ch(`<path d="M40 30 Q70 20 100 30 Q130 20 160 30 V96 Q130 86 100 96 Q70 86 40 96Z" fill="#fffaf0" ${SW}/><path d="M100 30V96" stroke="${K}" stroke-width="2.4"/><path d="M52 46h36M52 58h30M112 46h36M112 58h30" stroke="#c9b48c" stroke-width="3"/><path d="M40 96 Q70 86 100 96 Q130 86 160 96 V104 Q130 94 100 104 Q70 94 40 104Z" fill="#e7bf6a" ${SW}/>`));
+put('ch-sub',ch(`<rect x="46" y="24" width="108" height="72" rx="6" fill="#fffaf0" ${SW}/><path d="M46 30 L100 66 L154 30" fill="none" ${SW}/><circle cx="148" cy="28" r="14" fill="#d9714f" ${SW}/>`));
+put('ch-vid',ch(`<rect x="46" y="18" width="108" height="76" rx="12" fill="#e9dcc3" ${SW}/><path d="M88 40 L118 56 L88 72Z" fill="#b9a684" ${SW}/><path d="M50 98 L150 14" stroke="#d9714f" stroke-width="7" stroke-linecap="round"/>`));
+put('ch-mic',ch(`<rect x="82" y="10" width="36" height="58" rx="18" fill="#bfd8e2" ${SW}/><path d="M68 50 q0 30 32 30 q32 0 32 -30" fill="none" ${SW}/><path d="M100 80v18M80 100h40" ${SW}/>${head({x:160,y:40,r:20,...CH_.grown})}`));
+
+/* peers */
+const pk=(id,name,desc,col)=>put(id,`${svg('0 0 64 64',`<circle cx="32" cy="32" r="28" fill="${col}" ${SW}/>${head({x:32,y:34,r:14,...CH_.kid})}`)}<div><b>${name}</b><span>${desc}</span></div>`);
+pk('pk1','CASEL','Social emotional learning framework','#e3eef1');
+pk('pk2','Second Step','SEL lessons taught to kids','#e3eef1');
+put('pk3',`${svg('0 0 64 64',`<circle cx="32" cy="32" r="28" fill="#f3e6c9" ${SW}/><path d="M32 46 c-16 -12 -16 -24 -6 -26 q6 0 6 6 q0 -6 6 -6 q10 2 -6 26z" fill="#e3876a" ${SW}/>`)}<div><b>Jed Foundation, Child Mind Institute</b><span>Strong donor messaging on anxiety and depression</span></div>`);
+
+/* theory of change path */
+const steps=[['What they do','Workshops, parent cohorts, the book, talks',1],['What adults get','Awareness of their own authenticity and the pressure they put on kids',0],['What adults change','How they listen, talk and set expectations',0],['What kids feel','Seen and accepted, less need to hide who they are',0],['Long-term goal','Lower anxiety, depression, substance use and behavior issues',0]];
+put('art-path',svg('0 0 1420 560',`
+ <path d="M90 300 C250 180 380 420 560 300 S 880 180 1000 300 S 1260 420 1340 300" fill="none" stroke="#e5d3a7" stroke-width="40" stroke-linecap="round"/>
+ <path d="M90 300 C250 180 380 420 560 300 S 880 180 1000 300 S 1260 420 1340 300" fill="none" stroke="#fffaf0" stroke-width="4" stroke-dasharray="6 14"/>
+ ${steps.map(([t,d,on],i)=>{const x=110+i*305,y=[300,280,300,280,300][i];return `<circle cx="${x}" cy="${y}" r="66" fill="${on?'#e7bf6a':'#fffaf0'}" stroke="${on?K:'#b9a684'}" stroke-width="${on?3:3}" ${on?'':'stroke-dasharray="8 8"'}/><text x="${x}" y="${y+16}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="46" font-weight="600" fill="${on?K:'#b9a684'}">${i+1}</text>
+ <text x="${x}" y="${y+112}" text-anchor="middle" font-size="25" font-weight="800" fill="${on?K:'#6a5440'}">${t}</text>
+ ${wrap(d,22).map((l,j)=>`<text x="${x}" y="${y+146+j*28}" text-anchor="middle" font-size="21" fill="#6a5440">${l}</text>`).join('')}`}).join('')}
+ <path d="M50 120 H200" stroke="#b67f22" stroke-width="4"/><text x="125" y="100" text-anchor="middle" font-size="22" font-weight="800" fill="#b67f22">Shown on the site</text>
+ <path d="M380 120 H1340" stroke="#b9a684" stroke-width="4" stroke-dasharray="8 10"/><text x="860" y="100" text-anchor="middle" font-size="22" font-weight="800" fill="#8a7258">What donors are asked to believe</text>
+`));
+function wrap(s,n){const w=s.split(' '),o=[];let l='';for(const x of w){if((l+' '+x).trim().length>n){o.push(l.trim());l=x}else l+=' '+x}o.push(l.trim());return o}
+
+/* portraits */
+put('p-leo',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#e3eef1"/><clipPath id="c1"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c1)"><path d="M30 240 C30 170 70 150 115 150 C160 150 200 170 200 240Z" fill="${CH_.leo.top}" ${SW}/>${head({x:115,y:100,r:50,...CH_.leo})}</g>`));
+put('p-ruth',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#f7e3b5"/><clipPath id="c2"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c2)"><path d="M30 240 C30 170 70 150 115 150 C160 150 200 170 200 240Z" fill="${CH_.ruth.top}" ${SW}/>${head({x:115,y:104,r:50,...CH_.ruth})}</g>`));
+put('p-nora',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#f3d6cb"/><clipPath id="c3"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c3)"><path d="M30 240 C30 170 70 150 115 150 C160 150 200 170 200 240Z" fill="${CH_.nora.top}" ${SW}/>${head({x:115,y:100,r:50,...CH_.nora})}</g>`));
+put('pp-leo',bust(CH_.leo,'#cfe2e6'));put('pp-ruth',bust(CH_.ruth,'#f3dca4'));put('pp-nora',bust(CH_.nora,'#f3cfc1'));
+
+/* code bars */
+const cb=[['Attention / insight',22,'#d9822b','#FFD3A8'],['Common theme',11,'#4f8a3e','#B3EFBD'],['Tools',10,'#7a5bb0','#D3BDFF'],['Emotion / feeling',9,'#b0558a','#FFA8DB'],['Issue',6,'#c43d33','#FFB8A8'],['Question / suggestion',1,'#3f7fc8','#A8DAFF']];
+put('code-bars',cb.map(([n,v,c,bg])=>`<div class="cb"><b style="color:${c}">${n}</b><div class="t"><i style="width:${v/22*100}%;background:${bg};box-shadow:inset 0 0 0 2px ${c}"></i></div><span style="color:${c}">${v}</span></div>`).join(''));
+
+/* insight & hmw icons */
+const sq=b=>svg('0 0 120 120',`<g filter="url(#rough)"><circle cx="60" cy="60" r="56" fill="#f0e2c2"/></g>${b}`);
+put('in1',sq(`<rect x="26" y="30" width="68" height="54" rx="4" fill="#fffaf0" ${SW}/><rect x="32" y="36" width="56" height="30" fill="#cfe2ea"/>${head({x:60,y:52,r:12,...CH_.kid})}<text x="88" y="104" font-family="Fraunces,Georgia,serif" font-size="40" font-weight="600" fill="#d9714f">?</text>`));
+put('in2',sq(`${head({x:42,y:58,r:18,...CH_.nora})}${head({x:80,y:58,r:18,...CH_.ruth})}<path d="M52 92 q8 10 16 0" fill="none" stroke="#d9714f" stroke-width="4" stroke-linecap="round"/><path d="M60 30 c-6 -9 -16 -1 -9 7 l9 7 l9 -7 c7 -8 -3 -16 -9 -7z" fill="#e3876a" ${SW}/>`));
+put('in3',sq(`${head({x:44,y:48,r:16,...CH_.grown})}<path d="M28 96 q16 -26 32 0" fill="#7fa6b5" ${SW}/><g opacity=".45">${head({x:84,y:62,r:13,...CH_.kid})}</g><path d="M72 96 q12 -18 24 0" fill="none" stroke="#b9a684" stroke-width="3" stroke-dasharray="4 5"/>`));
+put('in4',sq(`<path d="M30 84 h60 l-4 14 h-52z" fill="#a87a4c" ${SW}/><rect x="40" y="40" width="40" height="44" rx="6" fill="#ffe7a6" ${SW}/><circle cx="60" cy="62" r="30" fill="url(#glow)"/><path d="M60 26v12" stroke="${K}" stroke-width="3"/>`));
+const wide=b=>svg('0 0 400 200',b,'preserveAspectRatio="xMidYMid slice"');
+put('hm1',wide(`<path d="M140 190 V90 L200 40 L260 90 V190Z" fill="#c98f6f" ${SW}/><path d="M180 190 V130 q20 -18 40 0 V190z" fill="#ffd970" ${SW}/><circle cx="200" cy="150" r="80" fill="url(#glow)"/>${stand(110,190,110,CH_.nora,{wave:1})}${stand(300,190,90,CH_.kid,{mouth:'big'})}`));
+put('hm2',wide(`<ellipse cx="200" cy="196" rx="140" ry="18" fill="#d9b98a"/><g class="a" style="transform-origin:200px 196px;transform-box:view-box;animation:grow2 6s ease-in-out infinite alternate"><path d="M200 196 C198 150 204 120 200 80" fill="none" stroke="#5d8160" stroke-width="6" stroke-linecap="round"/><path d="M200 140 C168 120 150 130 146 146 C170 158 188 152 200 140Z" fill="#8daa86" ${SW}/><path d="M200 110 C232 88 254 96 258 112 C234 124 214 122 200 110Z" fill="#9cba93" ${SW}/></g>${stand(100,196,100,CH_.ruth)}${stand(310,196,100,CH_.nora)}`));
+put('hm3',wide(`<path d="M120 170 Q160 150 200 170 Q240 150 280 170 V196 Q240 176 200 196 Q160 176 120 196Z" fill="#e7bf6a" ${SW}/><path d="M120 150 Q160 130 200 150 Q240 130 280 150 V172 Q240 152 200 172 Q160 152 120 172Z" fill="#fffaf0" ${SW}/>${stand(90,196,110,CH_.leo,{wave:1})}${stand(320,196,110,CH_.nora)}${head({x:200,y:90,r:26,...CH_.grown})}`));
+
+/* end */
+put('art-end',svg('0 0 960 900',`
+ <path d="M760 110 a64 64 0 1 0 52 104 a52 52 0 1 1 -52 -104z" fill="#f6e6b0"/>
+ ${[[180,120],[320,70],[460,160],[600,80],[260,260],[880,300],[700,240],[860,60]].map(([x,y],i)=>`<circle class="a" style="animation:twinkle ${2+i%3}s ${i*.3}s infinite" cx="${x}" cy="${y}" r="3" fill="#fff4c2"/>`).join('')}
+ <g filter="url(#rough)"><path d="M-40 640 Q260 540 500 600 T1000 570 V940 H-40Z" fill="#3e5a62"/><path d="M-40 730 Q400 680 1000 720 V940 H-40Z" fill="#4f6f62"/></g>
+ <path d="M300 820 Q410 780 510 820 Q610 780 720 820 L720 860 Q610 820 510 860 Q410 820 300 860Z" fill="#fffaf0" ${SW}/><path d="M510 820V860" stroke="${K}" stroke-width="2.4"/>
+ <g class="a" style="animation:bob 3s ease-in-out infinite">${stand(380,820,260,CH_.leo,{wave:1})}</g>
+ <g class="a" style="animation:bob 3s .4s ease-in-out infinite">${stand(510,820,270,CH_.ruth,{wave:1})}</g>
+ <g class="a" style="animation:bob 3s .8s ease-in-out infinite">${stand(640,820,260,CH_.nora,{wave:1})}</g>
+ ${[[260,520],[800,500],[480,430],[720,640],[900,420]].map(([x,y],i)=>`<g class="a" style="animation:drift ${5+i}s ${i*.5}s ease-in-out infinite"><circle cx="${x}" cy="${y}" r="18" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="3" fill="#fff4c2"/></g>`).join('')}
+`,'preserveAspectRatio="xMaxYMax slice"'));
+
+/* ---------- navigation ---------- */
+const stage=$('stage'),book=$('book'),hint=$('hint');
+const leaves=[...document.querySelectorAll('.leaf')];
+const N=leaves.length-1; // spreads 1..N
+const slides=[...document.querySelectorAll('.slide')];
+const total=1+N+slides.length; // step 0 closed, 1..N spreads, then slides
+let step=0,busy=false,auto=null;
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900)*.98;stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+function z(){leaves.forEach((l,i)=>{l.style.zIndex=l.classList.contains('flip')?i+1:100-i})}
+function setPage(p){ // p = number of flipped leaves
+ leaves.forEach((l,i)=>{const f=i<p;if(f!==l.classList.contains('flip')){l.style.zIndex=200;l.classList.toggle('flip',f)}});
+ book.classList.toggle('closed',p===0);
+ setTimeout(z,600);
+}
+z();
+function showSlide(i){slides.forEach((s,j)=>s.classList.toggle('on',j===i))}
+function go(n){
+ n=Math.max(0,Math.min(total-1,n));if(n===step||busy)return;
+ const from=step;step=n;
+ hint.style.opacity=n===0?1:0;hint.style.pointerEvents=n===0?'auto':'none';
+ if(n<=N&&from<=N){setPage(n)}
+ else if(n>N&&from<=N){ // close the book, fade, show slides
+  busy=true;let k=from;
+  const back=()=>{if(k>0){k--;setPage(k);setTimeout(back,170)}else{setTimeout(()=>{book.classList.add('gone');setTimeout(()=>showSlide(n-N-1),380);setTimeout(()=>{book.style.visibility='hidden';busy=false},900)},700)}};
+  back();
+ } else if(n<=N&&from>N){ // reopen
+  busy=true;showSlide(-1);book.style.visibility='visible';
+  setTimeout(()=>{book.classList.remove('gone');let k=0;const fw=()=>{if(k<n){k++;setPage(k);setTimeout(fw,200)}else busy=false};setTimeout(fw,700)},500);
+ } else showSlide(n-N-1);
+ $('cnt').textContent=n<=N?(n===0?'Cover':'Page '+n):'Slide '+(n-N)+' / '+slides.length;
+ const nt=n>N?slides[n-N-1].dataset.notes:['Cover. Press Read the story, or use the arrow keys to turn pages.','Spread 1: Authenticity Works believes that when grown-ups lead with authenticity, children thrive.','Spread 2: Leo, who built the website.','Spread 3: Ruth, who funds the work.','Spread 4: Nora, a parent.','Spread 5: three people, three ways in. Next press closes the book.'][n];
+ $('notes').textContent=nt||'';
+}
+function stopAuto(){if(auto){clearInterval(auto);auto=null}}
+$('read').onclick=()=>{go(1);stopAuto();auto=setInterval(()=>{if(busy)return;if(step<N+1)go(step+1);else stopAuto()},7000)};
+$('open').onclick=()=>{stopAuto();go(1)};
+$('next').onclick=()=>{stopAuto();go(step+1)};
+$('prev').onclick=()=>{stopAuto();go(step-1)};
+$('nb').onclick=()=>$('notes').classList.toggle('on');
+addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();stopAuto();go(step+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();stopAuto();go(step-1)}
+ else if(e.key==='n'||e.key==='N')$('notes').classList.toggle('on');
+ else if(e.key==='Home'){stopAuto();go(0)}
+});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){stopAuto();go(step+(d<0?1:-1))}tx=null});
+let idle;const bar=$('bar');const wake=()=>{bar.classList.remove('hide');clearTimeout(idle);idle=setTimeout(()=>bar.classList.add('hide'),2600)};
+addEventListener('mousemove',wake);wake();
+$('cnt').textContent='Cover';$('notes').textContent='Cover. Press Read the story, or use the arrow keys to turn pages.';
+const h=location.hash.match(/^#s(\d+)$/);if(h){const t=+h[1];busy=false;if(t>N){book.classList.add('gone');book.style.visibility='hidden';step=t;showSlide(t-N-1);hint.style.opacity=0;hint.style.pointerEvents='none'}else{setPage(t);step=t;hint.style.opacity=t?0:1}}
+}
+</script>
+</body>
+</html>

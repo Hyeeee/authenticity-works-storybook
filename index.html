@@ -12,7 +12,9 @@
 --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .26 0 0 0 0 .16 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b086 100%);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b086 100%);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;transition:background-color .7s}
+body.deck{background:var(--grain),var(--paper)}
+body.deck.night{background:var(--grain),#2f4a5a}
 .fr{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -80,7 +82,7 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
   </div>
   <div class="leaf" id="L2">
    <div class="face r txt fr">
-    <p>Leo built Authenticity Works a home on the web.</p>
+    <p>Daniel built Authenticity Works a home on the web.</p>
     <p><span class="say">“Show the children first,”</span> he said. People feel before they read.</p>
     <p>The pictures were so lovely that everyone stopped to look. But very few found their way inside.</p>
     <div class="spot" id="spot-2"></div><div class="pg">2</div>
@@ -89,7 +91,7 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
   </div>
   <div class="leaf" id="L3">
    <div class="face r txt fr">
-    <p>Ruth helped pay for the work, and she was patient.</p>
+    <p>Emily helped pay for the work, and she was patient.</p>
     <p><span class="say">“Help the grown-ups first,”</span> she said. <span class="say">“Then wait, and watch.”</span></p>
     <p>In six months, she hoped, the children would show what had changed.</p>
     <div class="spot" id="spot-3"></div><div class="pg">3</div>
@@ -98,9 +100,9 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
   </div>
   <div class="leaf" id="L4">
    <div class="face r txt fr">
-    <p>Nora found the book first, the way she always does.</p>
+    <p>Frances found the book first, the way she always does.</p>
     <p>Her daughter had just invented a brand-new holiday: <span class="say">Christmas Even.</span></p>
-    <p>Nora loved the pictures on the website. But one small question would not go away: <span class="say">“Is this for me?”</span></p>
+    <p>Frances loved the pictures on the website. But one small question would not go away: <span class="say">“Is this for me?”</span></p>
     <div class="spot" id="spot-4"></div><div class="pg">4</div>
    </div>
    <div class="face l" id="art-5"></div>
@@ -118,7 +120,7 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
  <div id="hint"></div>
 
 <style>
-.slide{position:absolute;inset:0;padding:64px 92px 70px;background:var(--grain),var(--paper);box-shadow:inset 0 0 0 1px #e2d2ad,0 30px 60px rgba(70,45,20,.25);border-radius:6px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,visibility .7s,transform .7s}
+.slide{position:absolute;inset:0;padding:64px 92px 70px;background:transparent;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,visibility .7s,transform .7s}
 .slide.on{opacity:1;visibility:visible;transform:none}
 .slide:not(#toc):not(#s-end){display:flex;flex-direction:column}
 .mid{margin-block:auto 40px}
@@ -218,11 +220,10 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
    <div class="st"><div class="ic" id="ic-code"></div><h3>Coding &amp; synthesis</h3><p>Six color codes in FigJam and Sheets, then grouping and How Might We</p></div>
   </div>
   <div class="ppl">
-   <div class="p"><div id="b-leo-s"></div><div><b>Leo</b><span>Organization affiliate · built the AW website</span></div></div>
-   <div class="p"><div id="b-ruth-s"></div><div><b>Ruth</b><span>Donor · foundation that funds AW</span></div></div>
-   <div class="p"><div id="b-nora-s"></div><div><b>Nora</b><span>Parent of two girls, 4½ and 2½</span></div></div>
-  </div>
-  <p class="note" style="margin-top:12px">Names have been changed.</p></div>
+   <div class="p"><div id="b-leo-s"></div><div><b>Daniel</b><span>Organization affiliate · built the AW website</span></div></div>
+   <div class="p"><div id="b-ruth-s"></div><div><b>Emily</b><span>Donor · foundation that funds AW</span></div></div>
+   <div class="p"><div id="b-nora-s"></div><div><b>Frances</b><span>Parent of two girls, 4½ and 2½</span></div></div>
+  </div></div>
   <div class="pn">2</div>
  </section>
 
@@ -316,7 +317,7 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
  </section>
 
  <!-- 03 people -->
- <section class="slide" id="s-ppl" data-notes="We talked to three people who each see AW from a different side: Leo built the website, Ruth's foundation funds the work, and Nora is a parent who had never been to a workshop. Names are changed.">
+ <section class="slide" id="s-ppl" data-notes="We talked to three people who each see AW from a different side: Daniel built the website, Emily's foundation funds the work, and Frances is a parent who had never been to a workshop.">
 <style>
 #s-ppl .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 #s-ppl .card{text-align:center;padding:26px 26px 22px}
@@ -329,16 +330,16 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
   <div class="lab">03 · Primary research</div>
   <h2>We listened to three people who see it from three sides</h2>
   <div class="g mid" style="margin-bottom:0">
-   <div class="card"><div class="pt" id="p-leo"></div><h3>Leo</h3><div class="role">Organization affiliate</div><p>Web designer who built the Authenticity Works site and still works with Alex.</p><div class="meta">Peter led · about 30 min</div></div>
-   <div class="card"><div class="pt" id="p-ruth"></div><h3>Ruth</h3><div class="role">Donor</div><p>Works at a foundation that funds Authenticity Works, and has known it from the start.</p><div class="meta">Peter led · Dec 11</div></div>
-   <div class="card"><div class="pt" id="p-nora"></div><h3>Nora</h3><div class="role">Parent</div><p>Mom of two girls, 4½ and 2½. Has never attended a workshop. Owns the book.</p><div class="meta">Marin led · Dec 4 · 32 min</div></div>
+   <div class="card"><div class="pt" id="p-leo"></div><h3>Daniel</h3><div class="role">Organization affiliate</div><p>Web designer who built the Authenticity Works site and still works with Alex.</p><div class="meta">Peter led · about 30 min</div></div>
+   <div class="card"><div class="pt" id="p-ruth"></div><h3>Emily</h3><div class="role">Donor</div><p>Works at a foundation that funds Authenticity Works, and has known it from the start.</p><div class="meta">Peter led · Dec 11</div></div>
+   <div class="card"><div class="pt" id="p-nora"></div><h3>Frances</h3><div class="role">Parent</div><p>Mom of two girls, 4½ and 2½. Has never attended a workshop. Owns the book.</p><div class="meta">Marin led · Dec 4 · 32 min</div></div>
   </div>
-  <p class="note" style="text-align:center;margin:14px 0 30px">Names have been changed.</p>
+  <div style="height:30px"></div>
   <div class="pn">7</div>
  </section>
 
  <!-- 03 coding -->
- <section class="slide" id="s-code" data-notes="We coded with the six class codes. For Nora, I colored the exact phrases in the transcript instead of whole answers, 59 phrases in all. Most fell under attention-catching insight. Here is one answer as it looks in our sheet.">
+ <section class="slide" id="s-code" data-notes="We coded with the six class codes. For Frances, I colored the exact phrases in the transcript instead of whole answers, 59 phrases in all. Most fell under attention-catching insight. Here is one answer as it looks in our sheet.">
 <style>
 #s-code .g{display:grid;grid-template-columns:.9fr 1.3fr;gap:30px}
 #s-code .cb{display:grid;grid-template-columns:260px 1fr 50px;gap:14px;align-items:center;margin:18px 0}
@@ -354,12 +355,12 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
   <h2>We colored the exact words, not whole answers</h2>
   <div class="g mid">
    <div class="card">
-    <div class="sp">Nora’s transcript · 59 coded phrases</div>
+    <div class="sp">Frances’s transcript · 59 coded phrases</div>
     <div id="code-bars"></div>
-    <p class="note" style="margin:14px 0 0">Leo’s interview: 15 coded notes in FigJam, mostly attention-catching and suggestions.</p>
+    <p class="note" style="margin:14px 0 0">Daniel’s interview: 15 coded notes in FigJam, mostly attention-catching and suggestions.</p>
    </div>
    <div class="card">
-    <div class="sp">Nora, 12:29 and 22:47</div>
+    <div class="sp">Frances, 12:29 and 22:47</div>
     <p class="tx">“I think <span class="w" style="color:#d9822b">depending on the topic and who it was coming from</span>, I think yes. I will say that I think <span class="w" style="color:#d9822b">our interest in that would be highest when we are having more issues</span>.”</p>
     <p class="tx">“I think <span class="w" style="color:#c43d33">the nav is a little bit funky</span>… <span class="w" style="color:#4f8a3e">I do appreciate the large photos to have it start with because it really sets the tone</span>… <span class="w" style="color:#d9822b">So I don’t actually know if I’m the audience for this.</span> I think <span class="w" style="color:#7a5bb0">having the image of the book at the bottom works</span>… <span class="w" style="color:#b0558a">I just still have more questions.</span>”</p>
    </div>
@@ -367,8 +368,8 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
   <div class="pn">8</div>
  </section>
 
- <!-- 03 Leo -->
- <section class="slide pers" id="s-leo" data-notes="Leo has worked with Alex for years and was very confident about the site. The design puts photos of kids first. The traffic is decent with no ads, but sign-ups through the site are low, and nobody he knows can connect the site to donations. His quote sums up the organization: it's all Alex.">
+ <!-- 03 Daniel -->
+ <section class="slide pers" id="s-leo" data-notes="Daniel has worked with Alex for years and was very confident about the site. The design puts photos of kids first. The traffic is decent with no ads, but sign-ups through the site are low, and nobody he knows can connect the site to donations. His quote sums up the organization: it's all Alex.">
 <style>
 .pers .g{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:center;margin-block:auto 30px}
 .pers .por{background:var(--grain),#f0e2c2;border-radius:200px 200px 26px 26px;height:540px;position:relative;overflow:hidden}
@@ -383,7 +384,7 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
 </style>
   <div class="lab">03 · Primary research · Organization affiliate</div>
   <div class="g">
-   <div><div class="por"><div id="pp-leo"></div></div><div class="nm"><b>Leo</b><span>Built the Authenticity Works website</span></div></div>
+   <div><div class="por"><div id="pp-leo"></div></div><div class="nm"><b>Daniel</b><span>Built the Authenticity Works website</span></div></div>
    <div>
     <blockquote>“It’s all him. He’s driving everything.”</blockquote>
     <ul>
@@ -398,11 +399,11 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
   <div class="pn">9</div>
  </section>
 
- <!-- 03 Ruth -->
- <section class="slide pers" id="s-ruth" data-notes="Ruth's foundation funds AW, and she has known it from the beginning. She sees this as social-emotional skill work that books cannot teach, and more needed now that times change so fast. The first pilot trained adults first, and they expect to see behavior change in about six months. This comes from our notes; we are still reviewing the recording.">
+ <!-- 03 Emily -->
+ <section class="slide pers" id="s-ruth" data-notes="Emily's foundation funds AW, and she has known it from the beginning. She sees this as social-emotional skill work that books cannot teach, and more needed now that times change so fast. The first pilot trained adults first, and they expect to see behavior change in about six months. This comes from our notes; we are still reviewing the recording.">
   <div class="lab">03 · Primary research · Donor</div>
   <div class="g">
-   <div><div class="por"><div id="pp-ruth"></div></div><div class="nm"><b>Ruth</b><span>Funds the work through a foundation</span></div></div>
+   <div><div class="por"><div id="pp-ruth"></div></div><div class="nm"><b>Emily</b><span>Funds the work through a foundation</span></div></div>
    <div>
     <blockquote>Social-emotional skills are work we need, and “you cannot learn from books.”</blockquote>
     <ul>
@@ -417,11 +418,11 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
   <div class="pn">10</div>
  </section>
 
- <!-- 03 Nora -->
- <section class="slide pers" id="s-nora" data-notes="Nora was the most surprising. Her own idea of authenticity matches AW's almost word for word. She'd go to a workshop when a need comes up and it comes from someone she trusts. She found the book first. On the homepage she loved the photos but could not tell whether a parent can join, thought it might be art therapy, and was not sure who 'health professionals' meant.">
+ <!-- 03 Frances -->
+ <section class="slide pers" id="s-nora" data-notes="Frances was the most surprising. Her own idea of authenticity matches AW's almost word for word. She'd go to a workshop when a need comes up and it comes from someone she trusts. She found the book first. On the homepage she loved the photos but could not tell whether a parent can join, thought it might be art therapy, and was not sure who 'health professionals' meant.">
   <div class="lab">03 · Primary research · Parent</div>
   <div class="g">
-   <div><div class="por"><div id="pp-nora"></div></div><div class="nm"><b>Nora</b><span>Mom of two, has never been to a workshop</span></div></div>
+   <div><div class="por"><div id="pp-nora"></div></div><div class="nm"><b>Frances</b><span>Mom of two, has never been to a workshop</span></div></div>
    <div>
     <blockquote>“I don’t actually know if I’m the audience for this.”</blockquote>
     <ul>
@@ -449,16 +450,16 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
   <div class="lab">04 · Strategic insights</div>
   <h2>Four things we heard across all three stories</h2>
   <div class="g mid">
-   <div class="card"><div class="ic" id="in1"></div><div><h3>The photos win people over, but the next step is unclear</h3><p>People feel the warmth right away. Then they can’t tell whether it’s for them or how to join.</p><div class="ev"><span>Nora: “not sure I’m the audience”</span><span>Leo: sign-ups “pretty low”</span></div></div></div>
-   <div class="card"><div class="ic" id="in2"></div><div><h3>Trust travels through people, mostly Alex</h3><p>People come in through someone they know or a book’s author, not through the website.</p><div class="ev"><span>Leo: “It’s all him”</span><span>Nora: mom friends, then books</span><span>Ruth: known AW from the start</span></div></div></div>
-   <div class="card"><div class="ic" id="in3"></div><div><h3>Everyone sees the adults. No one sees the change in kids yet.</h3><p>The site counts adults trained. A child’s own words, like <i>Christmas Even</i>, are the kind of sign parents already notice.</p><div class="ev"><span>Desk research: step 1 only</span><span>Ruth: waiting 6 months for data</span></div></div></div>
-   <div class="card"><div class="ic" id="in4"></div><div><h3>Parents look for help when a need comes up</h3><p>A general workshop is easy to skip. A specific topic at the right moment is not.</p><div class="ev"><span>Nora: “when we are having more issues”</span><span>Nora: talking before kindergarten</span></div></div></div>
+   <div class="card"><div class="ic" id="in1"></div><div><h3>The photos win people over, but the next step is unclear</h3><p>People feel the warmth right away. Then they can’t tell whether it’s for them or how to join.</p><div class="ev"><span>Frances: “not sure I’m the audience”</span><span>Daniel: sign-ups “pretty low”</span></div></div></div>
+   <div class="card"><div class="ic" id="in2"></div><div><h3>Trust travels through people, mostly Alex</h3><p>People come in through someone they know or a book’s author, not through the website.</p><div class="ev"><span>Daniel: “It’s all him”</span><span>Frances: mom friends, then books</span><span>Emily: known AW from the start</span></div></div></div>
+   <div class="card"><div class="ic" id="in3"></div><div><h3>Everyone sees the adults. No one sees the change in kids yet.</h3><p>The site counts adults trained. A child’s own words, like <i>Christmas Even</i>, are the kind of sign parents already notice.</p><div class="ev"><span>Desk research: step 1 only</span><span>Emily: waiting 6 months for data</span></div></div></div>
+   <div class="card"><div class="ic" id="in4"></div><div><h3>Parents look for help when a need comes up</h3><p>A general workshop is easy to skip. A specific topic at the right moment is not.</p><div class="ev"><span>Frances: “when we are having more issues”</span><span>Frances: talking before kindergarten</span></div></div></div>
   </div>
   <div class="pn">12</div>
  </section>
 
  <!-- 04 HMW -->
- <section class="slide" id="s-hmw" data-notes="These turn the takeaways into questions we'll design recommendations for. The first one has the strongest evidence, from both Leo and Nora.">
+ <section class="slide" id="s-hmw" data-notes="These turn the takeaways into questions we'll design recommendations for. The first one has the strongest evidence, from both Daniel and Frances.">
 <style>
 #s-hmw .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
 #s-hmw .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
@@ -480,7 +481,7 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
  </section>
 
  <!-- 04 next -->
- <section class="slide" id="s-next" data-notes="What we are still unsure about: we have one person per group, so we can't generalize yet. We need to ask Alex whether parents are supposed to join directly or through schools. And Ruth's notes are short. Next we compare with the other teams' interviews and turn the HMWs into two or three recommendations for the final on December 16.">
+ <section class="slide" id="s-next" data-notes="What we are still unsure about: we have one person per group, so we can't generalize yet. We need to ask Alex whether parents are supposed to join directly or through schools. And Emily's notes are short. Next we compare with the other teams' interviews and turn the HMWs into two or three recommendations for the final on December 16.">
 <style>
 #s-next .g{display:grid;grid-template-columns:1fr 1fr;gap:30px}
 #s-next h3{font:600 36px Fraunces,Georgia,serif;margin:0 0 12px}
@@ -495,8 +496,8 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
   <div class="g mid">
    <div class="card"><h3>Still unsure</h3><ul>
     <li><b>One person per group.</b> We can’t generalize from three interviews yet.</li>
-    <li><b>Are parents meant to join directly,</b> or only through schools? Nora’s confusion might be a design choice. We need to ask Alex.</li>
-    <li><b>Ruth’s interview notes are short.</b> We will check them against the recording.</li>
+    <li><b>Are parents meant to join directly,</b> or only through schools? Frances’s confusion might be a design choice. We need to ask Alex.</li>
+    <li><b>Emily’s interview notes are short.</b> We will check them against the recording.</li>
    </ul></div>
    <div class="card"><h3>Next steps</h3><ol>
     <li><span>Compare with the other teams’ parent and educator interviews.</span></li>
@@ -510,7 +511,7 @@ body{background:radial-gradient(ellipse at 50% 40%,#e9dbbd 0%,#d8c39c 70%,#c9b08
  <!-- end -->
  <section class="slide" id="s-end" data-notes="Thank you. Happy to take questions.">
 <style>
-#s-end{background:var(--grain),#2f4a5a;color:#f8efdc;display:flex;align-items:center;overflow:hidden}
+#s-end{background:transparent;color:#f8efdc;display:flex;align-items:center;overflow:hidden}
 #s-end h2{color:#f8efdc;font-size:76px}
 #s-end p{font-size:26px;color:#e8dcc2;max-width:560px}
 #s-end .art{position:absolute;right:0;bottom:0;width:960px;height:900px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
@@ -586,21 +587,22 @@ const $=id=>document.getElementById(id);
 const put=(id,s)=>{const e=$(id);if(e)e.innerHTML=s};
 const svg=(vb,body,extra='')=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${extra}>${body}</svg>`;
 const lim=(d,c,w)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const hand=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${SK}" ${SW}/>`;
+const hand=(x,y,r=8,sk=SK)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${sk}" ${SW}/>`;
 const shoe=(x,y,c='#5a4232',f=1)=>`<path d="M${x-12*f} ${y}c0-10 6-14 14-14s12 6 12 14z" fill="${c}" ${SW}/>`;
 
 /* characters */
 const CH_={
  leo:{hair:'#5b3e2b',style:'short',beard:1,glasses:1,top:'#5f9a96',top2:'#4d827f',bottom:'#4f5d75'},
- ruth:{hair:'#dcd8d0',style:'bun',glasses:1,top:'#d9a54c',top2:'#bf8c37',bottom:'#8f7088'},
+ ruth:{hair:'#2b2019',style:'bun',glasses:1,top:'#d9a54c',top2:'#bf8c37',bottom:'#8f7088',skin:'#9a6446',skinD:'#7a4a32',cheek:'#c0705a'},
  nora:{hair:'#9b5a38',style:'long',top:'#e9a08a',top2:'#d08470',bottom:'#5f7f9a'},
  kid:{hair:'#6b4630',style:'pig',top:'#e8bb57',top2:'#cf9f3c',bottom:'#8fb6c9'},
  sis:{hair:'#7a5236',style:'bob',top:'#9cc3a0',top2:'#82a986',bottom:'#e9a08a'},
  grown:{hair:'#3f2c22',style:'curly',top:'#7fa6b5',top2:'#66899a',bottom:'#5d5a73',skin:'#c99272',skinD:'#a97658'}
 };
+function backHair(o){const{x,y,r}=o;return `<path d="M${x-r*1.05} ${y-r*.15}C${x-r*1.38} ${y+r*1.1} ${x-r*1.2} ${y+r*1.95} ${x-r*.55} ${y+r*2.05}L${x+r*.55} ${y+r*2.05}C${x+r*1.2} ${y+r*1.95} ${x+r*1.38} ${y+r*1.1} ${x+r*1.05} ${y-r*.15}C${x+r*.95} ${y-r*1.3} ${x-r*.95} ${y-r*1.3} ${x-r*1.05} ${y-r*.15}Z" fill="${o.hair}" ${SW}/>`}
 function head(o){
  const{x,y,r}=o,h=o.hair,sk=o.skin||SK,skd=o.skinD||SKD;let s='';
- if(o.style==='long')s+=`<path d="M${x-r*1.05} ${y-r*.15}C${x-r*1.38} ${y+r*1.1} ${x-r*1.2} ${y+r*1.95} ${x-r*.55} ${y+r*2.05}L${x+r*.55} ${y+r*2.05}C${x+r*1.2} ${y+r*1.95} ${x+r*1.38} ${y+r*1.1} ${x+r*1.05} ${y-r*.15}C${x+r*.95} ${y-r*1.3} ${x-r*.95} ${y-r*1.3} ${x-r*1.05} ${y-r*.15}Z" fill="${h}" ${SW}/>`;
+ if(o.style==='long'&&!o.noBack)s+=`<path d="M${x-r*1.05} ${y-r*.15}C${x-r*1.38} ${y+r*1.1} ${x-r*1.2} ${y+r*1.95} ${x-r*.55} ${y+r*2.05}L${x+r*.55} ${y+r*2.05}C${x+r*1.2} ${y+r*1.95} ${x+r*1.38} ${y+r*1.1} ${x+r*1.05} ${y-r*.15}C${x+r*.95} ${y-r*1.3} ${x-r*.95} ${y-r*1.3} ${x-r*1.05} ${y-r*.15}Z" fill="${h}" ${SW}/>`;
  if(o.style==='bob')s+=`<path d="M${x-r*1.05} ${y-r*.1}C${x-r*1.25} ${y+r*.7} ${x-r*1.1} ${y+r*1.05} ${x-r*.7} ${y+r*1.05}L${x+r*.7} ${y+r*1.05}C${x+r*1.1} ${y+r*1.05} ${x+r*1.25} ${y+r*.7} ${x+r*1.05} ${y-r*.1}C${x+r*.95} ${y-r*1.3} ${x-r*.95} ${y-r*1.3} ${x-r*1.05} ${y-r*.1}Z" fill="${h}" ${SW}/>`;
  if(o.style==='bun')s+=`<circle cx="${x+r*.1}" cy="${y-r*1.12}" r="${r*.42}" fill="${h}" ${SW}/>`;
  if(o.style==='pig')s+=`<circle cx="${x-r*1.08}" cy="${y-r*.15}" r="${r*.4}" fill="${h}" ${SW}/><circle cx="${x+r*1.08}" cy="${y-r*.15}" r="${r*.4}" fill="${h}" ${SW}/><circle cx="${x-r*.82}" cy="${y-r*.32}" r="${r*.1}" fill="#e3876a"/><circle cx="${x+r*.82}" cy="${y-r*.32}" r="${r*.1}" fill="#e3876a"/>`;
@@ -609,7 +611,7 @@ function head(o){
  s+=`<ellipse cx="${x}" cy="${y}" rx="${r*.9}" ry="${r}" fill="${sk}" ${SW}/>`;
  s+=`<path d="M${x+r*.3} ${y-r*.92}C${x+r*.98} ${y-r*.5} ${x+r*.98} ${y+r*.6} ${x+r*.15} ${y+r*.99}C${x+r*.62} ${y+r*.45} ${x+r*.66} ${y-r*.4} ${x+r*.3} ${y-r*.92}Z" fill="${skd}" opacity=".45"/>`;
  if(o.beard)s+=`<path d="M${x-r*.87} ${y+r*.02}C${x-r*.88} ${y+r*1.25} ${x+r*.88} ${y+r*1.25} ${x+r*.87} ${y+r*.02}C${x+r*.55} ${y+r*.52} ${x-r*.55} ${y+r*.52} ${x-r*.87} ${y+r*.02}Z" fill="${h}" ${SW}/>`;
- s+=`<ellipse cx="${x-r*.52}" cy="${y+r*.4}" rx="${r*.18}" ry="${r*.11}" fill="${CH}" opacity=".7"/><ellipse cx="${x+r*.52}" cy="${y+r*.4}" rx="${r*.18}" ry="${r*.11}" fill="${CH}" opacity=".7"/>`;
+ s+=`<ellipse cx="${x-r*.52}" cy="${y+r*.4}" rx="${r*.18}" ry="${r*.11}" fill="${o.cheek||CH}" opacity=".7"/><ellipse cx="${x+r*.52}" cy="${y+r*.4}" rx="${r*.18}" ry="${r*.11}" fill="${o.cheek||CH}" opacity=".7"/>`;
  if(o.eyes==='down')s+=`<path d="M${x-r*.45} ${y+r*.14}q${r*.12} ${r*.1} ${r*.24} 0M${x+r*.21} ${y+r*.14}q${r*.12} ${r*.1} ${r*.24} 0" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`;
  else s+=`<g class="blink"><ellipse cx="${x-r*.33}" cy="${y+r*.1}" rx="${r*.08}" ry="${r*.12}" fill="${K}"/><ellipse cx="${x+r*.33}" cy="${y+r*.1}" rx="${r*.08}" ry="${r*.12}" fill="${K}"/></g><circle cx="${x-r*.3}" cy="${y+r*.05}" r="${r*.025}" fill="#fff"/><circle cx="${x+r*.36}" cy="${y+r*.05}" r="${r*.025}" fill="#fff"/>`;
  s+=`<path d="M${x-r*.05} ${y+r*.28}q${r*.08} ${r*.06} ${r*.13} 0" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/>`;
@@ -617,7 +619,7 @@ function head(o){
  else if(o.mouth==='big')s+=`<path d="M${x-r*.24} ${y+r*.48}Q${x} ${y+r*.82} ${x+r*.24} ${y+r*.48}Z" fill="#9c4c42" ${SW}/>`;
  else s+=`<path d="M${x-r*.19} ${y+r*.5}Q${x} ${y+r*.66} ${x+r*.19} ${y+r*.5}" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`;
  const fr=`M${x-r*.97} ${y+r*.12}C${x-r*1.05} ${y-r*1.28} ${x+r*1.05} ${y-r*1.28} ${x+r*.97} ${y+r*.12}C${x+r*.78} ${y-r*.42} ${x+r*.2} ${y-r*.58} ${x-r*.15} ${y-r*.36}C${x-r*.45} ${y-r*.2} ${x-r*.78} ${y-r*.22} ${x-r*.97} ${y+r*.12}Z`;
- if(o.style==='bun')s+=`<path d="M${x-r*.93} ${y+r*.05}C${x-r*1.02} ${y-r*1.25} ${x+r*1.02} ${y-r*1.25} ${x+r*.93} ${y+r*.05}C${x+r*.78} ${y-r*.55} ${x-r*.78} ${y-r*.55} ${x-r*.93} ${y+r*.05}Z" fill="${h}" ${SW}/><path d="M${x-r*.3} ${y-r*.8}q${r*.3} ${-r*.15} ${r*.6} ${r*.1}" fill="none" stroke="#b9b3a8" stroke-width="2"/>`;
+ if(o.style==='bun')s+=`<path d="M${x-r*.93} ${y+r*.05}C${x-r*1.02} ${y-r*1.25} ${x+r*1.02} ${y-r*1.25} ${x+r*.93} ${y+r*.05}C${x+r*.78} ${y-r*.55} ${x-r*.78} ${y-r*.55} ${x-r*.93} ${y+r*.05}Z" fill="${h}" ${SW}/><path d="M${x-r*.3} ${y-r*.8}q${r*.3} ${-r*.15} ${r*.6} ${r*.1}" fill="none" stroke="#5a463a" stroke-width="2"/>`;
  else if(o.style!=='curly')s+=`<path d="${fr}" fill="${h}" ${SW}/>`;
  if(o.style==='short')s+=`<path d="M${x-r*.2} ${y-r*.98}q${r*.1} ${-r*.3} ${r*.35} ${-r*.18}M${x+r*.15} ${y-r*.98}q${r*.2} ${-r*.25} ${r*.4} ${-r*.05}" fill="none" ${SW}/>`;
  if(o.glasses)s+=`<g fill="rgba(255,255,255,.18)" stroke="${K}" stroke-width="2.4"><circle cx="${x-r*.33}" cy="${y+r*.1}" r="${r*.23}"/><circle cx="${x+r*.33}" cy="${y+r*.1}" r="${r*.23}"/><path d="M${x-r*.1} ${y+r*.08}h${r*.2}" fill="none"/></g>`;
@@ -628,21 +630,24 @@ function stand(x,foot,H,c,opt={}){ // standing figure
  const r=H*.13,hy=foot-H+r,tt=hy+r*.95,th=H*.34,lt=tt+th;let s='';
  s+=lim(`M${x-H*.07} ${lt-4}L${x-H*.08} ${foot-6}`,c.bottom,H*.08)+lim(`M${x+H*.07} ${lt-4}L${x+H*.08} ${foot-6}`,c.bottom,H*.08);
  s+=shoe(x-H*.09,foot,'#5a4232',H/160)+shoe(x+H*.09,foot,'#5a4232',H/160);
- s+=lim(`M${x-H*.13} ${tt+8}Q${x-H*.2} ${tt+th*.6} ${x-H*.17} ${tt+th*.95}`,c.top,H*.065)+hand(x-H*.17,tt+th*.98,H*.045);
- const ra=opt.wave?`<g class="a" style="transform-origin:${x+H*.13}px ${tt+8}px;transform-box:view-box;animation:wave 1.4s ease-in-out infinite">${lim(`M${x+H*.13} ${tt+8}Q${x+H*.26} ${tt-th*.1} ${x+H*.24} ${tt-th*.55}`,c.top,H*.065)}${hand(x+H*.24,tt-th*.6,H*.045)}</g>`:lim(`M${x+H*.13} ${tt+8}Q${x+H*.2} ${tt+th*.6} ${x+H*.17} ${tt+th*.95}`,c.top,H*.065)+hand(x+H*.17,tt+th*.98,H*.045);
+ s+=lim(`M${x-H*.13} ${tt+8}Q${x-H*.2} ${tt+th*.6} ${x-H*.17} ${tt+th*.95}`,c.top,H*.065)+hand(x-H*.17,tt+th*.98,H*.045,c.skin||SK);
+ const ra=opt.wave?`<g class="a" style="transform-origin:${x+H*.13}px ${tt+8}px;transform-box:view-box;animation:wave 1.4s ease-in-out infinite">${lim(`M${x+H*.13} ${tt+8}Q${x+H*.26} ${tt-th*.1} ${x+H*.24} ${tt-th*.55}`,c.top,H*.065)}${hand(x+H*.24,tt-th*.6,H*.045,c.skin||SK)}</g>`:lim(`M${x+H*.13} ${tt+8}Q${x+H*.2} ${tt+th*.6} ${x+H*.17} ${tt+th*.95}`,c.top,H*.065)+hand(x+H*.17,tt+th*.98,H*.045,c.skin||SK);
+ const lb=c.style==='long';
+ s=(lb?backHair({x,y:hy,r,hair:c.hair}):'')+s;
  s+=torso(x,tt,H*.3,th,c.top,c.top2)+ra;
- s+=head({x,y:hy,r,...c,mouth:opt.mouth,eyes:opt.eyes});
+ s+=head({x,y:hy,r,...c,noBack:lb,mouth:opt.mouth,eyes:opt.eyes});
  return s;
 }
 function bust(c,bg){ // portrait 400x470
  let s=`<rect width="400" height="470" fill="${bg}"/>`;
  s+=`<g filter="url(#rough)"><circle cx="320" cy="90" r="70" fill="#fff" opacity=".35"/><path d="M-20 380 Q120 330 220 360 T430 340 V480 H-20Z" fill="#fff" opacity=".25"/></g>`;
+ s+=(c.style==='long'?`<g class="a" style="transform-origin:200px 320px;transform-box:view-box;animation:tilt 6s ease-in-out infinite">${backHair({x:200,y:215,r:92,hair:c.hair})}</g>`:'');
  s+=`<path d="M70 470 C70 360 120 320 200 318 C280 320 330 360 330 470Z" fill="${c.top}" ${SW}/><path d="M230 330 C300 340 322 390 326 470 H262 C262 420 255 370 230 330Z" fill="${c.top2}" opacity=".8"/>`;
  s+=`<path d="M176 300 v30 q24 18 48 0 v-30" fill="${c.skin||SK}" ${SW}/>`;
  if(c===CH_.ruth)s+=`<path d="M150 330 q50 40 100 0 l-10 40 q-40 20 -80 0z" fill="#e9e2d2" ${SW}/>`;
  if(c===CH_.nora)s+=`<path d="M150 335 q50 30 100 0 q10 20 -6 40 q-44 22 -88 0 q-16 -20 -6 -40z" fill="#f1d9a8" ${SW}/>`;
  if(c===CH_.leo)s+=`<path d="M170 322 l30 34 l30 -34" fill="none" ${SW}/>`;
- s+=`<g class="a" style="transform-origin:200px 320px;transform-box:view-box;animation:tilt 6s ease-in-out infinite">${head({x:200,y:215,r:92,...c})}</g>`;
+ s+=`<g class="a" style="transform-origin:200px 320px;transform-box:view-box;animation:tilt 6s ease-in-out infinite">${head({x:200,y:215,r:92,...c,noBack:c.style==='long'})}</g>`;
  return svg('0 0 400 470',s,'preserveAspectRatio="xMidYMid slice"');
 }
 function mini(c){return svg('0 0 100 100',`<circle cx="50" cy="50" r="48" fill="#f0e2c2"/><path d="M18 100 C18 76 32 68 50 68 C68 68 82 76 82 100Z" fill="${c.top}" ${SW}/>${head({x:50,y:46,r:21,...c})}`)}
@@ -661,7 +666,7 @@ put('art-cover',svg('0 0 560 420',`
  ${lim('M380 260 Q395 300 365 330','#5d5a73',26)}
  <path d="M330 190 C300 190 298 230 300 290 L410 290 C412 230 410 190 380 190Z" fill="#7fa6b5" ${SW}/>
  <path d="M372 194 C400 198 404 240 404 286 L380 286 C382 250 384 215 372 194Z" fill="#66899a" opacity=".8"/>
- <g class="a" style="transform-origin:330px 205px;transform-box:view-box;animation:tilt 5s ease-in-out infinite">${lim('M330 205 Q290 240 262 262','#7fa6b5',20)}${hand(258,264,10)}</g>
+ <g class="a" style="transform-origin:330px 205px;transform-box:view-box;animation:tilt 5s ease-in-out infinite">${lim('M330 205 Q290 240 262 262','#7fa6b5',20)}${hand(258,264,10,CH_.grown.skin)}</g>
  <g class="a" style="transform-origin:355px 180px;transform-box:view-box;animation:tilt 7s ease-in-out infinite">${head({x:355,y:140,r:44,...CH_.grown,eyes:'down'})}</g>
  <!-- child -->
  <path d="M200 300 q-40 8 -46 40 l70 0z" fill="#8fb6c9" ${SW}/>
@@ -711,12 +716,12 @@ put('art-1',svg('0 0 640 760',`
  ${lim('M560 640 Q600 640 600 690','#5d5a73',26)}${lim('M540 600 Q520 660 560 690','#5d5a73',26)}
  <path d="M528 520 C500 520 498 570 502 640 L606 640 C610 570 606 520 578 520Z" fill="#7fa6b5" ${SW}/>
  <path d="M570 524 C596 530 600 580 602 636 L580 636 C582 590 580 550 570 524Z" fill="#66899a" opacity=".8"/>
- ${lim('M526 540 Q500 590 530 600','#7fa6b5',18)}${hand(534,602,10)}${lim('M580 544 Q560 590 540 600','#7fa6b5',18)}
+ ${lim('M526 540 Q500 590 530 600','#7fa6b5',18)}${hand(534,602,10,CH_.grown.skin)}${lim('M580 544 Q560 590 540 600','#7fa6b5',18)}${hand(540,602,10,CH_.grown.skin)}
  <g class="a" style="transform-origin:553px 520px;transform-box:view-box;animation:tilt 5s ease-in-out infinite">${head({x:553,y:476,r:46,...CH_.grown,mouth:'smile'})}</g>
  ${[[90,690],[230,700],[600,712],[420,715]].map(([x,y])=>`<path d="M${x} ${y}l-6 -16M${x} ${y}l0 -18M${x} ${y}l6 -16" stroke="#7d9e78" stroke-width="3" stroke-linecap="round"/>`).join('')}
 `,'preserveAspectRatio="xMidYMid slice"'));
 
-/* ART 2: Leo */
+/* ART 2: Daniel */
 const kidFace=(x,y,c,hair,style)=>`${head({x,y,r:16,hair,style,top:c})}`;
 const polaroid=(x,y,d,hair,style,bg)=>`<g class="a" style="animation:rise 6s ${d}s ease-in infinite"><g transform="translate(${x} ${y}) rotate(${(d*7)%14-7})"><rect x="-38" y="-40" width="76" height="86" rx="3" fill="#fffaf0" ${SW}/><rect x="-30" y="-32" width="60" height="58" fill="${bg}"/>${kidFace(0,-2,'#e8bb57',hair,style)}<path d="M-30 26 h60" stroke="${K}" stroke-width="2"/></g></g>`;
 put('art-2',svg('0 0 640 760',`
@@ -727,7 +732,7 @@ put('art-2',svg('0 0 640 760',`
  <!-- plant -->
  <path d="M520 470 l12 70 h40 l12 -70z" fill="#d9714f" ${SW}/>
  ${[[-30,-70],[0,-95],[30,-75],[-15,-50],[20,-45]].map(([a,b])=>`<path d="M552 470 Q${552+a*.4} ${470+b*.5} ${552+a} ${470+b}" fill="none" stroke="#5d8160" stroke-width="4"/><ellipse cx="${552+a}" cy="${470+b}" rx="14" ry="8" fill="#8daa86" ${SW} transform="rotate(${a} ${552+a} ${470+b})"/>`).join('')}
- <!-- Leo -->
+ <!-- Daniel -->
  <g class="a" style="transform-origin:320px 520px;transform-box:view-box;animation:bob 5s ease-in-out infinite">
   ${torso(320,410,190,150,CH_.leo.top,CH_.leo.top2)}
   ${head({x:320,y:345,r:58,...CH_.leo,mouth:'smile'})}
@@ -749,7 +754,7 @@ put('art-2',svg('0 0 640 760',`
  ${[[220,300,.6],[440,280,2.6],[470,340,4.4]].map(([x,y,d])=>`<g class="a" style="animation:rise 6s ${d}s ease-in infinite"><path d="M${x} ${y} c-10 -14 -26 -2 -14 12 l14 12 l14 -12 c12 -14 -4 -26 -14 -12z" fill="#e3876a" ${SW}/></g>`).join('')}
 `,'preserveAspectRatio="xMidYMid slice"'));
 
-/* ART 3: Ruth */
+/* ART 3: Emily */
 put('art-3',svg('0 0 640 760',`
  <rect width="640" height="760" fill="url(#skyCool)"/>
  <g filter="url(#rough)"><path d="M-20 420 Q120 360 260 400 T660 380 V760 H-20Z" fill="#c9d9bd"/>${[[60,380,50],[130,360,60],[560,350,58],[620,380,40]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#a9c29e"/>`).join('')}<path d="M-20 500 Q320 470 660 500 V760 H-20Z" fill="#d9b98a"/></g>
@@ -770,21 +775,21 @@ put('art-3',svg('0 0 640 760',`
   <path d="M220 500 C212 480 220 466 232 462 C236 480 230 494 220 500Z" fill="#8daa86" ${SW}/>
  </g>
  ${[0,1,2,3].map(i=>`<path class="a" style="animation:drop 1.6s ${i*.4}s linear infinite" d="M${282+i*10} ${470+i*4} q4 8 0 12 q-4 -4 0 -12z" fill="#7ea5b8"/>`).join('')}
- <!-- Ruth kneeling -->
+ <!-- Emily kneeling -->
  ${lim('M450 640 Q500 640 510 690','#8f7088',30)}${lim('M420 610 Q400 670 450 696','#8f7088',30)}
  <path d="M400 480 C364 480 360 560 366 650 L500 650 C506 560 500 480 464 480Z" fill="#d9a54c" ${SW}/>
  <path d="M454 486 C488 494 494 560 496 646 L470 646 C472 580 470 530 454 486Z" fill="#bf8c37" opacity=".8"/>
  <path d="M400 482 q32 26 64 0" fill="#e9e2d2" ${SW}/>
  <g class="a" style="transform-origin:400px 500px;transform-box:view-box;animation:tilt 4s ease-in-out infinite">
-  ${lim('M396 500 Q350 530 330 470','#d9a54c',22)}${hand(330,466,12)}
+  ${lim('M396 500 Q350 530 330 470','#d9a54c',22)}${hand(330,466,12,CH_.ruth.skin)}
   <g transform="rotate(-24 330 462)"><path d="M300 430 h70 l8 62 h-86z" fill="url(#can)" ${SW}/><path d="M300 446 L240 420" stroke="${K}" stroke-width="14" stroke-linecap="round"/><path d="M300 446 L240 420" stroke="#8fb6c9" stroke-width="9" stroke-linecap="round"/><path d="M370 440 q34 0 30 34" fill="none" ${SW}/><ellipse cx="236" cy="418" rx="8" ry="12" fill="#8fb6c9" ${SW}/></g>
  </g>
- ${lim('M466 500 Q470 560 420 580','#d9a54c',22)}${hand(416,582,12)}
+ ${lim('M466 500 Q470 560 420 580','#d9a54c',22)}${hand(416,582,12,CH_.ruth.skin)}
  <g class="a" style="transform-origin:432px 470px;transform-box:view-box;animation:tilt 6s ease-in-out infinite">${head({x:432,y:420,r:54,...CH_.ruth,eyes:'down',mouth:'smile'})}</g>
  ${[[120,700],[340,712],[590,700]].map(([x,y])=>`<path d="M${x} ${y}l-6 -16M${x} ${y}l0 -18M${x} ${y}l6 -16" stroke="#7d9e78" stroke-width="3" stroke-linecap="round"/>`).join('')}
 `,'preserveAspectRatio="xMidYMid slice"'));
 
-/* ART 4: Nora */
+/* ART 4: Frances */
 put('art-4',svg('0 0 640 760',`
  <rect width="640" height="760" fill="url(#wall)"/>
  <rect x="380" y="70" width="200" height="190" rx="6" fill="#3b4a6b"/>
@@ -804,8 +809,9 @@ put('art-4',svg('0 0 640 760',`
  <path d="M90 470 q0 -120 120 -120 h70 q120 0 120 120 v170 h-310z" fill="#d98a6c" ${SW}/>
  <path d="M70 520 q0 -40 40 -40 q40 0 40 40 v140 h-80z M350 520 q0 -40 40 -40 q40 0 40 40 v140 h-80z" fill="#c97a5c" ${SW}/>
  <rect x="80" y="640" width="340" height="30" rx="8" fill="#b96a4e" ${SW}/>
- <!-- Nora -->
+ <!-- Frances -->
  ${lim('M210 600 Q260 640 250 690','#5f7f9a',32)}${lim('M290 600 Q320 640 316 690','#5f7f9a',32)}${shoe(250,700,'#6a4a36',1.3)}${shoe(318,700,'#6a4a36',1.3)}
+ <g class="a" style="transform-origin:250px 470px;transform-box:view-box;animation:tilt 6s ease-in-out infinite">${backHair({x:250,y:410,r:56,hair:CH_.nora.hair})}</g>
  ${torso(250,470,170,150,'#e9a08a','#d08470')}
  <path d="M210 472 q40 34 80 0 q10 24 -6 44 q-34 20 -68 0 q-16 -20 -6 -44z" fill="#f1d9a8" ${SW}/>
  <!-- book in hands -->
@@ -816,7 +822,7 @@ put('art-4',svg('0 0 640 760',`
   <path d="M186 600 L250 614 L314 600 L314 608 L250 622 L186 608Z" fill="#e7bf6a" ${SW}/>
   ${hand(206,586,12)}${hand(294,586,12)}
  </g>
- <g class="a" style="transform-origin:250px 470px;transform-box:view-box;animation:tilt 6s ease-in-out infinite">${head({x:250,y:410,r:56,...CH_.nora,eyes:'down',mouth:'smile'})}</g>
+ <g class="a" style="transform-origin:250px 470px;transform-box:view-box;animation:tilt 6s ease-in-out infinite">${head({x:250,y:410,r:56,...CH_.nora,noBack:1,eyes:'down',mouth:'smile'})}</g>
  <!-- thought -->
  <g class="a" style="animation:bob 3s ease-in-out infinite"><circle cx="300" cy="320" r="8" fill="#fffaf0" ${SW}/><circle cx="320" cy="290" r="13" fill="#fffaf0" ${SW}/><path d="M300 250 q-10 -60 50 -70 q40 -40 90 0 q50 0 40 50 q20 40 -40 50 q-40 30 -90 0 q-50 0 -50 -30z" fill="#fffaf0" ${SW}/>
   <text x="400" y="248" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="64" font-weight="600" fill="#b67f22">?</text></g>
@@ -933,7 +939,7 @@ function wrap(s,n){const w=s.split(' '),o=[];let l='';for(const x of w){if((l+' 
 /* portraits */
 put('p-leo',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#e3eef1"/><clipPath id="c1"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c1)"><path d="M30 240 C30 170 70 150 115 150 C160 150 200 170 200 240Z" fill="${CH_.leo.top}" ${SW}/>${head({x:115,y:100,r:50,...CH_.leo})}</g>`));
 put('p-ruth',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#f7e3b5"/><clipPath id="c2"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c2)"><path d="M30 240 C30 170 70 150 115 150 C160 150 200 170 200 240Z" fill="${CH_.ruth.top}" ${SW}/>${head({x:115,y:104,r:50,...CH_.ruth})}</g>`));
-put('p-nora',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#f3d6cb"/><clipPath id="c3"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c3)"><path d="M30 240 C30 170 70 150 115 150 C160 150 200 170 200 240Z" fill="${CH_.nora.top}" ${SW}/>${head({x:115,y:100,r:50,...CH_.nora})}</g>`));
+put('p-nora',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#f3d6cb"/><clipPath id="c3"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c3)">${backHair({x:115,y:100,r:50,hair:CH_.nora.hair})}<path d="M30 240 C30 170 70 150 115 150 C160 150 200 170 200 240Z" fill="${CH_.nora.top}" ${SW}/>${head({x:115,y:100,r:50,...CH_.nora,noBack:1})}</g>`));
 put('pp-leo',bust(CH_.leo,'#cfe2e6'));put('pp-ruth',bust(CH_.ruth,'#f3dca4'));put('pp-nora',bust(CH_.nora,'#f3cfc1'));
 
 /* code bars */
@@ -970,7 +976,7 @@ const N=leaves.length-1; // spreads 1..N
 const slides=[...document.querySelectorAll('.slide')];
 const total=1+N+slides.length; // step 0 closed, 1..N spreads, then slides
 let step=0,busy=false,auto=null;
-function fit(){const s=Math.min(innerWidth/1600,innerHeight/900)*.98;stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900)*(document.body.classList.contains('deck')?1:.98);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
 addEventListener('resize',fit);fit();
 function z(){leaves.forEach((l,i)=>{l.style.zIndex=l.classList.contains('flip')?i+1:100-i})}
 function setPage(p){ // p = number of flipped leaves
@@ -979,7 +985,7 @@ function setPage(p){ // p = number of flipped leaves
  setTimeout(z,600);
 }
 z();
-function showSlide(i){slides.forEach((s,j)=>s.classList.toggle('on',j===i))}
+function showSlide(i){slides.forEach((s,j)=>s.classList.toggle('on',j===i));document.body.classList.toggle('deck',i>=0);document.body.classList.toggle('night',i>=0&&slides[i].id==='s-end');fit()}
 function go(n){
  n=Math.max(0,Math.min(total-1,n));if(n===step||busy)return;
  const from=step;step=n;
@@ -994,7 +1000,7 @@ function go(n){
   setTimeout(()=>{book.classList.remove('gone');let k=0;const fw=()=>{if(k<n){k++;setPage(k);setTimeout(fw,200)}else busy=false};setTimeout(fw,700)},500);
  } else showSlide(n-N-1);
  $('cnt').textContent=n<=N?(n===0?'Cover':'Page '+n):'Slide '+(n-N)+' / '+slides.length;
- const nt=n>N?slides[n-N-1].dataset.notes:['Cover. Click the cover or press the right arrow to open the book.','Spread 1: Authenticity Works believes that when grown-ups lead with authenticity, children thrive.','Spread 2: Leo, who built the website.','Spread 3: Ruth, who funds the work.','Spread 4: Nora, a parent.','Spread 5: three people, three ways in. Next press closes the book.'][n];
+ const nt=n>N?slides[n-N-1].dataset.notes:['Cover. Click the cover or press the right arrow to open the book.','Spread 1: Authenticity Works believes that when grown-ups lead with authenticity, children thrive.','Spread 2: Daniel, who built the website.','Spread 3: Emily, who funds the work.','Spread 4: Frances, a parent.','Spread 5: three people, three ways in. Next press closes the book.'][n];
  $('notes').textContent=nt||'';
 }
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}

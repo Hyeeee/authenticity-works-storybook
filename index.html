@@ -24,7 +24,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
 <style>
 #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;transform:translate(-50%,-50%)}
 /* book */
-#book{position:absolute;left:160px;top:70px;width:1280px;height:760px;perspective:2600px;transition:transform 1.1s cubic-bezier(.6,.05,.3,1),opacity .9s}
+#book{position:absolute;left:50%;top:50%;margin:-380px 0 0 -640px;width:1280px;height:760px;perspective:2600px;transition:transform 1.1s cubic-bezier(.6,.05,.3,1),opacity .9s}
 #book.closed{transform:translateX(-320px)}
 #book.gone{opacity:0;transform:translateX(-320px) scale(.86)}
 #book::after{content:"";position:absolute;left:646px;top:8px;width:640px;height:760px;background:#e6d6b2;border-radius:0 10px 10px 0;box-shadow:0 26px 50px rgba(70,45,20,.28),inset -2px 0 0 #d4c09a,inset -5px 0 0 #efe2c4,inset -8px 0 0 #d4c09a;z-index:-1}
@@ -120,17 +120,18 @@ body.deck.night{background:var(--grain),#2f4a5a}
  <div id="hint"></div>
 
 <style>
-.slide{position:absolute;inset:0;padding:64px 92px 70px;background:transparent;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,visibility .7s,transform .7s}
+.slide{position:absolute;inset:0;padding:64px 56px 46px;background:transparent;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,visibility .7s,transform .7s}
 .slide.on{opacity:1;visibility:visible;transform:none}
-.slide:not(#toc):not(#s-end){display:flex;flex-direction:column}
-.mid{margin-block:auto 40px}
-.slide h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;font-size:52px;line-height:1.06;margin:6px 0 18px;max-width:1150px}
+.slide:not(#toc):not(#s-end){display:flex;flex-direction:column;justify-content:center}
+.mid{margin-block:26px 0}
+.slide h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;font-size:56px;line-height:1.06;margin:6px 0 4px;max-width:1500px}
 .slide .lab{font-weight:800;font-size:19px;color:#a8701c}
-.slide .pn{position:absolute;bottom:24px;left:0;right:0;text-align:center;font:italic 19px Fraunces,Georgia,serif;color:#9a8262}
+.slide .pn{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:italic 19px Fraunces,Georgia,serif;color:#9a8262}
 .slide p,.slide li{font-size:22px;line-height:1.45}
 .slide .lede{font-size:25px;max-width:1000px;color:#5a4634;margin:0 0 26px}
 .note{font-size:17px!important;color:#8a7258}
 .card{background:#fffaf0;border-radius:18px;padding:24px 26px;box-shadow:0 2px 0 #e6d5b0,0 12px 24px rgba(90,60,25,.08)}
+.slide div[id]>svg{display:block;width:100%;height:100%}
 .chip{display:inline-block;font-weight:700;font-size:16px;border-radius:20px;padding:3px 12px;margin:0 6px 6px 0}
 </style>
 
@@ -334,7 +335,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
    <div class="card"><div class="pt" id="p-ruth"></div><h3>Emily</h3><div class="role">Donor</div><p>Works at a foundation that funds Authenticity Works, and has known it from the start.</p><div class="meta">Peter led · Dec 11</div></div>
    <div class="card"><div class="pt" id="p-nora"></div><h3>Frances</h3><div class="role">Parent</div><p>Mom of two girls, 4½ and 2½. Has never attended a workshop. Owns the book.</p><div class="meta">Marin led · Dec 4 · 32 min</div></div>
   </div>
-  <div style="height:30px"></div>
+  
   <div class="pn">7</div>
  </section>
 
@@ -371,7 +372,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
  <!-- 03 Daniel -->
  <section class="slide pers" id="s-leo" data-notes="Daniel has worked with Alex for years and was very confident about the site. The design puts photos of kids first. The traffic is decent with no ads, but sign-ups through the site are low, and nobody he knows can connect the site to donations. His quote sums up the organization: it's all Alex.">
 <style>
-.pers .g{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:center;margin-block:auto 30px}
+.pers .g{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:center;margin-block:20px 0}
 .pers .por{background:var(--grain),#f0e2c2;border-radius:200px 200px 26px 26px;height:540px;position:relative;overflow:hidden}
 .pers .por > div{position:absolute;inset:0}
 .pers .nm{margin-top:14px;text-align:center}
@@ -528,15 +529,22 @@ body.deck.night{background:var(--grain),#2f4a5a}
 </div>
 
 <style>
+#prog{position:fixed;left:0;right:0;top:0;display:flex;gap:14px;padding:12px 22px 0;z-index:10;pointer-events:none}
+#prog .sg{display:flex;flex-direction:column;gap:7px}
+#prog .sg span{font:700 14px Nunito,sans-serif;color:#a8957a;transition:color .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#prog .sg.on span{color:#463526}
+#prog .sg b{display:block;height:4px;border-radius:4px;background:rgba(120,90,50,.16);overflow:hidden}
+#prog .sg i{display:block;height:100%;width:0;background:#b67f22;border-radius:4px;transition:width .6s ease}
+body.night #prog .sg span{color:#8fa0a6}body.night #prog .sg.on span{color:#f8efdc}body.night #prog .sg b{background:rgba(255,255,255,.15)}body.night #prog .sg i{background:#f2c96b}
 #bar{position:fixed;right:16px;bottom:14px;display:flex;gap:10px;align-items:center;background:rgba(58,42,28,.82);color:#f8efdc;border-radius:30px;padding:6px 8px;transition:opacity .4s;z-index:10}
 #bar button{font:700 15px Nunito,sans-serif;color:#f8efdc;background:transparent;border:0;border-radius:22px;min-width:44px;height:40px;padding:0 14px;cursor:pointer}
 #bar button:hover,#bar button:focus-visible{background:rgba(255,255,255,.16);outline:none}
 #bar span{font-size:14px;min-width:64px;text-align:center}
 #bar.hide{opacity:0}
-#notes{position:fixed;right:16px;bottom:66px;width:min(900px,92vw);background:#fffaf0;color:#3c2c1f;border-radius:14px;padding:16px 20px;font-size:17px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:11}
+#notes{position:fixed;right:16px;bottom:16px;width:min(900px,92vw);background:#fffaf0;color:#3c2c1f;border-radius:14px;padding:16px 20px;font-size:17px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:11}
 #notes.on{display:block}
 </style>
-<div id="bar"><button id="prev" aria-label="Previous">←</button><span id="cnt"></span><button id="next" aria-label="Next">→</button><button id="nb">Notes</button></div>
+<div id="prog"></div><span id="cnt" hidden></span>
 <div id="notes"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -650,7 +658,7 @@ function bust(c,bg){ // portrait 400x470
  s+=`<g class="a" style="transform-origin:200px 320px;transform-box:view-box;animation:tilt 6s ease-in-out infinite">${head({x:200,y:215,r:92,...c,noBack:c.style==='long'})}</g>`;
  return svg('0 0 400 470',s,'preserveAspectRatio="xMidYMid slice"');
 }
-function mini(c){return svg('0 0 100 100',`<circle cx="50" cy="50" r="48" fill="#f0e2c2"/><path d="M18 100 C18 76 32 68 50 68 C68 68 82 76 82 100Z" fill="${c.top}" ${SW}/>${head({x:50,y:46,r:21,...c})}`)}
+function mini(c){const lb=c.style==='long';return svg('0 0 100 100',`<clipPath id="mc${c.top.slice(1)}"><circle cx="50" cy="50" r="48"/></clipPath><circle cx="50" cy="50" r="48" fill="#f0e2c2"/><g clip-path="url(#mc${c.top.slice(1)})">${lb?backHair({x:50,y:42,r:20,hair:c.hair}):''}<path d="M44 58 v14 h12 v-14" fill="${c.skin||SK}" ${SW}/><path d="M16 104 C16 82 30 72 50 72 C70 72 84 82 84 104Z" fill="${c.top}" ${SW}/>${head({x:50,y:42,r:20,...c,noBack:lb})}</g>`)}
 
 /* COVER */
 put('art-cover',svg('0 0 560 420',`
@@ -928,7 +936,7 @@ const steps=[['What they do','Workshops, parent cohorts, the book, talks',1],['W
 put('art-path',svg('0 0 1420 560',`
  <path d="M90 300 C250 180 380 420 560 300 S 880 180 1000 300 S 1260 420 1340 300" fill="none" stroke="#e5d3a7" stroke-width="40" stroke-linecap="round"/>
  <path d="M90 300 C250 180 380 420 560 300 S 880 180 1000 300 S 1260 420 1340 300" fill="none" stroke="#fffaf0" stroke-width="4" stroke-dasharray="6 14"/>
- ${steps.map(([t,d,on],i)=>{const x=110+i*305,y=[300,280,300,280,300][i];return `<circle cx="${x}" cy="${y}" r="66" fill="${on?'#e7bf6a':'#fffaf0'}" stroke="${on?K:'#b9a684'}" stroke-width="${on?3:3}" ${on?'':'stroke-dasharray="8 8"'}/><text x="${x}" y="${y+16}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="46" font-weight="600" fill="${on?K:'#b9a684'}">${i+1}</text>
+ ${steps.map(([t,d,on],i)=>{const x=130+i*290,y=[300,280,300,280,300][i];return `<circle cx="${x}" cy="${y}" r="66" fill="${on?'#e7bf6a':'#fffaf0'}" stroke="${on?K:'#b9a684'}" stroke-width="${on?3:3}" ${on?'':'stroke-dasharray="8 8"'}/><text x="${x}" y="${y+16}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="46" font-weight="600" fill="${on?K:'#b9a684'}">${i+1}</text>
  <text x="${x}" y="${y+112}" text-anchor="middle" font-size="25" font-weight="800" fill="${on?K:'#6a5440'}">${t}</text>
  ${wrap(d,22).map((l,j)=>`<text x="${x}" y="${y+146+j*28}" text-anchor="middle" font-size="21" fill="#6a5440">${l}</text>`).join('')}`}).join('')}
  <path d="M50 120 H200" stroke="#b67f22" stroke-width="4"/><text x="125" y="100" text-anchor="middle" font-size="22" font-weight="800" fill="#b67f22">Shown on the site</text>
@@ -937,9 +945,9 @@ put('art-path',svg('0 0 1420 560',`
 function wrap(s,n){const w=s.split(' '),o=[];let l='';for(const x of w){if((l+' '+x).trim().length>n){o.push(l.trim());l=x}else l+=' '+x}o.push(l.trim());return o}
 
 /* portraits */
-put('p-leo',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#e3eef1"/><clipPath id="c1"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c1)"><path d="M30 240 C30 170 70 150 115 150 C160 150 200 170 200 240Z" fill="${CH_.leo.top}" ${SW}/>${head({x:115,y:100,r:50,...CH_.leo})}</g>`));
-put('p-ruth',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#f7e3b5"/><clipPath id="c2"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c2)"><path d="M30 240 C30 170 70 150 115 150 C160 150 200 170 200 240Z" fill="${CH_.ruth.top}" ${SW}/>${head({x:115,y:104,r:50,...CH_.ruth})}</g>`));
-put('p-nora',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#f3d6cb"/><clipPath id="c3"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c3)">${backHair({x:115,y:100,r:50,hair:CH_.nora.hair})}<path d="M30 240 C30 170 70 150 115 150 C160 150 200 170 200 240Z" fill="${CH_.nora.top}" ${SW}/>${head({x:115,y:100,r:50,...CH_.nora,noBack:1})}</g>`));
+put('p-leo',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#e3eef1"/><clipPath id="c1"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c1)"><path d="M103 140 v26 h24 v-26" fill="${CH_.leo.skin||SK}" ${SW}/><path d="M30 250 C30 182 70 162 115 162 C160 162 200 182 200 250Z" fill="${CH_.leo.top}" ${SW}/>${head({x:115,y:100,r:50,...CH_.leo})}</g>`));
+put('p-ruth',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#f7e3b5"/><clipPath id="c2"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c2)"><path d="M103 140 v26 h24 v-26" fill="${CH_.ruth.skin||SK}" ${SW}/><path d="M30 250 C30 182 70 162 115 162 C160 162 200 182 200 250Z" fill="${CH_.ruth.top}" ${SW}/>${head({x:115,y:104,r:50,...CH_.ruth})}</g>`));
+put('p-nora',svg('0 0 230 230',`<circle cx="115" cy="115" r="112" fill="#f3d6cb"/><clipPath id="c3"><circle cx="115" cy="115" r="112"/></clipPath><g clip-path="url(#c3)">${backHair({x:115,y:100,r:50,hair:CH_.nora.hair})}<path d="M103 140 v26 h24 v-26" fill="${CH_.nora.skin||SK}" ${SW}/><path d="M30 250 C30 182 70 162 115 162 C160 162 200 182 200 250Z" fill="${CH_.nora.top}" ${SW}/>${head({x:115,y:100,r:50,...CH_.nora,noBack:1})}</g>`));
 put('pp-leo',bust(CH_.leo,'#cfe2e6'));put('pp-ruth',bust(CH_.ruth,'#f3dca4'));put('pp-nora',bust(CH_.nora,'#f3cfc1'));
 
 /* code bars */
@@ -976,7 +984,7 @@ const N=leaves.length-1; // spreads 1..N
 const slides=[...document.querySelectorAll('.slide')];
 const total=1+N+slides.length; // step 0 closed, 1..N spreads, then slides
 let step=0,busy=false,auto=null;
-function fit(){const s=Math.min(innerWidth/1600,innerHeight/900)*(document.body.classList.contains('deck')?1:.98);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+function fit(){const W=innerWidth,H=innerHeight,s=Math.min(W/1600,H/900);stage.style.width=W/s+'px';stage.style.height=H/s+'px';stage.style.transform=`translate(-50%,-50%) scale(${s*(document.body.classList.contains('deck')?1:.98)})`}
 addEventListener('resize',fit);fit();
 function z(){leaves.forEach((l,i)=>{l.style.zIndex=l.classList.contains('flip')?i+1:100-i})}
 function setPage(p){ // p = number of flipped leaves
@@ -1002,12 +1010,15 @@ function go(n){
  $('cnt').textContent=n<=N?(n===0?'Cover':'Page '+n):'Slide '+(n-N)+' / '+slides.length;
  const nt=n>N?slides[n-N-1].dataset.notes:['Cover. Click the cover or press the right arrow to open the book.','Spread 1: Authenticity Works believes that when grown-ups lead with authenticity, children thrive.','Spread 2: Daniel, who built the website.','Spread 3: Emily, who funds the work.','Spread 4: Frances, a parent.','Spread 5: three people, three ways in. Next press closes the book.'][n];
  $('notes').textContent=nt||'';
+ prog(n);
 }
+const SEC=[['Story',0,5],['Introduction',6,8],['Desk research',9,12],['Interviews',13,17],['Insights',18,21]];
+$('prog').innerHTML=SEC.map(([t,a,b])=>`<div class="sg" style="flex:${b-a+1}"><span>${t}</span><b><i></i></b></div>`).join('');
+function prog(n){[...$('prog').children].forEach((el,i)=>{const[,a,b]=SEC[i];const f=n<a?0:n>b?1:(n-a+1)/(b-a+1);el.querySelector('i').style.width=f*100+'%';el.classList.toggle('on',n>=a&&n<=b)})}
+prog(0);
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}
 $('L0').addEventListener('click',()=>{if(step===0)go(1)});$('L0').style.cursor='pointer';
-$('next').onclick=()=>{stopAuto();go(step+1)};
-$('prev').onclick=()=>{stopAuto();go(step-1)};
-$('nb').onclick=()=>$('notes').classList.toggle('on');
+
 addEventListener('keydown',e=>{
  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();stopAuto();go(step+1)}
  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();stopAuto();go(step-1)}
@@ -1016,10 +1027,9 @@ addEventListener('keydown',e=>{
 });
 let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){stopAuto();go(step+(d<0?1:-1))}tx=null});
-let idle;const bar=$('bar');const wake=()=>{bar.classList.remove('hide');clearTimeout(idle);idle=setTimeout(()=>bar.classList.add('hide'),2600)};
-addEventListener('mousemove',wake);wake();
+
 $('cnt').textContent='Cover';$('notes').textContent='Cover. Click the cover or press the right arrow to open the book.';
-const h=location.hash.match(/^#s(\d+)$/);if(h){const t=+h[1];busy=false;if(t>N){book.classList.add('gone');book.style.visibility='hidden';step=t;showSlide(t-N-1);hint.style.opacity=0;hint.style.pointerEvents='none'}else{setPage(t);step=t;hint.style.opacity=t?0:1}}
+const h=location.hash.match(/^#s(\d+)$/);if(h){const t=+h[1];busy=false;if(t>N){book.classList.add('gone');book.style.visibility='hidden';step=t;showSlide(t-N-1);hint.style.opacity=0;hint.style.pointerEvents='none'}else{setPage(t);step=t;hint.style.opacity=t?0:1}prog(t)}
 }
 </script>
 </body>

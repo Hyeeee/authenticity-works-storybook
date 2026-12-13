@@ -632,7 +632,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
 <style>
 #s-end{background:transparent;color:#f8efdc;display:flex;align-items:center;overflow:hidden}
 #s-end h2{color:#f8efdc;font-size:76px}
-#s-end p{font-size:26px;color:#e8dcc2;max-width:560px}
+#s-end p{font-size:26px;color:#e8dcc2;white-space:nowrap}
 #s-end .art{position:absolute;right:0;bottom:0;width:960px;height:900px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
 #s-end > div:first-child{position:relative;z-index:1}
 </style>
@@ -828,7 +828,7 @@ function fig(o){
  const hd=head({x,y:hy,r,...c,noBack:c.style==='long',mouth:o.mouth,eyes:o.eyes});
  const arms={l:ar.l.arm+ar.l.hand,r:ar.r.arm+ar.r.hand};
  return{back,legs,body,head:hd,arms,armOnly:{l:ar.l.arm,r:ar.r.arm},hand:{l:ar.l.hand,r:ar.r.hand},H:{l:ar.l.H,r:ar.r.H},S,hy,ys,hip,all:back+legs+body+hd+arms.l+arms.r}}
-const av=(x,y,r,c,o={})=>`<path d="M${x-r*.34} ${y+r*.6}v${r*.55}h${r*.68}v${-r*.55}" fill="${c.skin||SK}" ${SW}/><path d="M${x-r*1.2} ${y+r*2.25}C${x-r*1.22} ${y+r*1.4} ${x-r*.7} ${y+r*1.08} ${x} ${y+r*1.08}C${x+r*.7} ${y+r*1.08} ${x+r*1.22} ${y+r*1.4} ${x+r*1.2} ${y+r*2.25}Z" fill="${c.top}" ${SW}/>${head({x,y,r,...c,...o})}`;
+const av=(x,y,r,c,o={})=>{const lb=c.style==='long';return `${lb?backHair({x,y,r,hair:c.hair}):''}<path d="M${x-r*.34} ${y+r*.6}v${r*.85}h${r*.68}v${-r*.85}" fill="${c.skin||SK}" ${SW}/><path d="M${x-r*1.2} ${y+r*2.35}C${x-r*1.22} ${y+r*1.62} ${x-r*.7} ${y+r*1.34} ${x} ${y+r*1.34}C${x+r*.7} ${y+r*1.34} ${x+r*1.22} ${y+r*1.62} ${x+r*1.2} ${y+r*2.35}Z" fill="${c.top}" ${SW}/>${head({x,y,r,...c,...o,noBack:lb})}`};
 const isKid=c=>c===CH_.kid||c===CH_.sis;
 function stand(x,foot,H,c,opt={}){const kid=isKid(c);return fig({x,foot,r:H/(kid?5.2:7),c,kid,mouth:opt.mouth,eyes:opt.eyes,arms:opt.wave?{r:'wave'}:{}}).all}
 function bust(c,bg){ // portrait 400x470
@@ -1110,8 +1110,8 @@ put('code-bars',cb.map(([n,v,c,bg])=>`<div class="cb"><b style="color:${c}">${n}
 /* insight & hmw icons */
 const sq=b=>svg('0 0 120 120',`<g filter="url(#rough)"><circle cx="60" cy="60" r="56" fill="#f0e2c2"/></g>${b}`);
 put('in1',sq(`<rect x="26" y="30" width="68" height="54" rx="4" fill="#fffaf0" ${SW}/><rect x="32" y="36" width="56" height="30" fill="#cfe2ea"/>${head({x:60,y:52,r:12,...CH_.kid})}<text x="88" y="104" font-family="Fraunces,Georgia,serif" font-size="40" font-weight="600" fill="#d9714f">?</text>`));
-put('in2',sq(`${av(42,52,17,CH_.nora)}${av(80,52,17,CH_.ruth)}<path d="M52 92 q8 10 16 0" fill="none" stroke="#d9714f" stroke-width="4" stroke-linecap="round"/><path d="M60 30 c-6 -9 -16 -1 -9 7 l9 7 l9 -7 c7 -8 -3 -16 -9 -7z" fill="#e3876a" ${SW}/>`));
-put('in3',sq(`${head({x:44,y:48,r:16,...CH_.grown})}<path d="M28 96 q16 -26 32 0" fill="#7fa6b5" ${SW}/><g opacity=".45">${av(84,60,12,CH_.kid)}</g><path d="M72 96 q12 -18 24 0" fill="none" stroke="#b9a684" stroke-width="3" stroke-dasharray="4 5"/>`));
+put('in2',sq(`${av(40,44,15,CH_.nora)}${av(82,44,15,CH_.ruth)}<path d="M61 28 c-6 -9 -16 -1 -9 7 l9 7 l9 -7 c7 -8 -3 -16 -9 -7z" fill="#e3876a" ${SW}/>`));
+put('in3',sq(`${av(42,42,16,CH_.grown)}<g opacity=".45">${av(86,60,11,CH_.kid)}</g>`));
 put('in4',sq(`<path d="M30 84 h60 l-4 14 h-52z" fill="#a87a4c" ${SW}/><rect x="40" y="40" width="40" height="44" rx="6" fill="#ffe7a6" ${SW}/><circle cx="60" cy="62" r="30" fill="url(#glow)"/><path d="M60 26v12" stroke="${K}" stroke-width="3"/>`));
 const wide=b=>svg('0 0 400 200',b,'preserveAspectRatio="xMidYMid slice"');
 put('hm1',wide(`<path d="M140 190 V90 L200 40 L260 90 V190Z" fill="#c98f6f" ${SW}/><path d="M180 190 V130 q20 -18 40 0 V190z" fill="#ffd970" ${SW}/><circle cx="200" cy="150" r="80" fill="url(#glow)"/>${stand(110,190,110,CH_.nora,{wave:1})}${stand(300,190,90,CH_.kid,{mouth:'big'})}`));
@@ -1123,10 +1123,10 @@ put('art-end',svg('0 0 960 900',`
  <path d="M760 110 a64 64 0 1 0 52 104 a52 52 0 1 1 -52 -104z" fill="#f6e6b0"/>
  ${[[180,120],[320,70],[460,160],[600,80],[260,260],[880,300],[700,240],[860,60]].map(([x,y],i)=>`<circle class="a" style="animation:twinkle ${2+i%3}s ${i*.3}s infinite" cx="${x}" cy="${y}" r="3" fill="#fff4c2"/>`).join('')}
  <g filter="url(#rough)"><path d="M-40 640 Q260 540 500 600 T1000 570 V940 H-40Z" fill="#3e5a62"/><path d="M-40 730 Q400 680 1000 720 V940 H-40Z" fill="#4f6f62"/></g>
- <path d="M300 820 Q410 780 510 820 Q610 780 720 820 L720 860 Q610 820 510 860 Q410 820 300 860Z" fill="#fffaf0" ${SW}/><path d="M510 820V860" stroke="${K}" stroke-width="2.4"/>
- <g class="a" style="animation:bob 3s ease-in-out infinite">${stand(380,820,260,CH_.leo,{wave:1})}</g>
- <g class="a" style="animation:bob 3s .4s ease-in-out infinite">${stand(510,820,270,CH_.ruth,{wave:1})}</g>
- <g class="a" style="animation:bob 3s .8s ease-in-out infinite">${stand(640,820,260,CH_.nora,{wave:1})}</g>
+ <path d="M300 720 Q410 680 510 720 Q610 680 720 720 L720 760 Q610 720 510 760 Q410 720 300 760Z" fill="#fffaf0" ${SW}/><path d="M510 720V760" stroke="${K}" stroke-width="2.4"/>
+ <g class="a" style="animation:bob 3s ease-in-out infinite">${stand(380,720,260,CH_.leo,{wave:1})}</g>
+ <g class="a" style="animation:bob 3s .4s ease-in-out infinite">${stand(510,720,270,CH_.ruth,{wave:1})}</g>
+ <g class="a" style="animation:bob 3s .8s ease-in-out infinite">${stand(640,720,260,CH_.nora,{wave:1})}</g>
  ${[[260,520],[800,500],[480,430],[720,640],[900,420]].map(([x,y],i)=>`<g class="a" style="animation:drift ${5+i}s ${i*.5}s ease-in-out infinite"><circle cx="${x}" cy="${y}" r="18" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="3" fill="#fff4c2"/></g>`).join('')}
 `,'preserveAspectRatio="xMaxYMax slice"'));
 
@@ -1227,7 +1227,7 @@ function centerSlides(){document.querySelectorAll('.slide').forEach(sl=>{if(sl.i
  const top=hdr.length?Math.max(...hdr.map(h=>h.getBoundingClientRect().bottom)):R.top+60*k,bot=R.bottom;
  const groups=sl.id==='toc'?[[sl.querySelector('ol')],[sl.querySelector('.vig')]]:[[...sl.children].filter(c=>!c.matches('style,.lab,h2,.lede,.flow,.pn'))];
  groups.forEach(g=>{g=g.filter(Boolean);if(!g.length)return;let t=1e9,b=-1e9;g.forEach(e=>{const[x,y]=visB(e);t=Math.min(t,x);b=Math.max(b,y)});if(t>b)return;
-  let d=((top+bot)/2-(t+b)/2);if(b+d>bot-42*k)d=bot-42*k-b;if(t+d<top+16*k)d=top+16*k-t;g.forEach(e=>e.style.transform=`translateY(${(d/k).toFixed(1)}px)`)})})}
+  let d=((top+bot)/2-(t+b)/2);if(b+d>bot-42*k)d=bot-42*k-b;if(t+d<top+16*k)d=top+16*k-t;if(sl.id==='toc'&&g[0].classList.contains('vig'))d-=70*k;g.forEach(e=>e.style.transform=`translateY(${(d/k).toFixed(1)}px)`)})})}
 function fitTitles(){document.querySelectorAll('.slide h2').forEach(h=>{h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);const w=h.parentElement.clientWidth-parseFloat(getComputedStyle(h.parentElement).paddingLeft)-parseFloat(getComputedStyle(h.parentElement).paddingRight);while(h.scrollWidth>w&&f>34){f-=2;h.style.fontSize=f+'px'}})}
 function fit(){const W=innerWidth,H=innerHeight,s=Math.min(W/1600,H/900);stage.style.width=W/s+'px';stage.style.height=H/s+'px';stage.style.transform=`translate(-50%,-50%) scale(${s*(document.body.classList.contains('deck')?1:.98)})`}
 addEventListener('resize',()=>{fit();fitTitles();centerSlides()});fit();fitTitles();centerSlides();document.fonts&&document.fonts.ready.then(()=>{fitTitles();centerSlides();setTimeout(centerSlides,600)});

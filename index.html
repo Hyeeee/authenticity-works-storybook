@@ -736,6 +736,7 @@ const shoe=(x,y,c='#5a4232',f=1)=>`<path d="M${x-12*f} ${y}c0-10 6-14 14-14s12 6
 
 /* characters */
 const CH_={
+ alex:{hair:'#e8e5df',style:'short',beard:1,skin:'#f0c8ae',btn:1,top:'#3a4a66',top2:'#2f3c55',bottom:'#3b3b42'},
  leo:{btn:1,hair:'#5b3e2b',style:'short',beard:1,glasses:1,top:'#5f9a96',top2:'#4d827f',bottom:'#4f5d75'},
  ruth:{collar:1,hair:'#2b2019',style:'bun',glasses:1,top:'#d9a54c',top2:'#bf8c37',bottom:'#8f7088',skin:'#9a6446',skinD:'#7a4a32',cheek:'#c0705a'},
  nora:{hair:'#9b5a38',style:'long',top:'#e9a08a',top2:'#d08470',bottom:'#5f7f9a'},
@@ -855,7 +856,7 @@ put('art-cover',svg('0 0 560 420',`
  <path d="M164 352 Q200 328 236 352" fill="none" stroke="#8fb6c9" stroke-width="10" stroke-linecap="round" style="--l:120;stroke-dasharray:120;animation:draw 6s .8s ease-in-out infinite"/>
  <circle cx="330" cy="336" r="12" fill="#8daa86" opacity=".9"/><circle cx="356" cy="345" r="8" fill="#e3876a" opacity=".9"/>
  ${[['#e3876a',420],['#8fb6c9',448],['#e7bf6a',476]].map(([c,x])=>`<ellipse cx="${x}" cy="362" rx="12" ry="5" fill="${c}"/><path d="M${x-12} 362v14q12 6 24 0v-14" fill="#fffaf0" ${SW}/><ellipse cx="${x}" cy="362" rx="12" ry="5" fill="${c}" ${SW}/>`).join('')}
- ${(()=>{const A=fig({x:360,hip:282,r:40,c:CH_.grown,pose:'kneel',eyes:'down',mouth:'smile',arms:{l:[246,230],r:[402,318]}}),B=fig({x:200,hip:288,r:44,c:CH_.kid,kid:1,pose:'kneel',eyes:'down',mouth:'smile',arms:{l:[160,318],r:[238,320]}});const h=B.H.r;
+ ${(()=>{const A=fig({x:360,hip:282,r:40,c:CH_.alex,pose:'kneel',eyes:'down',mouth:'smile',arms:{l:[246,230],r:[402,318]}}),B=fig({x:200,hip:288,r:44,c:CH_.kid,kid:1,pose:'kneel',eyes:'down',mouth:'smile',arms:{l:[160,318],r:[238,320]}});const h=B.H.r;
  return A.back+A.legs+A.body+A.arms.r+`<g class="a" style="transform-origin:360px 200px;transform-box:view-box;animation:tilt 7s ease-in-out infinite">${A.head}</g>`+B.back+B.legs+B.body+B.arms.l+`<g class="a" style="transform-origin:${B.S.r[0]}px ${B.S.r[1]}px;transform-box:view-box;animation:paint 1.8s ease-in-out infinite"><path d="M${h[0]} ${h[1]} l-6 26" stroke="#9b6a3c" stroke-width="5" stroke-linecap="round"/><path d="M${h[0]-6} ${h[1]+26} l-2 9" stroke="#e3876a" stroke-width="7" stroke-linecap="round"/>${B.arms.r}</g><g class="a" style="transform-origin:200px 225px;transform-box:view-box;animation:tilt 4s ease-in-out infinite">${B.head}</g>`+A.arms.l})()}
  <!-- cat -->
  <g transform="translate(70 300)">
@@ -886,7 +887,7 @@ put('art-1',svg('0 0 640 760',`
  <path d="M392 490 Q450 420 528 490" fill="none" stroke="#e3876a" stroke-width="10" stroke-linecap="round" style="--l:190;stroke-dasharray:190;animation:draw 7s .5s ease-in-out infinite"/>
  <path d="M408 492 Q450 444 512 492" fill="none" stroke="#8fb6c9" stroke-width="10" stroke-linecap="round" style="--l:150;stroke-dasharray:150;animation:draw 7s 1s ease-in-out infinite"/>
  <path d="M400 536 h120" stroke="#a87a4c" stroke-width="10" stroke-linecap="round"/>
- ${(()=>{const B=fig({x:315,foot:664,r:46,c:CH_.kid,kid:1,mouth:'smile',arms:{r:[400,470]}}),A=fig({x:545,hip:612,r:44,c:CH_.grown,pose:'kneel',mouth:'smile',arms:{l:[531,596],r:[559,596]}}),h=B.H.r;
+ ${(()=>{const B=fig({x:315,foot:664,r:46,c:CH_.kid,kid:1,mouth:'smile',arms:{r:[400,470]}}),A=fig({x:545,hip:612,r:44,c:CH_.alex,pose:'kneel',mouth:'smile',arms:{l:[531,596],r:[559,596]}}),h=B.H.r;
  return B.back+B.legs+B.body+B.arms.l+`<g class="a" style="transform-origin:${B.S.r[0]}px ${B.S.r[1]}px;transform-box:view-box;animation:paint 1.6s ease-in-out infinite"><path d="M${h[0]} ${h[1]} l18 -16" stroke="#9b6a3c" stroke-width="5" stroke-linecap="round"/><path d="M${h[0]+18} ${h[1]-16} l7 -6" stroke="#e3876a" stroke-width="8" stroke-linecap="round"/>${B.arms.r}</g><g class="a" style="transform-origin:315px 525px;transform-box:view-box;animation:tilt 4s ease-in-out infinite">${B.head}</g>`+A.back+A.legs+A.body+`<g class="a" style="transform-origin:545px 520px;transform-box:view-box;animation:tilt 5s ease-in-out infinite">${A.head}</g>`+A.arms.l+A.arms.r})()}
  ${[[90,690],[230,700],[600,712],[420,715]].map(([x,y])=>`<path d="M${x} ${y}l-6 -16M${x} ${y}l0 -18M${x} ${y}l6 -16" stroke="#7d9e78" stroke-width="3" stroke-linecap="round"/>`).join('')}
 `,'preserveAspectRatio="xMidYMid slice"'));
@@ -1086,7 +1087,7 @@ put('ch-web',ch(`<rect x="40" y="10" width="120" height="80" rx="6" fill="#c3cbd
 put('ch-book',ch(`<path d="M40 30 Q70 20 100 30 Q130 20 160 30 V96 Q130 86 100 96 Q70 86 40 96Z" fill="#fffaf0" ${SW}/><path d="M100 30V96" stroke="${K}" stroke-width="2.4"/><path d="M52 46h36M52 58h30M112 46h36M112 58h30" stroke="#c9b48c" stroke-width="3"/><path d="M40 96 Q70 86 100 96 Q130 86 160 96 V104 Q130 94 100 104 Q70 94 40 104Z" fill="#e7bf6a" ${SW}/>`));
 put('ch-sub',ch(`<rect x="46" y="24" width="108" height="72" rx="6" fill="#fffaf0" ${SW}/><path d="M46 30 L100 66 L154 30" fill="none" ${SW}/><circle cx="148" cy="28" r="14" fill="#d9714f" ${SW}/>`));
 put('ch-vid',ch(`<rect x="46" y="18" width="108" height="76" rx="12" fill="#e9dcc3" ${SW}/><path d="M88 40 L118 56 L88 72Z" fill="#b9a684" ${SW}/><path d="M50 98 L150 14" stroke="#d9714f" stroke-width="7" stroke-linecap="round"/>`));
-put('ch-mic',ch(`<rect x="82" y="10" width="36" height="58" rx="18" fill="#bfd8e2" ${SW}/><path d="M68 50 q0 30 32 30 q32 0 32 -30" fill="none" ${SW}/><path d="M100 80v18M80 100h40" ${SW}/>${av(160,36,18,CH_.grown)}`));
+put('ch-mic',ch(`<rect x="82" y="10" width="36" height="58" rx="18" fill="#bfd8e2" ${SW}/><path d="M68 50 q0 30 32 30 q32 0 32 -30" fill="none" ${SW}/><path d="M100 80v18M80 100h40" ${SW}/>${av(160,36,18,CH_.alex)}`));
 
 /* social icons (generic, not logos) */
 const so=b=>svg('0 0 110 110',`<g filter="url(#rough)"><circle cx="55" cy="55" r="52" fill="#f0e2c2"/></g>${b}`);

@@ -123,7 +123,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
 .slide{position:absolute;inset:0;padding:84px 56px 46px;background:transparent;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,visibility .7s,transform .7s}
 .slide.on{opacity:1;visibility:visible;transform:none}
 .slide:not(#toc):not(#s-end){display:flex;flex-direction:column;justify-content:flex-start}
-.mid{margin-block:34px 0}
+.slide{display:flex;flex-direction:column}.slide>*{flex-shrink:0}.mid{margin-block:auto!important;padding-block:66px 20px}
 .slide h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;font-size:56px;line-height:1.06;margin:6px 0 4px;white-space:nowrap}
 .slide .lab{font-weight:800;font-size:19px;color:#a8701c}
 .slide .pn{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:italic 19px Fraunces,Georgia,serif;color:#9a8262}
@@ -374,7 +374,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
  <!-- 03 affiliate -->
  <section class="slide pers" id="s-leo" data-notes="The organization affiliate built the website. For him, authenticity means children being more themselves and less afraid. The site's goal is to not get in the way of the message. It gets about 2,000 visitors a month without ads, but workshop sign-ups through the site are pretty low, and he suspects most growth happens through Alex reaching out personally.">
 <style>
-.pers .g{display:grid;grid-template-columns:400px 1fr;gap:54px;align-items:center;margin-block:26px 0}
+.pers .g{display:grid;grid-template-columns:400px 1fr;gap:54px;align-items:center;margin-block:auto}
 .pers .por{background:var(--grain),#f0e2c2;border-radius:200px 200px 26px 26px;height:500px;position:relative;overflow:hidden}
 .pers .por > div{position:absolute;inset:0}
 .pers .nm{margin-top:14px;text-align:center}
@@ -630,7 +630,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
  <!-- end -->
  <section class="slide" id="s-end" data-notes="Thank you. Happy to take questions.">
 <style>
-#s-end{background:transparent;color:#f8efdc;display:flex;align-items:center;overflow:hidden}
+#s-end{flex-direction:row;background:transparent;color:#f8efdc;display:flex;align-items:center;overflow:hidden}
 #s-end h2{color:#f8efdc;font-size:76px}
 #s-end p{font-size:26px;color:#e8dcc2;max-width:560px}
 #s-end .art{position:absolute;right:0;bottom:0;width:960px;height:900px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}

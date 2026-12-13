@@ -123,7 +123,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
 .slide{position:absolute;inset:0;padding:84px 56px 46px;background:transparent;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s,visibility .7s,transform .7s}
 .slide.on{opacity:1;visibility:visible;transform:none}
 .slide:not(#toc):not(#s-end){display:flex;flex-direction:column;justify-content:flex-start}
-.slide{display:flex;flex-direction:column}.slide>*{flex-shrink:0}.mid{margin-block:auto!important;padding-block:66px 20px}
+.mid{margin-block:0!important}
 .slide h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;font-size:56px;line-height:1.06;margin:6px 0 4px;white-space:nowrap}
 .slide .lab{font-weight:800;font-size:19px;color:#a8701c}
 .slide .pn{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:italic 19px Fraunces,Georgia,serif;color:#9a8262}
@@ -146,7 +146,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
 #toc li .n{font:600 30px Fraunces,Georgia,serif;color:#b67f22;width:58px}
 #toc li b{font-weight:800}
 #toc li svg{width:54px;height:54px;flex:none}
-#toc .vig{height:640px;margin-top:10px}
+#toc .vig{height:640px}
 </style>
   <div>
    <div class="lab">Contents</div>
@@ -374,7 +374,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
  <!-- 03 affiliate -->
  <section class="slide pers" id="s-leo" data-notes="The organization affiliate built the website. For him, authenticity means children being more themselves and less afraid. The site's goal is to not get in the way of the message. It gets about 2,000 visitors a month without ads, but workshop sign-ups through the site are pretty low, and he suspects most growth happens through Alex reaching out personally.">
 <style>
-.pers .g{display:grid;grid-template-columns:400px 1fr;gap:54px;align-items:center;margin-block:auto}
+.pers .g{display:grid;grid-template-columns:400px 1fr;gap:54px;align-items:center;margin-block:0}
 .pers .por{background:var(--grain),#f0e2c2;border-radius:200px 200px 26px 26px;height:500px;position:relative;overflow:hidden}
 .pers .por > div{position:absolute;inset:0}
 .pers .nm{margin-top:14px;text-align:center}
@@ -630,7 +630,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
  <!-- end -->
  <section class="slide" id="s-end" data-notes="Thank you. Happy to take questions.">
 <style>
-#s-end{flex-direction:row;background:transparent;color:#f8efdc;display:flex;align-items:center;overflow:hidden}
+#s-end{background:transparent;color:#f8efdc;display:flex;align-items:center;overflow:hidden}
 #s-end h2{color:#f8efdc;font-size:76px}
 #s-end p{font-size:26px;color:#e8dcc2;max-width:560px}
 #s-end .art{position:absolute;right:0;bottom:0;width:960px;height:900px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
@@ -1206,9 +1206,31 @@ const N=leaves.length-1; // spreads 1..N
 const slides=[...document.querySelectorAll('.slide')];
 const total=1+N+slides.length; // step 0 closed, 1..N spreads, then slides
 let step=0,busy=false,auto=null;
+
+/* center each slide's content in the space under its title, by what is actually drawn */
+function visB(root){let t=1e9,b=-1e9;const add=r=>{if(r.width<1||r.height<1)return;t=Math.min(t,r.top);b=Math.max(b,r.bottom)};
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n;
+ const own=root.nodeType===1&&root;if(own){const cs=getComputedStyle(own);if(cs.backgroundColor!=='rgba(0, 0, 0, 0)'||cs.backgroundImage!=='none'||cs.boxShadow!=='none')add(own.getBoundingClientRect())}
+ while(n=w.nextNode()){if(n.nodeType===3){if(n.textContent.trim()){const rg=document.createRange();rg.selectNodeContents(n);add(rg.getBoundingClientRect())}continue}
+  if(n.closest('style,defs,clipPath,pattern,mask'))continue;const tag=n.tagName.toLowerCase();
+  if(n instanceof SVGElement){if(/^(path|circle|ellipse|rect|line|polyline|polygon|text|image)$/.test(tag)){const f=n.getAttribute('fill'),st=n.getAttribute('stroke');if(f==='none'&&(!st||st==='none'))continue;add(n.getBoundingClientRect())}continue}
+  if(tag==='img'){add(n.getBoundingClientRect());continue}
+  const cs=getComputedStyle(n);if(cs.display==='none')continue;if(cs.backgroundColor!=='rgba(0, 0, 0, 0)'||cs.backgroundImage!=='none'||cs.boxShadow!=='none'||parseFloat(cs.borderTopWidth)>0||parseFloat(cs.borderBottomWidth)>0)add(n.getBoundingClientRect())}
+ return[t,b]}
+function centerSlides(){document.querySelectorAll('.slide').forEach(sl=>{if(sl.id==='s-end')return;
+ const groups=sl.id==='toc'?[[sl.querySelector('ol')],[sl.querySelector('.vig')]]:[[...sl.children].filter(c=>!c.matches('style,.lab,h2,.lede,.flow,.pn'))];
+ const hdr=[...sl.querySelectorAll(':scope>.lab,:scope>h2,:scope>.lede,:scope>.flow,:scope>div>h2')];
+ groups.forEach(g=>g.forEach(e=>e&&(e.style.transform='')))});
+ document.querySelectorAll('.slide').forEach(sl=>{if(sl.id==='s-end')return;
+ const R=sl.getBoundingClientRect(),k=R.height/sl.offsetHeight||1;
+ const hdr=[...sl.querySelectorAll(':scope>.lab,:scope>h2,:scope>.lede,:scope>.flow,:scope>div>h2')];
+ const top=hdr.length?Math.max(...hdr.map(h=>h.getBoundingClientRect().bottom)):R.top+60*k,bot=R.bottom;
+ const groups=sl.id==='toc'?[[sl.querySelector('ol')],[sl.querySelector('.vig')]]:[[...sl.children].filter(c=>!c.matches('style,.lab,h2,.lede,.flow,.pn'))];
+ groups.forEach(g=>{g=g.filter(Boolean);if(!g.length)return;let t=1e9,b=-1e9;g.forEach(e=>{const[x,y]=visB(e);t=Math.min(t,x);b=Math.max(b,y)});if(t>b)return;
+  let d=((top+bot)/2-(t+b)/2);if(b+d>bot-42*k)d=bot-42*k-b;if(t+d<top+16*k)d=top+16*k-t;g.forEach(e=>e.style.transform=`translateY(${(d/k).toFixed(1)}px)`)})})}
 function fitTitles(){document.querySelectorAll('.slide h2').forEach(h=>{h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);const w=h.parentElement.clientWidth-parseFloat(getComputedStyle(h.parentElement).paddingLeft)-parseFloat(getComputedStyle(h.parentElement).paddingRight);while(h.scrollWidth>w&&f>34){f-=2;h.style.fontSize=f+'px'}})}
 function fit(){const W=innerWidth,H=innerHeight,s=Math.min(W/1600,H/900);stage.style.width=W/s+'px';stage.style.height=H/s+'px';stage.style.transform=`translate(-50%,-50%) scale(${s*(document.body.classList.contains('deck')?1:.98)})`}
-addEventListener('resize',()=>{fit();fitTitles()});fit();fitTitles();document.fonts&&document.fonts.ready.then(fitTitles);
+addEventListener('resize',()=>{fit();fitTitles();centerSlides()});fit();fitTitles();centerSlides();document.fonts&&document.fonts.ready.then(()=>{fitTitles();centerSlides();setTimeout(centerSlides,600)});
 function z(){leaves.forEach((l,i)=>{l.style.zIndex=l.classList.contains('flip')?i+1:100-i})}
 function vis(p){leaves.forEach((l,i)=>{l.querySelectorAll('.face').forEach(f=>{const on=(f.classList.contains('r')&&i===p)||(f.classList.contains('l')&&i===p-1);f.classList.toggle('sleep',!on)})})}
 function setPage(p){ // p = number of flipped leaves

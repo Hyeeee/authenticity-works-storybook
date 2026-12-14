@@ -1325,10 +1325,9 @@ addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].c
 // The remote is shared by all the final decks; this deck tells it to show the Authenticity Works script.
 window.__deck={next:()=>{stopAuto();go(step+1)},prev:()=>{stopAuto();go(step-1)},go:i=>{stopAuto();go(i)},get:()=>({p:'aw',i:step,k:0,n:total,steps:0})};
 { const REMOTE='serene-pegasus-cd10d3.netlify.app/deck/remote.html';
-  let code=null;try{code=localStorage.getItem('remoteRoomAW')}catch(_){}
-  if(!/^\d{4}$/.test(code||'')){code=String(Math.floor(1000+Math.random()*9000));try{localStorage.setItem('remoteRoomAW',code)}catch(_){}}
+  const code='4';   // each final deck has its own one-digit code: 1 Atmos, 2 Pottery, 3 stille, 4 Authenticity Works
   const ov=document.createElement('div');ov.id='remoteCode';
-  ov.innerHTML=`<div><small>Phone remote</small><b>${code}</b><span>Open <u>${REMOTE}</u> on your phone and enter this code.</span><em id="rcState">Waiting for phone…</em></div>`;
+  ov.innerHTML=`<div><small>Phone remote</small><b>${code}</b><span>Open <u>${REMOTE}</u> on your phone and tap <b style="font:inherit;font-weight:700;letter-spacing:0;display:inline;margin:0">Authenticity Works</b>.</span><em id="rcState">Waiting for phone…</em></div>`;
   document.body.appendChild(ov);
   const st=document.createElement('style');
   st.textContent=`#remoteCode{position:fixed;inset:0;z-index:500;display:none;place-items:center;background:rgba(70,45,20,.28);backdrop-filter:blur(6px)}#remoteCode.on{display:grid}#remoteCode>div{background:#fbf5e6;border-radius:18px;padding:44px 60px;text-align:center;box-shadow:0 20px 50px rgba(70,45,20,.25);font-family:Nunito,sans-serif;color:#463526}#remoteCode small{display:block;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a8701c;font-size:14px}#remoteCode b{display:block;font:600 96px/1.1 Fraunces,Georgia,serif;letter-spacing:.12em;margin:10px 0}#remoteCode span{display:block;font-size:18px;color:#5a4634}#remoteCode em{display:block;margin-top:18px;font-style:normal;font-weight:800;color:#8a7258}#remoteCode.ok em{color:#4f8a3e}`;

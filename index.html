@@ -1301,6 +1301,7 @@ function go(n){
  const nt=n>N?slides[n-N-1].dataset.notes:['Cover. Click the cover or press the right arrow to open the book.','Spread 1: Authenticity Works believes that when grown-ups lead with authenticity, children thrive.','Spread 2: the organization affiliate, who built the website.','Spread 3: the donor, who funds the work.','Spread 4: the parent.','Spread 5: three people, three ways in. Next press closes the book.'][n];
  $('notes').textContent=nt||'';
  if(!(n>N&&from<=N))prog(n);
+ dispatchEvent(new Event('deckstate'));
 }
 const SEC=[['Introduction',6,8],['Desk research',9,13],['Interviews',14,17],['Insights',18,23],['Appendix',24,25]];
 $('prog').innerHTML=SEC.map(([t,a,b])=>`<div class="sg" role="button" tabindex="0" style="flex:${b-a+1}"><span>${t}</span><b><i></i></b></div>`).join('');
@@ -1319,6 +1320,33 @@ addEventListener('keydown',e=>{
 let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){stopAuto();go(step+(d<0?1:-1))}tx=null});
 
+
+// phone remote: press R for a 4-digit code, then open the remote on the phone and type it.
+// The remote is shared by all the final decks; this deck tells it to show the Authenticity Works script.
+window.__deck={next:()=>{stopAuto();go(step+1)},prev:()=>{stopAuto();go(step-1)},go:i=>{stopAuto();go(i)},get:()=>({p:'aw',i:step,k:0,n:total,steps:0})};
+{ const REMOTE='serene-pegasus-cd10d3.netlify.app/deck/remote.html';
+  let code=null;try{code=localStorage.getItem('remoteRoom')}catch(_){}
+  if(!/^\d{4}$/.test(code||'')){code=String(Math.floor(1000+Math.random()*9000));try{localStorage.setItem('remoteRoom',code)}catch(_){}}
+  const ov=document.createElement('div');ov.id='remoteCode';
+  ov.innerHTML=`<div><small>Phone remote</small><b>${code}</b><span>Open <u>${REMOTE}</u> on your phone and enter this code.</span><em id="rcState">Waiting for phone…</em></div>`;
+  document.body.appendChild(ov);
+  const st=document.createElement('style');
+  st.textContent=`#remoteCode{position:fixed;inset:0;z-index:500;display:none;place-items:center;background:rgba(70,45,20,.28);backdrop-filter:blur(6px)}#remoteCode.on{display:grid}#remoteCode>div{background:#fbf5e6;border-radius:18px;padding:44px 60px;text-align:center;box-shadow:0 20px 50px rgba(70,45,20,.25);font-family:Nunito,sans-serif;color:#463526}#remoteCode small{display:block;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a8701c;font-size:14px}#remoteCode b{display:block;font:600 96px/1.1 Fraunces,Georgia,serif;letter-spacing:.12em;margin:10px 0}#remoteCode span{display:block;font-size:18px;color:#5a4634}#remoteCode em{display:block;margin-top:18px;font-style:normal;font-weight:800;color:#8a7258}#remoteCode.ok em{color:#4f8a3e}`;
+  document.head.appendChild(st);
+  addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.code==='KeyR'||e.key==='r'||e.key==='R'||e.key==='ㄱ')ov.classList.toggle('on');else if(e.key==='Escape')ov.classList.remove('on')});
+  ov.addEventListener('click',e=>{e.stopPropagation();ov.classList.remove('on')});
+  import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(({createClient})=>{
+    const sb=createClient('https://odlwbkeurhichjonmxdo.supabase.co','sb_publishable_z05H9o7OsZChuGLKcYWLcA_ARuRIpQs',{auth:{persistSession:false}});
+    const ch=sb.channel('deck-remote-'+code,{config:{broadcast:{self:false}}});
+    const send=()=>ch.send({type:'broadcast',event:'state',payload:window.__deck.get()});
+    ch.on('broadcast',{event:'cmd'},({payload})=>{const d=window.__deck;if(!payload)return;
+      if(payload.a==='next')d.next();else if(payload.a==='prev')d.prev();else if(payload.a==='go')d.go(+payload.i);
+      else if(payload.a==='hello'){ov.classList.add('ok');document.getElementById('rcState').textContent='Phone connected';setTimeout(()=>ov.classList.remove('on'),900)}
+      send()});
+    ch.subscribe(s=>{if(s==='SUBSCRIBED')send()});
+    addEventListener('deckstate',send);
+  }).catch(()=>{document.getElementById('rcState').textContent='Could not reach the remote service'});
+}
 $('cnt').textContent='Cover';$('notes').textContent='Cover. Click the cover or press the right arrow to open the book.';
 const h=location.hash.match(/^#s(\d+)$/);if(h){const t=+h[1];busy=false;if(t>N){book.classList.add('gone');book.style.visibility='hidden';step=t;showSlide(t-N-1);hint.style.opacity=0;hint.style.pointerEvents='none'}else{setPage(t);step=t;hint.style.opacity=t?0:1}prog(t)}
 }

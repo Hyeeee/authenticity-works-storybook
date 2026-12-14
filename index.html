@@ -1325,8 +1325,8 @@ addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].c
 // The remote is shared by all the final decks; this deck tells it to show the Authenticity Works script.
 window.__deck={next:()=>{stopAuto();go(step+1)},prev:()=>{stopAuto();go(step-1)},go:i=>{stopAuto();go(i)},get:()=>({p:'aw',i:step,k:0,n:total,steps:0})};
 { const REMOTE='serene-pegasus-cd10d3.netlify.app/deck/remote.html';
-  let code=null;try{code=localStorage.getItem('remoteRoom')}catch(_){}
-  if(!/^\d{4}$/.test(code||'')){code=String(Math.floor(1000+Math.random()*9000));try{localStorage.setItem('remoteRoom',code)}catch(_){}}
+  let code=null;try{code=localStorage.getItem('remoteRoomAW')}catch(_){}
+  if(!/^\d{4}$/.test(code||'')){code=String(Math.floor(1000+Math.random()*9000));try{localStorage.setItem('remoteRoomAW',code)}catch(_){}}
   const ov=document.createElement('div');ov.id='remoteCode';
   ov.innerHTML=`<div><small>Phone remote</small><b>${code}</b><span>Open <u>${REMOTE}</u> on your phone and enter this code.</span><em id="rcState">Waiting for phone…</em></div>`;
   document.body.appendChild(ov);

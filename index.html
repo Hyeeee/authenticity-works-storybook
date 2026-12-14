@@ -649,7 +649,7 @@ body.deck.night{background:var(--grain),#2f4a5a}
 </div>
 
 <style>
-#prog{position:fixed;left:0;right:0;top:0;display:flex;gap:18px;padding:28px 40px 0;z-index:10;pointer-events:none;transition:opacity .6s}
+#prog{position:fixed;left:0;right:0;top:0;display:flex;gap:18px;padding:28px 40px 0;z-index:10;pointer-events:none;transition:opacity 1.1s ease}
 #prog.off{opacity:0}
 #prog .sg{display:flex;flex-direction:column;gap:7px;pointer-events:auto;cursor:pointer;padding:4px 0 10px}
 #prog .sg:hover span{color:#463526}
@@ -1291,7 +1291,7 @@ function go(n){
  if(n<=N&&from<=N){setPage(n)}
  else if(n>N&&from<=N){ // close the book, fade, show slides
   busy=true;let k=from;
-  const back=()=>{if(k>0){k--;setPage(k);setTimeout(back,170)}else{setTimeout(()=>{book.classList.add('gone');setTimeout(()=>showSlide(n-N-1),380);setTimeout(()=>{book.style.visibility='hidden';busy=false},900)},700)}};
+  const back=()=>{if(k>0){k--;setPage(k);setTimeout(back,170)}else{setTimeout(()=>{book.classList.add('gone');setTimeout(()=>{showSlide(n-N-1);prog(n)},380);setTimeout(()=>{book.style.visibility='hidden';busy=false},900)},700)}};
   back();
  } else if(n<=N&&from>N){ // reopen
   busy=true;showSlide(-1);book.style.visibility='visible';
@@ -1300,7 +1300,7 @@ function go(n){
  $('cnt').textContent=n<=N?(n===0?'Cover':'Page '+n):'Slide '+(n-N)+' / '+slides.length;
  const nt=n>N?slides[n-N-1].dataset.notes:['Cover. Click the cover or press the right arrow to open the book.','Spread 1: Authenticity Works believes that when grown-ups lead with authenticity, children thrive.','Spread 2: the organization affiliate, who built the website.','Spread 3: the donor, who funds the work.','Spread 4: the parent.','Spread 5: three people, three ways in. Next press closes the book.'][n];
  $('notes').textContent=nt||'';
- prog(n);
+ if(!(n>N&&from<=N))prog(n);
 }
 const SEC=[['Introduction',6,8],['Desk research',9,13],['Interviews',14,17],['Insights',18,23],['Appendix',24,25]];
 $('prog').innerHTML=SEC.map(([t,a,b])=>`<div class="sg" role="button" tabindex="0" style="flex:${b-a+1}"><span>${t}</span><b><i></i></b></div>`).join('');

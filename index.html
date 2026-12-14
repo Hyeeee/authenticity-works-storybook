@@ -719,7 +719,7 @@ body.night #prog .sg span{color:#8fa0a6}body.night #prog .sg.on span{color:#f8ef
 @keyframes cloud{0%{transform:translateX(-60px)}100%{transform:translateX(60px)}}
 @keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg)}}
 @keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
-.lyrs{position:absolute;inset:0;overflow:hidden}.lyr{position:absolute}.lyr img{position:absolute;inset:0;display:block;width:100%;height:100%;animation:boil 1.2s steps(1,end) infinite}.lyr img:nth-child(2){animation-delay:-.8s}.lyr img:nth-child(3){animation-delay:-.4s}@keyframes boil{0%{visibility:visible}33.33%{visibility:hidden}100%{visibility:hidden}}
+.lyrs{position:absolute;inset:0;overflow:hidden}.lyr{position:absolute}.lyr img{position:absolute;inset:0;display:block;width:100%;height:100%}.lyr img:nth-child(2){animation-delay:-.8s}.lyr img:nth-child(3){animation-delay:-.4s}@keyframes boil{0%{visibility:visible}33.33%{visibility:hidden}100%{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.lyr img{visibility:hidden!important}.lyr img:first-child{visibility:visible!important}}
 .sleep *{animation-play-state:paused!important}
 .slide:not(.on) *{animation-play-state:paused!important}
@@ -1221,7 +1221,7 @@ function layerize(host){
   g.querySelectorAll('[style*="animation"]').forEach(e=>{e.style.animation='none';e.style.strokeDasharray='none'});
   const body=[...g.childNodes].map(n=>n.nodeType===1?xs.serializeToString(n):'').join('');
   const str=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.join(' ')}" preserveAspectRatio="none" width="${Math.ceil(b[2])}" height="${Math.ceil(b[3])}"><style>text{font-family:Georgia,serif}</style>${DEFS}<defs>${[...new Set(body.match(/url\(#(?:pc|tx_)[\w]+\)/g)||[])].map(u=>PAT[u.slice(5,-1)]).join('')}</defs><g filter="url(#hand)">${body}</g></svg>`;
-  [0,1,2].forEach(k=>{const im=new Image();im.decoding='async';im.alt='';im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(k?str.replace(/seed="(\d+)"/g,(m,n)=>`seed="${+n+k*7}"`):str);d.appendChild(im)});wrap.appendChild(d);return d};
+  [0].forEach(k=>{const im=new Image();im.decoding='async';im.alt='';im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(k?str.replace(/seed="(\d+)"/g,(m,n)=>`seed="${+n+k*7}"`):str);d.appendChild(im)});wrap.appendChild(d);return d};
  let chunk=[];const full=[vb.x,vb.y,vb.width,vb.height];
  const flush=()=>{if(chunk.length){L.items.push({el:layer(chunk,full),b:full});chunk=[]}};
  [...root.childNodes].forEach(n=>{

@@ -671,12 +671,8 @@ body.night #prog .sg span{color:#8fa0a6}body.night #prog .sg.on span{color:#f8ef
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
   <filter id="hand" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-   <feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3" result="w1"/>
-   <feDisplacementMap in="SourceGraphic" in2="w1" scale="3" xChannelSelector="R" yChannelSelector="G" result="d1"/>
-   <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="1" seed="17" result="w2"/>
-   <feDisplacementMap in="SourceGraphic" in2="w2" scale="5.5" xChannelSelector="G" yChannelSelector="R" result="d2"/>
-   <feColorMatrix in="d2" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .3 0" result="d2a"/>
-   <feMerge><feMergeNode in="d2a"/><feMergeNode in="d1"/></feMerge>
+   <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="1" result="noise"/>
+   <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
   <filter id="paperF"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .52 0 0 0 0 .44 0 0 0 0 .34 0 0 0 .5 0"/></filter>
   <pattern id="paperTex" width="300" height="300" patternUnits="userSpaceOnUse"><rect width="300" height="300" filter="url(#paperF)" opacity=".35"/></pattern>
@@ -715,7 +711,7 @@ body.night #prog .sg span{color:#8fa0a6}body.night #prog .sg.on span{color:#f8ef
 @keyframes cloud{0%{transform:translateX(-60px)}100%{transform:translateX(60px)}}
 @keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg)}}
 @keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
-.lyrs{position:absolute;inset:0;overflow:hidden}.lyr{position:absolute}.lyr img{display:block;width:100%;height:100%}
+.lyrs{position:absolute;inset:0;overflow:hidden}.lyr{position:absolute}.lyr img{position:absolute;inset:0;display:block;width:100%;height:100%;animation:boil .5s steps(1,end) infinite}.lyr img:nth-child(2){animation-delay:-.3333s}.lyr img:nth-child(3){animation-delay:-.1667s}@keyframes boil{0%{visibility:visible}33.33%{visibility:hidden}100%{visibility:hidden}}
 .blink{animation:none!important}
 .sleep *{animation-play-state:paused!important}
 .slide:not(.on) *{animation-play-state:paused!important}
@@ -725,8 +721,8 @@ svg .a{transform-box:fill-box}
 
 <script>
 {
-const K='#4b3a2c',SK='#f7dcc6',SKD='#e7bd9f',CH='#efa794';
-const SW='stroke="'+K+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+const K='#5c4533',SK='#f7dcc6',SKD='#e7bd9f',CH='#efa794';
+const SW='stroke="'+K+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
 const $=id=>document.getElementById(id);
 const put=(id,s)=>{const e=$(id);if(e)e.innerHTML=s};
 const svg=(vb,body,extra='',plain)=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${extra}>${plain?body:`<g filter="url(#hand)">${body}</g>`}</svg>`;
@@ -1196,7 +1192,7 @@ function layerize(host){
   g.querySelectorAll('[style*="animation"]').forEach(e=>{e.style.animation='none';e.style.strokeDasharray='none'});
   const body=[...g.childNodes].map(n=>n.nodeType===1?xs.serializeToString(n):'').join('');
   const str=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.join(' ')}" preserveAspectRatio="none" width="${Math.ceil(b[2])}" height="${Math.ceil(b[3])}"><style>text{font-family:Georgia,serif}</style>${DEFS}<defs>${[...new Set(body.match(/url\(#(?:pc|tx_)[\w]+\)/g)||[])].map(u=>PAT[u.slice(5,-1)]).join('')}</defs><g filter="url(#hand)">${body}</g></svg>`;
-  const im=new Image();im.decoding='async';im.alt='';im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(str);d.appendChild(im);wrap.appendChild(d);return d};
+  [0,1,2].forEach(k=>{const im=new Image();im.decoding='async';im.alt='';im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(k?str.replace(/seed="(\d+)"/g,(m,n)=>`seed="${+n+k*7}"`):str);d.appendChild(im)});wrap.appendChild(d);return d};
  let chunk=[];const full=[vb.x,vb.y,vb.width,vb.height];
  const flush=()=>{if(chunk.length){L.items.push({el:layer(chunk,full),b:full});chunk=[]}};
  [...root.childNodes].forEach(n=>{
